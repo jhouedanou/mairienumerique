@@ -80,6 +80,13 @@
   /* WhatsApp preview bubble in the agent console (the colour people recognise) */
   --whatsapp: #dcf8c6;
 
+  /* Map categories on the mayor's dashboard. Data colours only, never UI.
+     Checked with the dataviz validator, all pairs, on --blanc: CVD worst 8.3, normal 17.0.
+     Each one also has its own pin shape, so colour is never the only cue. */
+  --c-ordures: #d9560b;
+  --c-pannes: #a8487f;
+  --c-inondation: #1a80b0;
+
   /* Type */
   --f-display: "Bricolage", "Arial Narrow", system-ui, sans-serif;
   --f-texte: "Instrument", system-ui, -apple-system, "Segoe UI", sans-serif;

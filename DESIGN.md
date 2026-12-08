@@ -24,10 +24,12 @@ Chaque couleur a un seul rôle.
 | `--papier` | `#f6f1e6` | Fond de l'app. Un papier chaud, comme un registre de mairie, et moins dur qu'un blanc pur au soleil. |
 | `--orange` | `#ff6b1a` | Alerte et urgence. C'est l'orange du drapeau ivoirien, une couleur que tout le monde connaît. |
 | `--vert` | `#00874f` | Action et « vrai ». C'est le vert du drapeau. Il sert aux boutons principaux et aux faits vérifiés. |
-| `--rouge` | `#d92d20` | Seulement pour le tampon DOHI. Il n'est utilisé nulle part ailleurs, pour que « faux » se voie tout de suite. |
+| `--rouge` | `#d92d20` | Le tampon DOHI, et ce qui bloque : route fermée, retard, erreur. Jamais pour décorer, pour que « faux » et « bloqué » se voient tout de suite. |
 | `--lagune` | `#9fd0dc` | L'eau sur les cartes et le type « inondation ». |
 
 Le violet et le bleu Big Five (`--violet`, `--bleu`) restent réservés au logo Big Five. Aucun dégradé dans l'interface.
+
+**Couleurs de données (tableau du maire seulement).** `--c-ordures #d9560b`, `--c-pannes #a8487f`, `--c-inondation #1a80b0`. Elles servent aux repères de la carte, jamais aux boutons. Vérifiées avec le validateur dataviz, toutes paires comprises, pour les daltoniens (écart le plus faible 8,3). Chaque type a aussi sa forme (rond, carré, grand rond), donc la couleur n'est jamais le seul indice.
 
 ## Typographie
 

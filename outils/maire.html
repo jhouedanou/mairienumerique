@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prototype du tableau de bord du maire dans C’est pas dohi : ce qui bloque cette semaine, qui relancer, la carte des signalements et les rumeurs. Données de démonstration.">
+<title>C’est pas dohi, le point du lundi du maire (prototype)</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="outils.css">
+<script>
+(function () {
+  var d = document.documentElement, q = new URLSearchParams(location.search), e = q.get('etat');
+  d.classList.add('js');
+  if (q.has('embed')) d.classList.add('is-embed');
+  if (q.has('static')) d.classList.add('is-static');
+  if (e === 'vide' || e === 'chargement' || e === 'erreur') d.setAttribute('data-etat', e);
+})();
+</script>
+<script src="outils.js" defer></script>
+<script src="maire.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <header class="side">
+    <a class="side-logo" href="#priorites" aria-label="C’est pas dohi, cabinet du maire : ce qui bloque cette semaine"><span aria-hidden="true">c’est pas</span><b aria-hidden="true">dohi</b><em aria-hidden="true">Cabinet du maire</em></a>
+    <nav class="side-nav" aria-label="Tableau de bord du maire">
+      <a class="nav-b" href="#priorites" aria-current="true"><svg aria-hidden="true"><use href="#i-list"/></svg>À régler cette semaine</a>
+      <a class="nav-b" href="#carte"><svg aria-hidden="true"><use href="#i-pin"/></svg>Carte des signalements</a>
+      <a class="nav-b" href="#rumeurs"><svg aria-hidden="true"><use href="#i-shield"/></svg>Rumeurs du moment</a>
+    </nav>
+    <div class="side-user"><span class="avatar" aria-hidden="true">CM</span><div><b>Cabinet du maire</b><span>Compte de démonstration</span></div></div>
+  </header>
+
+  <main class="main" id="main">
+    <h1 class="sr-only">Tableau de bord du maire, prototype C’est pas dohi</h1>
+    <p class="demo-strip"><b>Démo</b> Données fictives, pour montrer le tableau</p>
+    <div class="head">
+      <div>
+        <h2 class="title">Ce qui bloque cette semaine.</h2>
+        <p class="meta"><time datetime="2026-12-07">Lundi 7 décembre</time>, semaine 50. Les écarts sont comparés à la semaine 49.</p>
+      </div>
+    </div>
+
+    <div class="top">
+      <!-- The focal point: who to call this week -->
+      <section class="card" id="priorites" aria-labelledby="priorites-h">
+        <div class="card-h"><h3 id="priorites-h" tabindex="-1">À régler en priorité</h3><p>Du plus en retard au moins en retard</p></div>
+        <div class="js-data">
+          <ol class="prio">
+            <li class="is-hot">
+              <span class="ico"><svg aria-hidden="true"><use href="#i-bulb"/></svg></span>
+              <div><b>Éclairage public</b><span class="why">9 pannes ouvertes depuis plus de 7 jours. La plus ancienne, rue 12 : 12 jours.</span></div>
+              <div class="prio-act"><span class="late">12 j de retard</span><button type="button" class="btn btn--ink btn--sm" data-relance="service éclairage">Relancer le service</button></div>
+            </li>
+            <li>
+              <span class="ico"><svg aria-hidden="true"><use href="#i-drain"/></svg></span>
+              <div><b>Caniveau de l’avenue 7</b><span class="why">3<sup>e</sup> signalement. Il déborde sur le carrefour du Marché quand il pleut.</span></div>
+              <div class="prio-act"><span class="late">2 j de retard</span><button type="button" class="btn btn--ink btn--sm" data-relance="service assainissement">Relancer le service</button></div>
+            </li>
+            <li>
+              <span class="ico"><svg aria-hidden="true"><use href="#i-trash"/></svg></span>
+              <div><b>Bac plein, marché des Rosiers</b><span class="why">Signalé 6 fois cette semaine par des habitants différents.</span></div>
+              <div class="prio-act"><span class="late">1 j de retard</span><button type="button" class="btn btn--ink btn--sm" data-relance="service propreté">Relancer le service</button></div>
+            </li>
+            <li>
+              <span class="ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+              <div><b>Rumeur sur la rue 12</b><span class="why">« On va casser les boutiques ». 86 habitants attendent la réponse de la mairie.</span></div>
+              <div class="prio-act"><span class="late">depuis 3 h</span><a class="btn btn--line btn--sm" href="agent.html#rumeurs">Faire répondre</a></div>
+            </li>
+          </ol>
+        </div>
+        <div class="state state--empty"><b>Rien ne bloque cette semaine.</b><p>Aucun signalement n’a dépassé son délai. Les retards apparaissent ici, le plus ancien en premier.</p></div>
+        <div class="state state--loading" role="status"><b>Calcul des retards…</b><p>Chaque signalement est comparé à son délai de traitement.</p><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div></div>
+        <div class="state state--error" role="alert"><b>Les priorités ne se chargent pas.</b><p>Le serveur de la mairie ne répond pas. Vérifiez la connexion, puis réessayez.</p><button type="button" class="btn btn--ink" data-retry="Priorités à jour.">Réessayer</button></div>
+      </section>
+
+      <!-- The one live thing: water on the roads right now -->
+      <section class="flood" aria-labelledby="flood-h">
+        <div class="js-data">
+          <div class="flood-h"><svg aria-hidden="true"><use href="#i-wave"/></svg><h3 id="flood-h">Zones inondées en ce moment</h3></div>
+          <p class="flood-n">3</p>
+          <p class="flood-src">Mis à jour par les photos des habitants, il y a 4 min.</p>
+          <ul>
+            <li>Carrefour du Marché <span>depuis 6 h 40</span></li>
+            <li>Rue de la lagune <span>depuis 7 h 15</span></li>
+            <li>Quai <span>depuis 8 h 02</span></li>
+          </ul>
+          <div class="acts">
+            <a class="btn btn--orange btn--sm" href="agent.html#publier">Prévenir les quartiers</a>
+            <a class="btn btn--line btn--sm" href="#carte">Voir sur la carte</a>
+          </div>
+        </div>
+        <div class="state state--empty"><b>Aucune zone inondée.</b><p>Quand un habitant photographie une route sous l’eau, elle apparaît ici en premier.</p></div>
+        <div class="state state--loading" role="status"><b>Chargement des alertes…</b><p>Les photos des habitants arrivent.</p></div>
+        <div class="state state--error" role="alert"><b>Les alertes ne se chargent pas.</b><p>Vérifiez la connexion, puis réessayez.</p><button type="button" class="btn btn--ink" data-retry="Alertes à jour.">Réessayer</button></div>
+      </section>
+    </div>
+
+    <section aria-labelledby="chiffres-h">
+      <h3 class="sr-only" id="chiffres-h">Les chiffres de la semaine</h3>
+      <dl class="strip js-data">
+        <div class="k-ord"><dt><svg aria-hidden="true"><use href="#i-trash"/></svg>Ordures non ramassées</dt><dd>23 <span class="delta delta--good">−8<span class="sr-only">, mieux</span></span><small>Semaine 49 : 31</small></dd></div>
+        <div class="k-pan"><dt><svg aria-hidden="true"><use href="#i-bulb"/></svg>Pannes ouvertes</dt><dd>41 <span class="delta delta--bad">+5<span class="sr-only">, moins bien</span></span><small>Semaine 49 : 36</small></dd></div>
+        <div><dt><svg aria-hidden="true"><use href="#i-clock"/></svg>Délai moyen de ramassage</dt><dd>2,1 j <span class="delta delta--good">−0,6 j<span class="sr-only">, mieux</span></span><small>Semaine 49 : 2,7 j</small></dd></div>
+        <div><dt><svg aria-hidden="true"><use href="#i-shield"/></svg>Rumeurs avec réponse</dt><dd>3 sur 4<small>Réponse publiée en 2 h en moyenne</small></dd></div>
+      </dl>
+      <div class="state state--empty"><b>Pas encore de chiffres cette semaine.</b><p>Ils se remplissent dès le premier signalement.</p></div>
+      <div class="state state--loading" role="status"><b>Chargement des chiffres…</b></div>
+      <div class="state state--error" role="alert"><b>Les chiffres ne se chargent pas.</b><p>Vérifiez la connexion, puis réessayez.</p><button type="button" class="btn btn--ink" data-retry="Chiffres à jour.">Réessayer</button></div>
+    </section>
+
+    <div class="grid-m">
+      <section class="card" id="carte" aria-labelledby="carte-h">
+        <div class="card-h"><h3 id="carte-h" tabindex="-1">Signalements ouverts sur la carte</h3><p>Un repère par lieu signalé</p></div>
+        <div class="js-data">
+          <div class="mapbig" id="map">
+            <svg class="base" viewBox="0 0 350 210" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Plan de la commune avec quatre quartiers : Cité Lagune, Grand Marché, Centre et Les Rosiers"><use href="#map-base"/></svg>
+            <button type="button" class="pin pin--ord" style="--x:14;--y:22" aria-label="Ordures : dépôt sauvage, rue du Commerce"></button>
+            <button type="button" class="pin pin--ord" style="--x:20;--y:50" aria-label="Ordures : bac plein, Cité Lagune"></button>
+            <button type="button" class="pin pin--ord" style="--x:34;--y:14" aria-label="Ordures : rue 3"></button>
+            <button type="button" class="pin pin--ord" style="--x:60;--y:30" aria-label="Ordures : dépôt sauvage, marché"></button>
+            <button type="button" class="pin pin--ord" style="--x:70;--y:58" aria-label="Ordures : bac plein, Les Rosiers"></button>
+            <button type="button" class="pin pin--ord" style="--x:90;--y:56" aria-label="Ordures : bac plein, marché des Rosiers"></button>
+            <button type="button" class="pin pin--ord" style="--x:44;--y:64" aria-label="Ordures : avenue 7"></button>
+            <button type="button" class="pin pin--ord" style="--x:8;--y:68" aria-label="Ordures : dépôt au bord de la lagune"></button>
+            <button type="button" class="pin pin--pan" style="--x:28;--y:32" aria-label="Panne : lampadaire, rue 12, depuis 12 jours"></button>
+            <button type="button" class="pin pin--pan" style="--x:58;--y:46" aria-label="Panne : lampadaire, boulevard, depuis 9 jours"></button>
+            <button type="button" class="pin pin--pan" style="--x:68;--y:16" aria-label="Panne : caniveau, avenue 7"></button>
+            <button type="button" class="pin pin--pan" style="--x:80;--y:40" aria-label="Panne : lampadaire, Les Rosiers"></button>
+            <button type="button" class="pin pin--pan" style="--x:40;--y:38" aria-label="Panne : feu tricolore, carrefour"></button>
+            <button type="button" class="pin pin--pan" style="--x:92;--y:18" aria-label="Panne : lampadaire, Grand Marché"></button>
+            <button type="button" class="pin pin--ino" style="--x:50;--y:50" aria-label="Inondation : carrefour du Marché, depuis 6 h 40"></button>
+            <button type="button" class="pin pin--ino" style="--x:30;--y:76" aria-label="Inondation : rue de la lagune, depuis 7 h 15"></button>
+            <button type="button" class="pin pin--ino" style="--x:74;--y:80" aria-label="Inondation : quai, depuis 8 h 02"></button>
+            <span class="tip" id="map-tip" aria-hidden="true"></span>
+          </div>
+          <p class="legend"><span><i class="lg lg--ord" aria-hidden="true"></i>Ordures, rond</span><span><i class="lg lg--pan" aria-hidden="true"></i>Pannes, carré</span><span><i class="lg lg--ino" aria-hidden="true"></i>Inondations, grand rond</span></p>
+        </div>
+        <div class="state state--empty"><b>Aucun signalement ouvert.</b><p>Chaque nouveau signalement apparaît ici, à l’endroit où l’habitant a pris la photo.</p></div>
+        <div class="state state--loading" role="status"><b>Chargement de la carte…</b><p>Les repères arrivent après le plan.</p></div>
+        <div class="state state--error" role="alert"><b>La carte ne se charge pas.</b><p>Vérifiez la connexion, puis réessayez.</p><button type="button" class="btn btn--ink" data-retry="Carte à jour.">Réessayer</button></div>
+      </section>
+
+      <section class="card" aria-labelledby="bars-h">
+        <div class="card-h"><h3 id="bars-h">Signalements reçus par quartier</h3><p>Semaine 50. Touchez une barre pour le détail.</p></div>
+        <div class="js-data">
+          <div class="bars" id="bars">
+            <button type="button" class="bar-row" style="--w:91.4" data-t="52 traités, 12 en cours" aria-label="Cité Lagune : 64 signalements, 52 traités, 12 en cours"><b>Cité Lagune</b><span class="bar-track"><span class="bar-fill"></span></span><span class="mono">64</span></button>
+            <button type="button" class="bar-row" style="--w:72.9" data-t="38 traités, 13 en cours" aria-label="Grand Marché : 51 signalements, 38 traités, 13 en cours"><b>Grand Marché</b><span class="bar-track"><span class="bar-fill"></span></span><span class="mono">51</span></button>
+            <button type="button" class="bar-row" style="--w:54.3" data-t="30 traités, 8 en cours" aria-label="Centre : 38 signalements, 30 traités, 8 en cours"><b>Centre</b><span class="bar-track"><span class="bar-fill"></span></span><span class="mono">38</span></button>
+            <button type="button" class="bar-row" style="--w:31.4" data-t="15 traités, 7 en cours" aria-label="Les Rosiers : 22 signalements, 15 traités, 7 en cours"><b>Les Rosiers</b><span class="bar-track"><span class="bar-fill"></span></span><span class="mono">22</span></button>
+            <span class="tip" id="bars-tip" aria-hidden="true"></span>
+          </div>
+          <details class="table-view">
+            <summary>Voir les chiffres en tableau</summary>
+            <table>
+              <caption class="sr-only">Signalements reçus par quartier, semaine 50</caption>
+              <thead><tr><th scope="col">Quartier</th><th scope="col">Reçus</th><th scope="col">Traités</th><th scope="col">En cours</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Cité Lagune</th><td>64</td><td>52</td><td>12</td></tr>
+                <tr><th scope="row">Grand Marché</th><td>51</td><td>38</td><td>13</td></tr>
+                <tr><th scope="row">Centre</th><td>38</td><td>30</td><td>8</td></tr>
+                <tr><th scope="row">Les Rosiers</th><td>22</td><td>15</td><td>7</td></tr>
+              </tbody>
+            </table>
+          </details>
+        </div>
+        <div class="state state--empty"><b>Aucun signalement reçu cette semaine.</b><p>Les quartiers apparaissent ici dès le premier signalement.</p></div>
+        <div class="state state--loading" role="status"><b>Chargement des quartiers…</b></div>
+        <div class="state state--error" role="alert"><b>Les quartiers ne se chargent pas.</b><p>Vérifiez la connexion, puis réessayez.</p><button type="button" class="btn btn--ink" data-retry="Quartiers à jour.">Réessayer</button></div>
+      </section>
+    </div>
+
+    <section class="card" id="rumeurs" aria-labelledby="rumeurs-h">
+      <div class="card-h"><h3 id="rumeurs-h" tabindex="-1">Rumeurs du moment</h3><p>Le verdict publié et combien d’habitants l’ont vu</p></div>
+      <div class="js-data">
+        <ul class="rum">
+          <li><span class="vd vd--wait">On vérifie</span><q>On va casser les boutiques de la rue 12.</q><span class="count">86 demandes</span><a class="btn btn--line btn--sm" href="agent.html#rumeurs">Faire répondre</a></li>
+          <li><span class="vd vd--dohi">Dohi</span><q>Le grand marché ferme demain.</q><span class="count">1 240 vues</span></li>
+          <li><span class="vd vd--dohi">Dohi</span><q>Il n’y aura pas d’eau toute la semaine.</q><span class="count">980 vues</span></li>
+          <li><span class="vd vd--vrai">Vrai</span><q>Vaccination gratuite samedi au centre de santé.</q><span class="count">2 015 vues</span></li>
+        </ul>
+      </div>
+      <div class="state state--empty"><b>Aucune rumeur signalée cette semaine.</b><p>Quand un habitant demande « c’est vrai ? », la question arrive ici.</p></div>
+      <div class="state state--loading" role="status"><b>Chargement des rumeurs…</b></div>
+      <div class="state state--error" role="alert"><b>Les rumeurs ne se chargent pas.</b><p>Vérifiez la connexion, puis réessayez.</p><button type="button" class="btn btn--ink" data-retry="Rumeurs à jour.">Réessayer</button></div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><svg aria-hidden="true"><use href="#i-check"/></svg><span></span></div>
+
+<svg class="sprite" aria-hidden="true"><defs>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" stroke-width="2.2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.4 3.2 8.1 7.5 9 4.3-.9 7.5-4.6 7.5-9V6z"/><path d="m8.6 12.2 2.4 2.4 4.4-4.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13"/><path d="M10 11v5.5M14 11v5.5"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2.5 15.5c1.6 0 1.6-1.5 3.2-1.5s1.6 1.5 3.2 1.5 1.6-1.5 3.1-1.5 1.6 1.5 3.2 1.5 1.6-1.5 3.2-1.5 1.6 1.5 3.1 1.5"/><path d="M2.5 20c1.6 0 1.6-1.5 3.2-1.5S7.3 20 8.9 20s1.6-1.5 3.1-1.5 1.6 1.5 3.2 1.5 1.6-1.5 3.2-1.5 1.6 1.5 3.1 1.5"/><path d="M12 3v7.5M9 7.5l3 3 3-3"/></symbol>
+  <symbol id="i-drain" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="1.5"/><path d="M7.7 6v12M12 6v12M16.3 6v12"/></symbol>
+  <symbol id="map-base" viewBox="0 0 350 210">
+    <rect width="350" height="210" fill="#ece4d3"/>
+    <g fill="#e2d8c3"><rect x="14" y="8" width="70" height="44" rx="4"/><rect x="100" y="14" width="56" height="40" rx="4"/><rect x="196" y="20" width="62" height="38" rx="4"/><rect x="276" y="12" width="66" height="54" rx="4"/><rect x="18" y="72" width="58" height="44" rx="4"/><rect x="214" y="76" width="50" height="40" rx="4"/><rect x="282" y="84" width="60" height="44" rx="4"/><rect x="120" y="120" width="40" height="26" rx="4"/></g>
+    <path d="M0 176c40-14 80 6 128-2s86-24 132-14 64 4 90-4v54H0z" fill="#9fd0dc"/>
+    <g fill="none" stroke="#fffdf8" stroke-linecap="round"><path d="M-10 58 360 118" stroke-width="13"/><path d="M92 -4 70 176M186 -4 172 170M268 -4 278 160" stroke-width="8"/><path d="M0 132 360 92M0 18 360 68" stroke-width="4"/></g>
+    <g font-family="Instrument, system-ui, sans-serif" font-size="8" font-weight="600" fill="#3d3756"><text x="16" y="30">Cité Lagune</text><text x="200" y="14">Grand Marché</text><text x="112" y="112">Centre</text><text x="286" y="146">Les Rosiers</text></g>
+  </symbol>
+</defs></svg>
+</body>
+</html>
