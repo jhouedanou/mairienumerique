@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="C’est pas dohi, par Big Five : la mairie prévient ses habitants, répond aux rumeurs avec des preuves, reçoit les signalements avec photo et voit chaque lundi ce qui bloque.">
+<title>C’est pas dohi, la mairie qui répond (présentation Big Five)</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/deck.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/js/deck.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#haut" aria-label="C’est pas dohi by Big Five, haut de page">
+      <span class="logo" aria-hidden="true"><span class="logo-a">c’est pas</span><span class="logo-b">dohi</span></span>
+      <span class="by" aria-hidden="true">by <b>Big Five</b></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" id="menu-btn"><svg aria-hidden="true"><use href="#i-menu"/></svg>Menu</button>
+    <nav aria-label="Parcours">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#habitant">Habitant</a></li>
+        <li><a href="#agent">Agent</a></li>
+        <li><a href="#maire">Maire</a></li>
+        <li><a href="#budget">Budget</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--orange btn--sm" href="#commencer">Prendre rendez-vous</a>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+
+<main id="contenu">
+
+  <!-- ============================================================ HERO -->
+  <section class="hero" id="haut" aria-labelledby="hero-h">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 class="hero-h" id="hero-h"><span class="line"><span>Rumeur lancée.</span></span> <span class="line"><span>La mairie répond.</span></span> <span class="line"><span>Preuve jointe.</span></span></h1>
+        <p class="lead">Alertes par SMS, WhatsApp et vocal, réponses aux rumeurs, signalements en photo.</p>
+        <div class="ctas">
+          <a class="btn btn--orange" href="#habitant">Essayer l’application</a>
+          <a class="btn btn--line" href="#commencer">Prendre rendez-vous</a>
+        </div>
+      </div>
+      <figure class="scene" aria-labelledby="scene-cap">
+        <div class="bubble">
+          <small><svg aria-hidden="true"><use href="#i-forward"/></svg>Transféré plusieurs fois</small>
+          <p>«&nbsp;Le grand marché ferme demain.&nbsp;»</p>
+          <time>18:42</time>
+          <span class="stamp stamp--dohi" data-stamp>Dohi</span>
+        </div>
+        <div class="answer">
+          <p class="answer-h"><svg aria-hidden="true"><use href="#i-shield"/></svg>Réponse de la mairie</p>
+          <p>Le marché reste ouvert. Seule l’allée C ferme jeudi, de 6 h à 12 h, pour curer les caniveaux.</p>
+          <span class="proof"><svg aria-hidden="true"><use href="#i-doc"/></svg>Arrêté municipal n° 2026-114</span>
+        </div>
+        <figcaption class="scene-note" id="scene-cap">Exemple de démonstration : une rumeur, le verdict, la preuve.</figcaption>
+      </figure>
+    </div>
+    <dl class="facts wrap">
+      <div><dt>jusqu’aux premiers messages envoyés aux habitants</dt><dd>7 semaines</dd></div>
+      <div><dt>pour l’habitant, sans inscription ni publicité</dt><dd>0 FCFA</dd></div>
+      <div><dt>de l’outil et des données appartiennent à la mairie</dt><dd>100 %</dd></div>
+    </dl>
+  </section>
+
+  <!-- ============================================================ GBAIRAI -->
+  <section class="gbairai" id="gbairai" aria-labelledby="gbairai-h">
+    <div class="wrap">
+      <h2 class="h2" id="gbairai-h">Le gbairai va vite. Chaque silence de la mairie le nourrit. Les habitants s’éloignent.</h2>
+      <div class="gbairai-grid">
+        <ol class="faits">
+          <li><span class="t">2019 à 2023</span><p>À Koumassi, les rumeurs de déguerpissement reviennent (friperie, Grand Campement). La mairie dément après coup.</p></li>
+          <li><time class="t" datetime="2026-06">Juin 2026</time><p>Après les démolitions de Campement, la mairie doit appeler les habitants à «&nbsp;privilégier les sources officielles&nbsp;».</p></li>
+          <li><span class="t">Ce qui change</span><p>Avec C’est pas dohi, la mairie répond pendant que la rumeur circule, pas après.</p></li>
+        </ol>
+        <figure class="compare" aria-labelledby="cmp-cap">
+          <figcaption id="cmp-cap">Ivoiriens qui ont contacté un élu local</figcaption>
+          <div class="cmp-row"><span>2013</span><span class="cmp-bar" aria-hidden="true"><i style="--v:9"></i></span><b>9 %</b></div>
+          <div class="cmp-row cmp-row--now"><span>2021</span><span class="cmp-bar" aria-hidden="true"><i style="--v:27"></i></span><b>27 %</b></div>
+          <p>Trois fois plus en huit ans. Les habitants veulent parler à leur mairie.</p>
+        </figure>
+      </div>
+      <p class="source">Sources : Koaci (2019, 2021, 2023, 2026), Afrobarometer (2021).</p>
+    </div>
+    <div class="ticker" id="ticker">
+      <p class="ticker-label">Le genre de phrases qui circulent (exemples)</p>
+      <div class="ticker-view">
+        <div class="ticker-track">
+          <ul>
+            <li>On va casser la friperie</li>
+            <li>Le marché ferme demain</li>
+            <li>Pas d’eau toute la semaine</li>
+            <li>Les boutiques de la rue 12 vont tomber</li>
+            <li>La vaccination est payante</li>
+          </ul>
+          <ul aria-hidden="true">
+            <li>On va casser la friperie</li>
+            <li>Le marché ferme demain</li>
+            <li>Pas d’eau toute la semaine</li>
+            <li>Les boutiques de la rue 12 vont tomber</li>
+            <li>La vaccination est payante</li>
+          </ul>
+        </div>
+      </div>
+      <button class="ticker-pause" type="button" id="ticker-btn"><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg><span>Mettre en pause</span></button>
+    </div>
+  </section>
+
+  <!-- ============================================================ VERDICT (pinned) -->
+  <section class="verdict on-paper" id="verdict" aria-labelledby="verdict-h">
+    <div class="wrap verdict-grid">
+      <div>
+        <h2 class="h2" id="verdict-h">Une question. Une vérification. Un verdict.</h2>
+        <ol class="beats">
+          <li class="beat is-on" data-beat="1"><div><b>L’habitant demande</b><p>Il colle la rumeur dans l’application, ou l’envoie par WhatsApp.</p></div></li>
+          <li class="beat is-on" data-beat="2"><div><b>La mairie vérifie</b><p>Le service concerné confirme, document signé à l’appui.</p></div></li>
+          <li class="beat is-on" data-beat="3"><div><b>Le verdict part partout</b><p>Application, SMS, WhatsApp et vocal. Le gbairai s’arrête là.</p></div></li>
+        </ol>
+      </div>
+      <article class="doc" aria-label="Exemple de réponse publiée par la mairie">
+        <div class="doc-head">
+          <div>
+            <p class="doc-q">«&nbsp;On dit que le marché ferme demain. C’est vrai&nbsp;?&nbsp;»</p>
+            <p class="doc-who">Question reçue à 18 h 50, quartier Grand Marché</p>
+          </div>
+          <span class="stamp stamp--dohi" data-verdict-stamp>Dohi</span>
+        </div>
+        <div class="doc-a" data-verdict-answer>
+          <h3><svg aria-hidden="true"><use href="#i-shield"/></svg>Réponse de la mairie, 19 h 35</h3>
+          <p>Le marché reste ouvert. Seule l’allée C ferme jeudi, de 6 h à 12 h, pour curer les caniveaux avant la pluie.</p>
+          <ul class="chips" data-verdict-chips>
+            <li><svg aria-hidden="true"><use href="#i-doc"/></svg>Arrêté n° 2026-114</li>
+            <li><svg aria-hidden="true"><use href="#i-phone"/></svg>Application</li>
+            <li><svg aria-hidden="true"><use href="#i-sms"/></svg>SMS</li>
+            <li><svg aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</li>
+            <li><svg aria-hidden="true"><use href="#i-speaker"/></svg>Vocal en dioula</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================================ CANAL -->
+  <section class="canal" id="canal" aria-labelledby="canal-h">
+    <div class="wrap">
+      <h2 class="h2" id="canal-h">Le téléphone est déjà dans la poche. Internet, pas toujours. Alors on passe par tous les canaux.</h2>
+      <dl class="statbox">
+        <div><dt>comptes de paiement par téléphone début 2026 : le téléphone est déjà là.</dt><dd>26,9 M</dd></div>
+        <div><dt>des habitants utilisent Internet. Les autres reçoivent le SMS, le vocal en langue locale, ou passent par un médiateur.</dt><dd>40,7 %</dd></div>
+        <div><dt>L’État a équipé les mairies pour l’état civil. Ce projet les équipe pour le quotidien.</dt><dd>Oct. 2026</dd></div>
+      </dl>
+      <p class="source">Sources : ARTCI via Team France Export, DataReportal, ONECI.</p>
+      <ul class="canal-chans" aria-label="Canaux utilisés">
+        <li><svg aria-hidden="true"><use href="#i-phone"/></svg>Application</li>
+        <li><svg aria-hidden="true"><use href="#i-sms"/></svg>SMS</li>
+        <li><svg aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</li>
+        <li><svg aria-hidden="true"><use href="#i-speaker"/></svg>Vocal en dioula, baoulé, français</li>
+        <li><svg aria-hidden="true"><use href="#i-people"/></svg>Médiateur au guichet et au marché</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ 01 HABITANT -->
+  <section class="parcours" id="habitant" aria-labelledby="habitant-h">
+    <div class="wrap">
+      <div class="parcours-head">
+        <span class="num" aria-hidden="true">01</span>
+        <div>
+          <h2 class="h2" id="habitant-h">L’habitant est prévenu. Il signale. Il voit la mairie agir.</h2>
+          <p class="lead">Gratuit, sans inscription ni publicité. L’application ouvre sur ce qui compte maintenant : l’alerte en cours.</p>
+        </div>
+      </div>
+      <div class="hab-grid">
+        <ul class="feat">
+          <li><svg aria-hidden="true"><use href="#i-bell"/></svg><div><b>L’alerte en premier</b><p>Route inondée, coupure d’eau : l’alerte s’affiche en haut de l’accueil et s’écoute en dioula.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#i-camera"/></svg><div><b>Signaler en trois gestes</b><p>Une photo, un lieu, une catégorie. Puis il suit : reçu, en cours, traité.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#i-shield"/></svg><div><b>Le vrai du faux</b><p>Il soumet une rumeur. La mairie répond avec ses preuves.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#i-medal"/></svg><div><b>Des points pour les gestes utiles</b><p>20 points quand la mairie valide un signalement. Chaque mois, le quartier le plus actif est mis à l’honneur.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#i-lock"/></svg><div><b>Intégrité</b><p>Un bouton mène à SIGNALIS, la plateforme de la HABG, pour signaler la corruption sans donner son nom.</p></div></li>
+        </ul>
+        <div class="demo">
+          <div class="demo-bar">
+            <button class="btn btn--orange btn--sm" type="button" data-app-demo="signaler"><svg aria-hidden="true"><use href="#i-play"/></svg>Lancer la démo</button>
+            <a class="btn btn--line btn--sm" href="app/index.html">Ouvrir en plein écran</a>
+          </div>
+          <div class="frame-app" id="frame-app">
+            <iframe src="app/index.html?embed=1#/accueil" title="Application C’est pas dohi, démo interactive" width="390" height="844" loading="lazy" id="app-frame"></iframe>
+          </div>
+          <ul class="screens" aria-label="Aller à un écran de la démo">
+            <li><button type="button" data-goto="accueil" aria-pressed="true">Accueil</button></li>
+            <li><button type="button" data-goto="alerte" aria-pressed="false">Alerte</button></li>
+            <li><button type="button" data-goto="verifier" aria-pressed="false">Vrai ou dohi</button></li>
+            <li><button type="button" data-goto="signaler-1" aria-pressed="false">Signaler</button></li>
+            <li><button type="button" data-goto="moi" aria-pressed="false">Mes points</button></li>
+          </ul>
+          <p class="demo-note">Démo cliquable, données fictives.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 02 AGENT -->
+  <section class="parcours on-paper" id="agent" aria-labelledby="agent-h">
+    <div class="wrap">
+      <div class="parcours-head">
+        <span class="num" aria-hidden="true">02</span>
+        <div>
+          <h2 class="h2" id="agent-h">L’agent écrit une fois. Le message part partout. En deux minutes.</h2>
+        </div>
+      </div>
+      <ul class="agent-points">
+        <li><b>Un texte, quatre canaux</b><p>Application, SMS, WhatsApp et vocal. L’agent voit ce que reçoit chaque habitant avant de publier.</p></li>
+        <li><b>Le bon service, tout de suite</b><p>Chaque signalement part à la propreté, la voirie, l’éclairage ou l’assainissement.</p></li>
+        <li><b>La preuve de l’action</b><p>Photo avant, photo après. Chaque intervention est datée, et l’habitant est prévenu.</p></li>
+      </ul>
+      <div class="demo-row">
+        <button class="btn btn--ink btn--sm" type="button" data-agent="publish"><svg aria-hidden="true"><use href="#i-send"/></svg>Publier l’alerte dans la démo</button>
+        <button class="btn btn--paper-line btn--sm" type="button" data-agent="signalements">Voir les signalements</button>
+        <a class="btn btn--paper-line btn--sm" href="outils/agent.html">Ouvrir en plein écran</a>
+        <p class="demo-status" id="agent-status" role="status"></p>
+        <p class="demo-note">Démo cliquable, rien n’est envoyé.</p>
+      </div>
+      <div class="frame-tool" data-tool>
+        <iframe src="outils/agent.html?embed=1" title="Espace agent de la mairie, démo interactive" width="1280" height="800" loading="lazy" id="agent-frame"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 03 MAIRE -->
+  <section class="parcours" id="maire" aria-labelledby="maire-h">
+    <div class="wrap">
+      <div class="parcours-head">
+        <span class="num" aria-hidden="true">03</span>
+        <div>
+          <h2 class="h2" id="maire-h">Chaque lundi, le maire voit ce qui bloque. Il relance. Ça avance.</h2>
+        </div>
+      </div>
+      <div class="demo-row maire-row">
+        <a class="btn btn--line btn--sm" href="outils/maire.html">Ouvrir en plein écran</a>
+        <p class="demo-note">Démo cliquable : relancez un service, touchez un repère sur la carte.</p>
+      </div>
+      <div class="frame-tool" data-tool>
+        <iframe src="outils/maire.html?embed=1" title="Tableau de bord du maire, démo interactive" width="1280" height="800" loading="lazy"></iframe>
+      </div>
+          <ul class="maire-list">
+            <li><svg aria-hidden="true"><use href="#i-trash"/></svg><div><b>Ordures non ramassées</b><p>Dépôts sauvages et bacs pleins, par quartier, avec le délai de ramassage.</p></div></li>
+            <li><svg aria-hidden="true"><use href="#i-bulb"/></svg><div><b>Pannes signalées</b><p>Éclairage, caniveaux, voirie : les pannes ouvertes et leur ancienneté.</p></div></li>
+            <li class="is-hot"><svg aria-hidden="true"><use href="#i-wave"/></svg><div><b>Zones inondées</b><p>La carte des rues inondées, mise à jour par les habitants.</p></div></li>
+            <li><svg aria-hidden="true"><use href="#i-shield"/></svg><div><b>Rumeurs du moment</b><p>Les rumeurs signalées par quartier et les réponses déjà publiées.</p></div></li>
+          </ul>
+          <p class="maire-note">La version essentielle est incluse dès l’offre de départ. Le suivi complet reste une option.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ GARANTIES -->
+  <section class="garanties on-paper" id="garanties" aria-labelledby="garanties-h">
+    <div class="wrap">
+      <h2 class="h2" id="garanties-h">Un service public traçable. Chaque demande a un numéro. Chaque action a sa preuve.</h2>
+      <dl class="gar">
+        <div><dt><svg aria-hidden="true"><use href="#i-check"/></svg>Clarté totale</dt><dd>Chaque signalement reçoit un numéro et un statut que l’habitant peut suivre.</dd></div>
+        <div><dt><svg aria-hidden="true"><use href="#i-check"/></svg>Fluidité</dt><dd>Le signalement part directement au bon service : propreté, voirie, éclairage, assainissement.</dd></div>
+        <div><dt><svg aria-hidden="true"><use href="#i-check"/></svg>Preuve d’action</dt><dd>Photo avant et après : chaque intervention est datée et prouvée.</dd></div>
+        <div><dt><svg aria-hidden="true"><use href="#i-check"/></svg>Accompagnement humain</dt><dd>Les médiateurs aident à signaler par SMS, WhatsApp ou appel. Leur aide est gratuite.</dd></div>
+        <div class="is-integrity"><dt><svg aria-hidden="true"><use href="#i-lock"/></svg>Alerte intégrité</dt><dd>Les cas de corruption partent vers SIGNALIS (HABG), sans passer par les agents mis en cause.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============================================================ MÉDIATEURS -->
+  <section class="mediateurs on-paper" id="mediateurs" aria-labelledby="mediateurs-h">
+    <div class="wrap">
+      <h2 class="h2" id="mediateurs-h">Pas d’Internet&nbsp;? Un médiateur fait la démarche avec vous.</h2>
+      <ul class="roles">
+        <li><b>Unie Africa</b><p>Recrute, encadre et suit les jeunes médiateurs du quartier.</p></li>
+        <li><b>Big Five</b><p>Forme les médiateurs et leur donne un accès spécial à l’application.</p></li>
+        <li><b>La mairie</b><p>Accueille les médiateurs au guichet et dans les quartiers.</p></li>
+      </ul>
+      <p class="lead">Au guichet et au marché, le médiateur fait la démarche avec l’habitant, qui reçoit une confirmation par SMS. Pour les jeunes du quartier, c’est un emploi.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ ÉTAPES -->
+  <section class="etapes" id="etapes" aria-labelledby="etapes-h">
+    <div class="wrap">
+      <h2 class="h2" id="etapes-h">Six étapes. Un arrêt possible après chacune. Un service livré à chaque fois.</h2>
+      <ol class="steps" id="steps">
+        <li class="step is-base"><span class="step-n">0</span><b>État des lieux</b><span class="tag">Offre de départ</span><span class="dur">3 semaines, à la signature</span></li>
+        <li class="step is-base"><span class="step-n">1</span><b>Informer et alerter</b><span class="tag">Offre de départ</span><span class="dur">4 semaines, après l’étape 0</span></li>
+        <li class="step"><span class="step-n">2</span><b>Site internet de la mairie</b><span class="tag">Option</span><span class="dur">7 semaines, après l’étape 0</span></li>
+        <li class="step"><span class="step-n">3</span><b>Rendez-vous au guichet</b><span class="tag">Option</span><span class="dur">10 semaines, après l’étape 2</span></li>
+        <li class="step is-base"><span class="step-n">4</span><b>Application C’est pas dohi</b><span class="tag">Offre de départ</span><span class="dur">8 semaines, après l’étape 1</span></li>
+        <li class="step"><span class="step-n">5</span><b>Suivi pour le maire</b><span class="tag">Option</span><span class="dur">8 semaines, après l’étape 3</span></li>
+      </ol>
+      <div class="etapes-notes">
+        <div><b>Premiers résultats en 7 semaines</b><p>État des lieux en 3 semaines, premières alertes 4 semaines plus tard.</p></div>
+        <div><b>Formation incluse</b><p>Agents municipaux et médiateurs sont formés sur les vrais outils, avec un suivi de 30 jours.</p></div>
+        <div><b>La mairie reste propriétaire</b><p>L’outil et toutes ses données appartiennent à la mairie.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ BUDGET -->
+  <section class="budget on-paper" id="budget" aria-labelledby="budget-h">
+    <div class="wrap">
+      <h2 class="h2" id="budget-h">Clé en main. Étape par étape. Un dossier de cofinancement prêt.</h2>
+      <div class="budget-grid">
+        <p class="price">15 M FCFA<small>pour l’offre de départ, hors taxes, livrée en 12 semaines</small></p>
+        <div>
+          <div class="table-wrap">
+            <table class="tbl">
+              <caption>Ce que la mairie achète</caption>
+              <thead><tr><th scope="col">Ligne</th><th scope="col" class="n">Au départ (FCFA HT)</th><th scope="col" class="n">Chaque mois (FCFA HT)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Offre de départ : état des lieux, signalements (ordures, pannes, inondations), application, outil des agents et suivi essentiel du maire</th><td class="n" data-label="Au départ (FCFA HT)">15 000 000</td><td class="n" data-label="Chaque mois (FCFA HT)">1 700 000</td></tr>
+                <tr><th scope="row">Option : site internet</th><td class="n" data-label="Au départ (FCFA HT)">13 500 000</td><td class="n" data-label="Chaque mois (FCFA HT)">500 000</td></tr>
+                <tr><th scope="row">Option : rendez-vous au guichet</th><td class="n" data-label="Au départ (FCFA HT)">À chiffrer</td><td class="n" data-label="Chaque mois (FCFA HT)">À chiffrer</td></tr>
+                <tr><th scope="row">Option : suivi complet pour le maire</th><td class="n" data-label="Au départ (FCFA HT)">12 000 000</td><td class="n" data-label="Chaque mois (FCFA HT)">600 000</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="budget-notes">
+            <p>Le rendez-vous au guichet sera chiffré après l’état des lieux. Prix des options estimés, à confirmer. Non compris : SMS, matériel et TVA. Le montant mensuel paie le fonctionnement de l’outil, ses mises à jour, les statistiques et l’assistance.</p>
+            <p class="cofi"><svg aria-hidden="true"><use href="#i-check"/></svg>Un dossier de cofinancement est prêt : bailleurs, coopération décentralisée, fonds numérique.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ CRAINTES -->
+  <section class="craintes on-paper" id="craintes" aria-labelledby="craintes-h">
+    <div class="wrap">
+      <h2 class="h2" id="craintes-h">Cinq craintes, cinq réponses.</h2>
+      <ul class="fears">
+        <li><q>Le budget de la mairie est limité.</q><p><svg aria-hidden="true"><use href="#i-check"/></svg>La mairie s’engage étape par étape. Un dossier est prêt pour demander un financement.</p></li>
+        <li><q>Beaucoup d’habitants n’ont pas Internet.</q><p><svg aria-hidden="true"><use href="#i-check"/></svg>SMS, WhatsApp, guichet et médiateurs.</p></li>
+        <li><q>Les agents s’inquiètent.</q><p><svg aria-hidden="true"><use href="#i-check"/></svg>Formation, et un agent référent dans chaque service.</p></li>
+        <li><q>L’État fait déjà l’état civil.</q><p><svg aria-hidden="true"><use href="#i-check"/></svg>L’état civil reste sur le service de l’État. C’est pas dohi couvre le quotidien.</p></li>
+        <li><q>La mairie dépendra de Big Five.</q><p><svg aria-hidden="true"><use href="#i-check"/></svg>L’outil et les données sont remis à la mairie.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ COMMENCER -->
+  <section class="commencer" id="commencer" aria-labelledby="commencer-h">
+    <div class="wrap">
+      <h2 class="h2" id="commencer-h">Pour commencer, un rendez-vous et trois semaines.</h2>
+      <ol class="start-steps">
+        <li>La mairie choisit l’offre de départ.</li>
+        <li>Big Five passe trois semaines dans la mairie pour l’état des lieux.</li>
+        <li>Quatre semaines plus tard, la mairie envoie ses premiers messages aux habitants.</li>
+      </ol>
+      <div class="contact">
+        <!-- TODO: remplacer par le vrai lien de prise de rendez-vous ou l’adresse de contact de Big Five. -->
+        <p class="todo"><b>Prise de rendez-vous : bientôt disponible.</b>Les coordonnées de Big Five seront ajoutées ici.</p>
+        <a class="btn btn--ink" href="#habitant">Revoir la démo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <img class="foot-logo" src="assets/img/bigfive-blanc.png" alt="Big Five" width="845" height="531" loading="lazy">
+    <div class="foot-text">
+      <p>C’est pas dohi est une proposition de Big Five pour les mairies de Côte d’Ivoire.</p>
+      <p>Prototype : les écrans montrent des données de démonstration et des lieux fictifs. Le logotype C’est pas dohi est provisoire. Les chiffres du gbairai et du téléphone viennent des sources citées.</p>
+    </div>
+    <ul class="foot-links">
+      <li><a href="ecrans/index.html">Voir tous les écrans</a></li>
+      <li><a href="app/index.html">L’application</a></li>
+      <li><a href="outils/agent.html">L’espace agent</a></li>
+      <li><a href="outils/maire.html">Le tableau du maire</a></li>
+    </ul>
+  </div>
+</footer>
+
+<svg class="sprite" aria-hidden="true"><defs>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-forward" viewBox="0 0 24 24"><path d="M14 5l6 6-6 6"/><path d="M20 11H10a6 6 0 0 0-6 6v2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.4 3.2 8.1 7.5 9 4.3-.9 7.5-4.6 7.5-9V6z"/><path d="m8.6 12.2 2.4 2.4 4.4-4.8"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 24 24"><path d="M4.5 4.5h15a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9.5l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.2 20.2 5.4 16.4A8.2 8.2 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a3.6 3.6 0 0 1-1.8-1.8l.8-1-1-2z"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.9 0 5 2.2 5 5.3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></symbol>
+  <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.8 6 3h4l2 5M15.5 9.8 18 3h-4l-2 5"/><path d="m12 12 .9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13"/><path d="M10 11v5.5M14 11v5.5"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2.5 15.5c1.6 0 1.6-1.5 3.2-1.5s1.6 1.5 3.2 1.5 1.6-1.5 3.1-1.5 1.6 1.5 3.2 1.5 1.6-1.5 3.2-1.5 1.6 1.5 3.1 1.5"/><path d="M2.5 20c1.6 0 1.6-1.5 3.2-1.5S7.3 20 8.9 20s1.6-1.5 3.1-1.5 1.6 1.5 3.2 1.5 1.6-1.5 3.2-1.5 1.6 1.5 3.1 1.5"/><path d="M12 3v7.5M9 7.5l3 3 3-3"/></symbol>
+</defs></svg>
+</body>
+</html>

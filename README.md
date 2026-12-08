@@ -1,2 +1,39 @@
 # mairienumerique
-demo
+
+Prototype de **C’est pas dohi**, proposé par Big Five aux mairies de Côte d’Ivoire. La mairie prévient ses habitants, répond aux rumeurs avec des preuves, reçoit les signalements avec photo, et le maire voit chaque lundi ce qui bloque.
+
+Toutes les données sont des données de démonstration. Les lieux sont fictifs. Le logotype C’est pas dohi est provisoire.
+
+## Ouvrir
+
+Le site est statique : pas d’installation, pas de compilation. Ouvrez les fichiers dans un navigateur, en double-cliquant ou depuis n’importe quel serveur statique. Tout fonctionne hors ligne (polices et bibliothèques sont dans `assets/`).
+
+| Page | Fichier | Pour qui |
+|---|---|---|
+| Présentation | `index.html` | Le maire et son cabinet : le problème, les trois parcours en démo vivante, les étapes, le budget |
+| Planche des écrans | `ecrans/index.html` | L’équipe : les 16 écrans de l’app, leurs états (vide, chargement, erreur), l’espace agent et le tableau du maire |
+| Application de l’habitant | `app/index.html` | Démo cliquable, sur téléphone ou sur ordinateur |
+| Espace agent | `outils/agent.html` | Publier un message sur 4 canaux, traiter les signalements |
+| Tableau du maire | `outils/maire.html` | Ce qui bloque cette semaine, la carte, les rumeurs |
+
+### Options d’adresse
+
+- `app/index.html#/alerte` ouvre un écran précis. Les noms : `accueil`, `alerte`, `verifier`, `rumeur`, `signaler-1`, `signaler-2`, `signaler-3`, `envoye`, `suivi`, `agenda`, `moi`, `recompenses`, `quartiers`, `parrainer`, `sources`, `integrite`.
+- `?etat=vide`, `?etat=chargement` ou `?etat=erreur` montre l’état d’une liste. Avec `?etat=erreur`, l’envoi d’un signalement échoue une fois, puis réussit.
+- `?static=1` fige les animations (pour les captures).
+- `?embed=1` adapte la page à un cadre (utilisé par la présentation et la planche).
+
+## Fichiers
+
+- `DESIGN.md` : la direction de design (couleurs, typographie, gestes, raisons de chaque choix).
+- `assets/css/tokens.css` : les couleurs, polices et ombres, partagées par toutes les pages.
+- `assets/css/deck.css`, `assets/js/deck.js` : la présentation. Le mouvement utilise GSAP, ScrollTrigger et Lenis (dans `assets/vendor/`). Sans JavaScript, ou avec « réduire les animations », tout le contenu reste visible.
+- `app/` : l’application de l’habitant.
+- `outils/` : l’espace agent et le tableau du maire.
+- `ecrans/` : la planche des écrans.
+
+## À compléter avant d’envoyer
+
+- **Prise de rendez-vous** : la section « Pour commencer » affiche « bientôt disponible ». Il faut le vrai lien ou le contact de Big Five (repère `TODO` dans `index.html`).
+- **Durée de l’offre de départ** : le deck d’origine annonce 12 semaines, mais ses étapes 0, 1 et 4 font 3 + 4 + 8 = 15 semaines. La présentation reprend les chiffres du deck : à trancher.
+- **Logotype** : provisoire, à remplacer par le logo définitif.

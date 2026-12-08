@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tous les écrans du prototype C’est pas dohi : l’application de l’habitant, ses états, l’espace agent et le tableau du maire. Données de démonstration.">
+<title>Tous les écrans, C’est pas dohi (prototype Big Five)</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="ecrans.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="ecrans.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../index.html" aria-label="Retour à la présentation C’est pas dohi">
+      <span class="logo" aria-hidden="true"><span class="logo-a">c’est pas</span><span class="logo-b">dohi</span></span>
+      <span class="back">Retour à la présentation</span>
+    </a>
+    <nav aria-label="Parties de la planche">
+      <ul class="jump">
+        <li><a href="#application">Application</a></li>
+        <li><a href="#etats">États</a></li>
+        <li><a href="#agent">Agent</a></li>
+        <li><a href="#maire">Maire</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+  <div class="wrap intro">
+    <h1>Tous les écrans</h1>
+    <p>Les seize écrans de l’application, leurs états, l’espace agent et le tableau du maire. Chaque écran est la vraie page : on peut cliquer dedans.</p>
+    <p class="demo"><b>Démo</b> Données fictives, lieux fictifs, logotype provisoire.</p>
+  </div>
+
+  <!-- ============================================================ APPLICATION -->
+  <section class="part" id="application" aria-labelledby="application-h">
+    <div class="wrap">
+      <h2 id="application-h">L’application de l’habitant</h2>
+      <p class="part-lead">Gratuite, sans inscription. Elle s’ouvre sur ce qui compte maintenant. Chaque écran a un seul travail.</p>
+
+      <div class="group">
+        <h3>Être prévenu</h3>
+        <ul class="shots">
+          <li class="shot">
+            <div class="ph"><iframe src="../app/index.html?embed=1&amp;static=1#/accueil" title="Écran Accueil" width="390" height="844" loading="lazy"></iframe></div>
+            <h4>Accueil</h4>
+            <p>L’alerte en cours passe en premier. Dessous, la dernière rumeur tranchée, avec sa preuve.</p>
+            <a class="open" href="../app/index.html#/accueil">Ouvrir l’écran</a>
+          </li>
+          <li class="shot">
+            <div class="ph"><iframe src="../app/index.html?embed=1&amp;static=1#/alerte" title="Écran Alerte" width="390" height="844" loading="lazy"></iframe></div>
+            <h4>Alerte</h4>
+            <p>Ce qu’il faut faire en deux lignes, la déviation sur la carte, l’écoute en dioula, baoulé ou français.</p>
+            <a class="open" href="../app/index.html#/alerte">Ouvrir l’écran</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <h3>Vrai ou dohi</h3>
+        <ul class="shots">
+          <li class="shot">
+            <div class="ph"><iframe src="../app/index.html?embed=1&amp;static=1#/verifier" title="Écran Vrai ou dohi" width="390" height="844" loading="lazy"></iframe></div>
+            <h4>Vrai ou dohi</h4>
+            <p>On écrit ce qu’on a entendu. Les rumeurs déjà tranchées se filtrent par verdict.</p>
+            <a class="open" href="../app/index.html#/verifier">Ouvrir l’écran</a>
+          </li>
+          <li class="shot">
+            <div class="ph"><iframe src="../app/index.html?embed=1&amp;static=1#/rumeur" title="Écran Réponse de la mairie" width="390" height="844" loading="lazy"></iframe></div>
+            <h4>Réponse de la mairie</h4>
+            <p>Le verdict, le service qui l’a donné et l’heure, puis les preuves : arrêté signé, photo.</p>
+            <a class="open" href="../app/index.html#/rumeur">Ouvrir l’écran</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <h3>Signaler un problème</h3>
+        <ul class="shots">
+          <li class="shot">
+            <div class="ph"><iframe src="../app/index.html?embed=1&amp;static=1#/signaler-1" title="Écran Signaler, étape 1" width="390" height="844" loading="lazy"></iframe></div>
+            <h4>Étape 1, la photo</h4>
+            <p>Sans photo, le bouton Continuer reste fermé et dit pourquoi.</p>
+            <a class="open" href="../app/index.html#/signaler-1">Ouvrir l’écran</a>
+          </li>
+          <li class="shot">
+            <div class="ph"><iframe src="../app/index.html?embed=1&amp;static=1#/signaler-2" title="Écran Signaler, étape 2" width="390" height="844" loading="lazy"></iframe></div>
+            <h4>Étape 2, le problème</h4>
+            <p>Chaque choix nomme le service qui le reçoit. Pour «&nbsp;Autre&nbsp;», la mairie trie.</p>
+            <a class="open" href="../app/index.html#/signaler-2">Ouvrir l’écran</a>
+          </li>
+          <li class="shot">
+            <div class="ph"><iframe src="../app/index.html?embed=1&amp;static=1#/signaler-3" title="Écran Signaler, étape 3" width="390" height="844" loading="lazy"></iframe></div>
+            <h4>Étape 3, le lieu</h4>
+            <p>Lieu détecté, récapitulatif, envoi. Sans réseau, le signalement attend sur le téléphone.</p>
+            <a class="open" href="../app/index.html#/signaler-3">Ouvrir l’écran</a>
+          </li>
+          <li class="shot">
+            <div class="ph"><iframe src="../app/index.html?embed=1&amp;static=1#/envoye" title="Écran Signalement envoyé" width="390" height="844" loading="lazy"></iframe></div>
+            <h4>Signalement envoyé</h4>
+            <p>Un numéro, l’heure, et les trois étapes à suivre : reçu, en cours, traité.</p>
+            <a class="open" href="../app/index.html#/envoye">Ouvrir l’écran</a>
+          </li>
+          <li class="shot">
+            <div class="ph"><iframe src="../app/index.html?embed=1&amp;static=1#/suivi" title="Écran Mes signalements" width="390" height="844" loading="lazy"></iframe></div>
+            <h4>Mes signalements</h4>
+            <p>Chaque signalement montre son service et son délai. On glisse pour voir avant et après.</p>
+            <a class="open" href="../app/index.html#/suivi">Ouvrir l’écran</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <h3>Vivre son quartier</h3>
+        <ul class="shots">
+          <li class="shot">
+            <div class="ph"><iframe src="../app/index.html?embed=1&amp;static=1#/agenda" title="Écran Agenda" width="390" height="844" loading="lazy"></iframe></div>
+            <h4>Agenda</h4>
+            <p>Mairie, culture, santé et sport au même endroit, avec l’ajout au calendrier.</p>
+            <a class="open" href="../app/index.html#/agenda">Ouvrir l’écran</a>
+          </li>
+          <li class="shot">
+            <div class="ph"><iframe src="../app/index.html?embed=1&amp;static=1#/moi" title="Écran Mes points" width="390" height="844" loading="lazy"></iframe></div>
+            <h4>Mes points</h4>
+            <p>Le total, ce qui manque pour la prochaine récompense, et les gestes qui ont rapporté.</p>
+            <a class="open" href="../app/index.html#/moi">Ouvrir l’écran</a>
+          </li>
+          <li class="shot">
+            <div class="ph"><iframe src="../app/index.html?embed=1&amp;static=1#/recompenses" title="Écran Récompenses" width="390" height="844" loading="lazy"></iframe></div>
+            <h4>Récompenses</h4>
+            <p>Des récompenses que la mairie peut tenir : passage prioritaire, invitation, vidéo du quartier.</p>
+            <a class="open" href="../app/index.html#/recompenses">Ouvrir l’écran</a>
+          </li>
+          <li class="shot">
+            <div class="ph"><iframe src="../app/index.html?embed=1&amp;static=1#/quartiers" title="Écran Quartiers du mois" width="390" height="844" loading="lazy"></iframe></div>
+            <h4>Quartiers du mois</h4>
+            <p>Le classement des quartiers par points. Le quartier de l’habitant est marqué.</p>
+            <a class="open" href="../app/index.html#/quartiers">Ouvrir l’écran</a>
+          </li>
+          <li class="shot">
+            <div class="ph"><iframe src="../app/index.html?embed=1&amp;static=1#/parrainer" title="Écran Parrainer un voisin" width="390" height="844" loading="lazy"></iframe></div>
+            <h4>Parrainer un voisin</h4>
+            <p>Un code à partager par WhatsApp ou SMS. 15 points par voisin inscrit.</p>
+            <a class="open" href="../app/index.html#/parrainer">Ouvrir l’écran</a>
+          </li>
+          <li class="shot">
+            <div class="ph"><iframe src="../app/index.html?embed=1&amp;static=1#/sources" title="Écran Mes sources" width="390" height="844" loading="lazy"></iframe></div>
+            <h4>Mes sources</h4>
+            <p>Mairie, école, centre de santé, marché : l’habitant choisit qui peut lui écrire.</p>
+            <a class="open" href="../app/index.html#/sources">Ouvrir l’écran</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <h3>Intégrité</h3>
+        <ul class="shots">
+          <li class="shot">
+            <div class="ph"><iframe src="../app/index.html?embed=1&amp;static=1#/integrite" title="Écran Intégrité" width="390" height="844" loading="lazy"></iframe></div>
+            <h4>Signaler la corruption</h4>
+            <p>Le bouton mène à SIGNALIS, la plateforme de la HABG. Le signalement ne passe pas par les agents de la mairie.</p>
+            <a class="open" href="../app/index.html#/integrite">Ouvrir l’écran</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ ÉTATS -->
+  <section class="part part--states" id="etats" aria-labelledby="etats-h">
+    <div class="wrap">
+      <h2 id="etats-h">Quand la liste est vide, lente ou en panne</h2>
+      <p class="part-lead">Chaque liste a trois autres états. Chacun dit ce qui se passe et ce qu’on peut faire. Choisissez un état sous l’écran.</p>
+      <ul class="shots shots--states">
+        <li class="shot">
+          <div class="ph"><iframe name="etat-verifier" src="../app/index.html?embed=1&amp;static=1#/verifier" title="Vrai ou dohi, état choisi" width="390" height="844" loading="lazy"></iframe></div>
+          <h3 class="h-state">Vrai ou dohi</h3>
+          <ul class="pick" aria-label="État de l’écran Vrai ou dohi">
+            <li><a href="../app/index.html?embed=1&amp;static=1#/verifier" target="etat-verifier" aria-current="true">Rempli</a></li>
+            <li><a href="../app/index.html?embed=1&amp;static=1&amp;etat=vide#/verifier" target="etat-verifier">Vide</a></li>
+            <li><a href="../app/index.html?embed=1&amp;static=1&amp;etat=chargement#/verifier" target="etat-verifier">Chargement</a></li>
+            <li><a href="../app/index.html?embed=1&amp;static=1&amp;etat=erreur#/verifier" target="etat-verifier">Erreur</a></li>
+          </ul>
+        </li>
+        <li class="shot">
+          <div class="ph"><iframe name="etat-suivi" src="../app/index.html?embed=1&amp;static=1&amp;etat=vide#/suivi" title="Mes signalements, état choisi" width="390" height="844" loading="lazy"></iframe></div>
+          <h3 class="h-state">Mes signalements</h3>
+          <ul class="pick" aria-label="État de l’écran Mes signalements">
+            <li><a href="../app/index.html?embed=1&amp;static=1#/suivi" target="etat-suivi">Rempli</a></li>
+            <li><a href="../app/index.html?embed=1&amp;static=1&amp;etat=vide#/suivi" target="etat-suivi" aria-current="true">Vide</a></li>
+            <li><a href="../app/index.html?embed=1&amp;static=1&amp;etat=chargement#/suivi" target="etat-suivi">Chargement</a></li>
+            <li><a href="../app/index.html?embed=1&amp;static=1&amp;etat=erreur#/suivi" target="etat-suivi">Erreur</a></li>
+          </ul>
+        </li>
+        <li class="shot">
+          <div class="ph"><iframe name="etat-agenda" src="../app/index.html?embed=1&amp;static=1&amp;etat=chargement#/agenda" title="Agenda, état choisi" width="390" height="844" loading="lazy"></iframe></div>
+          <h3 class="h-state">Agenda</h3>
+          <ul class="pick" aria-label="État de l’écran Agenda">
+            <li><a href="../app/index.html?embed=1&amp;static=1#/agenda" target="etat-agenda">Rempli</a></li>
+            <li><a href="../app/index.html?embed=1&amp;static=1&amp;etat=vide#/agenda" target="etat-agenda">Vide</a></li>
+            <li><a href="../app/index.html?embed=1&amp;static=1&amp;etat=chargement#/agenda" target="etat-agenda" aria-current="true">Chargement</a></li>
+            <li><a href="../app/index.html?embed=1&amp;static=1&amp;etat=erreur#/agenda" target="etat-agenda">Erreur</a></li>
+          </ul>
+        </li>
+        <li class="shot">
+          <div class="ph"><iframe name="etat-sources" src="../app/index.html?embed=1&amp;static=1&amp;etat=erreur#/sources" title="Mes sources, état choisi" width="390" height="844" loading="lazy"></iframe></div>
+          <h3 class="h-state">Mes sources</h3>
+          <ul class="pick" aria-label="État de l’écran Mes sources">
+            <li><a href="../app/index.html?embed=1&amp;static=1#/sources" target="etat-sources">Rempli</a></li>
+            <li><a href="../app/index.html?embed=1&amp;static=1&amp;etat=vide#/sources" target="etat-sources">Vide</a></li>
+            <li><a href="../app/index.html?embed=1&amp;static=1&amp;etat=chargement#/sources" target="etat-sources">Chargement</a></li>
+            <li><a href="../app/index.html?embed=1&amp;static=1&amp;etat=erreur#/sources" target="etat-sources" aria-current="true">Erreur</a></li>
+          </ul>
+        </li>
+      </ul>
+      <p class="part-note">L’envoi sans réseau se voit dans l’étape 3 : <a href="../app/index.html?etat=erreur#/signaler-3">ouvrir le signalement en échec d’envoi</a>, puis toucher «&nbsp;Envoyer le signalement&nbsp;».</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ AGENT -->
+  <section class="part" id="agent" aria-labelledby="agent-h">
+    <div class="wrap">
+      <h2 id="agent-h">L’espace agent</h2>
+      <p class="part-lead">Un texte, quatre canaux, avec l’aperçu de ce que reçoit chaque habitant. Puis la file des signalements, du plus ancien au plus récent.</p>
+      <ul class="pick pick--tool" aria-label="Vue de l’espace agent">
+        <li><a href="../outils/agent.html?embed=1&amp;static=1#publier" target="vue-agent" aria-current="true">Publier</a></li>
+        <li><a href="../outils/agent.html?embed=1&amp;static=1#rumeurs" target="vue-agent">Répondre à une rumeur</a></li>
+        <li><a href="../outils/agent.html?embed=1&amp;static=1#signalements" target="vue-agent">Signalements</a></li>
+        <li><a href="../outils/agent.html?embed=1&amp;static=1&amp;etat=vide#signalements" target="vue-agent">File vide</a></li>
+        <li><a href="../outils/agent.html?embed=1&amp;static=1&amp;etat=chargement#signalements" target="vue-agent">Chargement</a></li>
+        <li><a href="../outils/agent.html?embed=1&amp;static=1&amp;etat=erreur#signalements" target="vue-agent">Erreur</a></li>
+        <li><a href="../outils/agent.html?embed=1&amp;static=1&amp;etat=erreur#publier" target="vue-agent">SMS en échec</a></li>
+      </ul>
+      <div class="tool" data-tool>
+        <iframe name="vue-agent" src="../outils/agent.html?embed=1&amp;static=1#publier" title="Espace agent, vue choisie" width="1280" height="800" loading="lazy"></iframe>
+      </div>
+      <p class="part-note">Pour «&nbsp;SMS en échec&nbsp;», touchez Publier dans l’écran : l’aperçu SMS passe au rouge et un bouton renvoie le message. <a href="../outils/agent.html">Ouvrir l’espace agent en plein écran</a></p>
+    </div>
+  </section>
+
+  <!-- ============================================================ MAIRE -->
+  <section class="part" id="maire" aria-labelledby="maire-h">
+    <div class="wrap">
+      <h2 id="maire-h">Le tableau du maire</h2>
+      <p class="part-lead">Ce qui bloque cette semaine, du plus en retard au moins en retard, avec un bouton pour relancer le service. Puis la carte et les rumeurs.</p>
+      <ul class="pick pick--tool" aria-label="État du tableau du maire">
+        <li><a href="../outils/maire.html?embed=1&amp;static=1" target="vue-maire" aria-current="true">Rempli</a></li>
+        <li><a href="../outils/maire.html?embed=1&amp;static=1&amp;etat=vide" target="vue-maire">Rien à régler</a></li>
+        <li><a href="../outils/maire.html?embed=1&amp;static=1&amp;etat=chargement" target="vue-maire">Chargement</a></li>
+        <li><a href="../outils/maire.html?embed=1&amp;static=1&amp;etat=erreur" target="vue-maire">Erreur</a></li>
+      </ul>
+      <div class="tool" data-tool>
+        <iframe name="vue-maire" src="../outils/maire.html?embed=1&amp;static=1" title="Tableau du maire, état choisi" width="1280" height="800" loading="lazy"></iframe>
+      </div>
+      <p class="part-note"><a href="../outils/maire.html">Ouvrir le tableau du maire en plein écran</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="../assets/img/bigfive-blanc.png" alt="Big Five" width="845" height="531" loading="lazy">
+    <p>Prototype Big Five pour les mairies de Côte d’Ivoire. Données de démonstration, lieux fictifs, logotype provisoire.</p>
+    <a href="../index.html">Revoir la présentation</a>
+  </div>
+</footer>
+</body>
+</html>
