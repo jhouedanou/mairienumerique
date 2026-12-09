@@ -670,7 +670,7 @@ button.code:hover { box-shadow: inset 0 0 0 4px var(--encre); }
 .sheet-head .h-sm { margin: 0; }
 .sheet > p { margin-top: 4px; }
 .grab { display: block; width: 40px; height: 5px; border-radius: 3px; background: var(--papier-3); margin: 0 auto; }
-.share-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 20px; }
+.share-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 20px; }
 .share-grid button { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; border-radius: 16px; padding: 4px 0; }
 .share-grid button:hover .sh { box-shadow: inset 0 0 0 2.5px var(--encre); }
 .sh { width: 58px; height: 58px; border-radius: 18px; background: var(--papier-2); display: grid; place-items: center; font-size: 26px; transition: box-shadow .15s; }

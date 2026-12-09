@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Prototype de l’espace agent de C’est pas dohi : écrire un message une fois et le publier sur l’application, le SMS, WhatsApp et le vocal. Données de démonstration.">
+<meta name="description" content="Prototype de l’espace agent de C’est pas dohi : écrire un message une fois et le publier sur l’application, WhatsApp et le vocal. Données de démonstration.">
 <title>C’est pas dohi, espace agent de la mairie (prototype)</title>
 <link rel="stylesheet" href="../assets/css/tokens.css">
 <link rel="stylesheet" href="outils.css">
@@ -81,7 +81,6 @@
             <legend>Canaux</legend>
             <div class="chans" id="chans" aria-describedby="err-c">
               <button type="button" class="chan" role="switch" aria-checked="true" data-ch="app"><span class="chan-ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><span><b>Application</b><span>Notification et écran d’accueil</span></span><span class="sw" aria-hidden="true"></span></button>
-              <button type="button" class="chan" role="switch" aria-checked="true" data-ch="sms"><span class="chan-ico"><svg aria-hidden="true"><use href="#i-sms"/></svg></span><span><b>SMS</b><span>Les numéros inscrits dans ces quartiers</span></span><span class="sw" aria-hidden="true"></span></button>
               <button type="button" class="chan" role="switch" aria-checked="true" data-ch="wa"><span class="chan-ico"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><span><b>WhatsApp</b><span>Chaîne officielle de la mairie</span></span><span class="sw" aria-hidden="true"></span></button>
               <button type="button" class="chan" role="switch" aria-checked="true" data-ch="voc"><span class="chan-ico"><svg aria-hidden="true"><use href="#i-speaker"/></svg></span><span><b>Message vocal</b><span>Dioula, baoulé et français</span></span><span class="sw" aria-hidden="true"></span></button>
             </div>
@@ -90,12 +89,12 @@
 
           <div class="publish">
             <button type="submit" class="btn btn--orange" id="go"><svg aria-hidden="true"><use href="#i-send"/></svg><span data-go-label>Publier l’alerte partout</span></button>
-            <p class="reach" id="reach"><b>2 quartiers, 4 canaux.</b> Chaque habitant inscrit le reçoit sur les canaux qu’il utilise.</p>
+            <p class="reach" id="reach"><b>2 quartiers, 3 canaux.</b> Chaque habitant inscrit le reçoit sur les canaux qu’il utilise.</p>
           </div>
           <div class="notice publish-notice" id="pub-error" role="alert" hidden>
             <svg aria-hidden="true"><use href="#i-alert"/></svg>
-            <span>Le SMS n’est pas parti : le réseau de l’opérateur ne répond pas. Les autres canaux sont publiés.</span>
-            <button type="button" class="btn btn--ink btn--sm" id="resend">Renvoyer le SMS</button>
+            <span>Le message WhatsApp n’est pas parti : la chaîne de la mairie ne répond pas. Les autres canaux sont publiés.</span>
+            <button type="button" class="btn btn--ink btn--sm" id="resend">Renvoyer sur WhatsApp</button>
           </div>
           <p class="sr-only" role="status" id="pub-status"></p>
         </form>
@@ -105,10 +104,6 @@
           <article class="pv" data-pv="app" aria-label="Aperçu application">
             <div class="pv-h"><svg aria-hidden="true"><use href="#i-phone"/></svg>Application<span class="pv-st" data-st>Aperçu</span></div>
             <div class="pv-body"><div class="notif"><span class="notif-ico" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><div><b data-o="t"></b><p data-o="m"></p></div></div></div>
-          </article>
-          <article class="pv" data-pv="sms" aria-label="Aperçu SMS">
-            <div class="pv-h"><svg aria-hidden="true"><use href="#i-sms"/></svg>SMS<span class="pv-st" data-st>Aperçu</span></div>
-            <div class="pv-body"><p class="bubble"><b data-prefix>Alerte mairie</b><span data-o="t"></span>. <span data-o="m"></span><small>21:10</small></p></div>
           </article>
           <article class="pv" data-pv="wa" aria-label="Aperçu WhatsApp">
             <div class="pv-h"><svg aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp<span class="pv-st" data-st>Aperçu</span></div>

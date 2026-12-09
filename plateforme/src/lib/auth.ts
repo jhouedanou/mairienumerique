@@ -1,10 +1,8 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
-import { phoneNumber } from "better-auth/plugins";
+import { anonymous } from "better-auth/plugins";
 import { db, schema } from "@/db";
-import { sendSms } from "./sms";
-import { isIvorianPhone } from "./phone";
 
 export const auth = betterAuth({
   appName: "C’est pas dohi",
@@ -25,24 +23,17 @@ export const auth = betterAuth({
   rateLimit: {
     enabled: true,
     customRules: {
-      "/phone-number/send-otp": { window: 60, max: 3 },
+      "/sign-in/anonymous": { window: 60, max: 5 },
       "/sign-in/email": { window: 60, max: 5 },
     },
   },
   plugins: [
-    // Residents sign in with their phone: a 6-digit code by SMS, an account on first login.
-    phoneNumber({
-      otpLength: 6,
-      expiresIn: 300,
-      allowedAttempts: 5,
-      phoneNumberValidator: isIvorianPhone,
-      sendOTP: async ({ phoneNumber: to, code }) => {
-        await sendSms(to, `C’est pas dohi : votre code est ${code}. Il expire dans 5 minutes.`);
-      },
-      signUpOnVerification: {
-        getTempEmail: (p) => `${p.replace(/\D/g, "")}@habitant.cestpasdohi.local`,
-        getTempName: () => "Habitant",
-      },
+    // Residents get an account on their phone without a code: one tap, no SMS.
+    // Kept when the same browser later signs in as staff (no deletion on link).
+    anonymous({
+      emailDomainName: "habitant.cestpasdohi.local",
+      generateName: () => "Habitant",
+      disableDeleteAnonymousUser: true,
     }),
     nextCookies(),
   ],

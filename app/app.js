@@ -268,7 +268,7 @@
     }
     if (t.matches('[data-add]')) {
       var added = t.getAttribute('aria-pressed') !== 'true'; t.setAttribute('aria-pressed', added);
-      t.textContent = added ? 'Ajouté. Rappel par SMS la veille' : 'Ajouter à mon calendrier';
+      t.textContent = added ? 'Ajouté. Rappel dans l’application la veille' : 'Ajouter à mon calendrier';
       return;
     }
     if (t.matches('[data-redeem]')) {

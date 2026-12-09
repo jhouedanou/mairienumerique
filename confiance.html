@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="C’est pas dohi, par Big Five : la mairie prévient ses habitants, répond aux rumeurs avec des preuves, reçoit les signalements avec photo et voit chaque lundi ce qui bloque.">
+<title>Ce que la mairie peut promettre, C’est pas dohi (Big Five)</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/deck.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/js/deck.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="C’est pas dohi by Big Five, accueil">
+      <span class="logo" aria-hidden="true"><span class="logo-a">c’est pas</span><span class="logo-b">dohi</span></span>
+      <span class="by" aria-hidden="true">by <b>Big Five</b></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" id="menu-btn"><svg aria-hidden="true"><use href="#i-menu"/></svg>Menu</button>
+    <nav aria-label="Pages">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="habitants.html">Habitants</a></li>
+        <li><a href="mairie.html">La mairie</a></li>
+        <li><a href="confiance.html" aria-current="page">Confiance</a></li>
+        <li><a href="demarrer.html">Démarrer</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--orange btn--sm" href="demarrer.html#commencer">Prendre rendez-vous</a>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+
+<main id="contenu">
+
+
+  <header class="page-head">
+    <div class="wrap">
+      <p class="page-crumb"><a href="index.html">Accueil</a> <span aria-hidden="true">/</span> Confiance</p>
+      <h1 class="page-h">Ce que la mairie peut promettre</h1>
+      <p class="lead">Les garanties, l’aide des médiateurs et les réponses aux craintes les plus fréquentes.</p>
+    </div>
+  </header>
+
+    <!-- ============================================================ GARANTIES -->
+  <section class="garanties on-paper" id="garanties" aria-labelledby="garanties-h">
+    <div class="wrap">
+      <h2 class="h2" id="garanties-h">Un service public traçable. Chaque demande a un numéro. Chaque action a sa preuve.</h2>
+      <dl class="gar">
+        <div><dt><svg aria-hidden="true"><use href="#i-check"/></svg>Clarté totale</dt><dd>Chaque signalement reçoit un numéro et un statut que l’habitant peut suivre.</dd></div>
+        <div><dt><svg aria-hidden="true"><use href="#i-check"/></svg>Fluidité</dt><dd>Le signalement part directement au bon service : propreté, voirie, éclairage, assainissement.</dd></div>
+        <div><dt><svg aria-hidden="true"><use href="#i-check"/></svg>Preuve d’action</dt><dd>Photo avant et après : chaque intervention est datée et prouvée.</dd></div>
+        <div><dt><svg aria-hidden="true"><use href="#i-check"/></svg>Accompagnement humain</dt><dd>Les médiateurs aident à signaler, sur place, sur WhatsApp ou par appel. Leur aide est gratuite.</dd></div>
+        <div class="is-integrity"><dt><svg aria-hidden="true"><use href="#i-lock"/></svg>Alerte intégrité</dt><dd>Les cas de corruption partent vers SIGNALIS (HABG), sans passer par les agents mis en cause.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+    <!-- ============================================================ MÉDIATEURS -->
+  <section class="mediateurs on-paper" id="mediateurs" aria-labelledby="mediateurs-h">
+    <div class="wrap">
+      <h2 class="h2" id="mediateurs-h">Pas d’Internet&nbsp;? Un médiateur fait la démarche avec vous.</h2>
+      <ul class="roles">
+        <li><b>Unie Africa</b><p>Recrute, encadre et suit les jeunes médiateurs du quartier.</p></li>
+        <li><b>Big Five</b><p>Forme les médiateurs et leur donne un accès spécial à l’application.</p></li>
+        <li><b>La mairie</b><p>Accueille les médiateurs au guichet et dans les quartiers.</p></li>
+      </ul>
+      <p class="lead">Au guichet et au marché, le médiateur fait la démarche avec l’habitant, qui repart avec son numéro de suivi. Pour les jeunes du quartier, c’est un emploi.</p>
+    </div>
+  </section>
+
+    <!-- ============================================================ CRAINTES -->
+  <section class="craintes on-paper" id="craintes" aria-labelledby="craintes-h">
+    <div class="wrap">
+      <h2 class="h2" id="craintes-h">Cinq craintes, cinq réponses.</h2>
+      <ul class="fears">
+        <li><q>Le budget de la mairie est limité.</q><p><svg aria-hidden="true"><use href="#i-check"/></svg>La mairie s’engage étape par étape. Un dossier est prêt pour demander un financement.</p></li>
+        <li><q>Beaucoup d’habitants n’ont pas Internet.</q><p><svg aria-hidden="true"><use href="#i-check"/></svg>WhatsApp, vocal, guichet et médiateurs.</p></li>
+        <li><q>Les agents s’inquiètent.</q><p><svg aria-hidden="true"><use href="#i-check"/></svg>Formation, et un agent référent dans chaque service.</p></li>
+        <li><q>L’État fait déjà l’état civil.</q><p><svg aria-hidden="true"><use href="#i-check"/></svg>L’état civil reste sur le service de l’État. C’est pas dohi couvre le quotidien.</p></li>
+        <li><q>La mairie dépendra de Big Five.</q><p><svg aria-hidden="true"><use href="#i-check"/></svg>L’outil et les données sont remis à la mairie.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="next-page" aria-label="Page suivante">
+    <div class="wrap"><a href="demarrer.html"><span>Page suivante</span><b>Démarrer avec Big Five</b></a></div>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <img class="foot-logo" src="assets/img/bigfive-blanc.png" alt="Big Five" width="845" height="531" loading="lazy">
+    <div class="foot-text">
+      <p>C’est pas dohi est une proposition de Big Five pour les mairies de Côte d’Ivoire.</p>
+      <p>Prototype : les écrans montrent des données de démonstration et des lieux fictifs. Le logotype C’est pas dohi est provisoire. Les chiffres du gbairai et du téléphone viennent des sources citées.</p>
+    </div>
+    <ul class="foot-links">
+      <li><a href="http://localhost:3000/">Application (PWA)</a></li>
+      <li><a href="http://localhost:3000/admin">Espace mairie (admin)</a></li>
+      <li><a href="ecrans/index.html">Voir tous les écrans</a></li>
+      <li><a href="app/index.html">L’application</a></li>
+      <li><a href="outils/agent.html">L’espace agent</a></li>
+      <li><a href="outils/maire.html">Le tableau du maire</a></li>
+    </ul>
+  </div>
+</footer>
+
+<svg class="sprite" aria-hidden="true"><defs>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-forward" viewBox="0 0 24 24"><path d="M14 5l6 6-6 6"/><path d="M20 11H10a6 6 0 0 0-6 6v2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.4 3.2 8.1 7.5 9 4.3-.9 7.5-4.6 7.5-9V6z"/><path d="m8.6 12.2 2.4 2.4 4.4-4.8"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 24 24"><path d="M4.5 4.5h15a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9.5l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.2 20.2 5.4 16.4A8.2 8.2 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a3.6 3.6 0 0 1-1.8-1.8l.8-1-1-2z"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.9 0 5 2.2 5 5.3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></symbol>
+  <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.8 6 3h4l2 5M15.5 9.8 18 3h-4l-2 5"/><path d="m12 12 .9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13"/><path d="M10 11v5.5M14 11v5.5"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2.5 15.5c1.6 0 1.6-1.5 3.2-1.5s1.6 1.5 3.2 1.5 1.6-1.5 3.1-1.5 1.6 1.5 3.2 1.5 1.6-1.5 3.2-1.5 1.6 1.5 3.1 1.5"/><path d="M2.5 20c1.6 0 1.6-1.5 3.2-1.5S7.3 20 8.9 20s1.6-1.5 3.1-1.5 1.6 1.5 3.2 1.5 1.6-1.5 3.2-1.5 1.6 1.5 3.1 1.5"/><path d="M12 3v7.5M9 7.5l3 3 3-3"/></symbol>
+</defs></svg>
+</body>
+</html>

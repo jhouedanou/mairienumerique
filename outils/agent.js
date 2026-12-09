@@ -97,7 +97,7 @@
     var kind = type();
     var fail = d.getAttribute('data-etat') === 'erreur';
     var pvs = $$('.pv:not(.is-off)');
-    var smsOn = pvs.some(function (p) { return p.dataset.pv === 'sms'; });
+    var waOn = pvs.some(function (p) { return p.dataset.pv === 'wa'; });
     var step = O.reduce ? 0 : 200;
     go.disabled = true;
     go.classList.add('is-loading');
@@ -110,16 +110,16 @@
       go.removeAttribute('aria-busy');
       pvs.forEach(function (p, i) {
         setTimeout(function () {
-          if (fail && p.dataset.pv === 'sms') { p.classList.add('is-failed'); stat(p, 'Pas envoyé'); }
+          if (fail && p.dataset.pv === 'wa') { p.classList.add('is-failed'); stat(p, 'Pas envoyé'); }
           else { p.classList.add('is-sent'); stat(p, 'Envoyé, 21:10', true); }
         }, i * step);
       });
       setTimeout(function () {
         state.published = true;
         state.busy = false;
-        if (fail && smsOn) {
+        if (fail && waOn) {
           $('#pub-error').hidden = false;
-          $('#pub-status').textContent = 'Publié, sauf le SMS.';
+          $('#pub-status').textContent = 'Publié, sauf sur WhatsApp.';
         } else {
           var n = pvs.length;
           O.toast('Publié sur ' + n + (n > 1 ? ' canaux' : ' canal') + '. Les habitants le voient maintenant.');
@@ -138,13 +138,13 @@
     setTimeout(function () {
       b.disabled = false;
       b.classList.remove('is-loading');
-      var p = $('[data-pv="sms"]');
+      var p = $('[data-pv="wa"]');
       p.classList.remove('is-failed');
       p.classList.add('is-sent');
       stat(p, 'Envoyé, 21:12', true);
       $('#pub-error').hidden = true;
       go.focus();
-      O.toast('SMS renvoyé. Tous les canaux sont publiés.');
+      O.toast('Renvoyé sur WhatsApp. Tous les canaux sont publiés.');
     }, 900);
   });
 

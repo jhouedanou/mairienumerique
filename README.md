@@ -23,6 +23,10 @@ Le site est statique : pas d’installation, pas de compilation. Ouvrez les fich
 - `?static=1` fige les animations (pour les captures).
 - `?embed=1` adapte la page à un cadre (utilisé par la présentation et la planche).
 
+## Plateforme
+
+La vraie application (habitants en PWA et espace mairie) est dans `plateforme/` : Next.js, Neon, Better Auth. Voir `plateforme/README.md`.
+
 ## Fichiers
 
 - `DESIGN.md` : la direction de design (couleurs, typographie, gestes, raisons de chaque choix).
