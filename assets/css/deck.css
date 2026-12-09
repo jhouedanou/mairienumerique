@@ -402,3 +402,9 @@ html:not(.js) .frame-tool iframe { width: 100%; height: 100%; transform: none; }
   .ticker-track { animation: none; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
+/* Phones and tablets: native scroll settles on the top of a section when it ends close to one (desktop snaps in deck.js). */
+@media (max-width: 1080px) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  html { scroll-snap-type: y proximity; }
+  main > section, .footer { scroll-snap-align: start; }
+}

@@ -11,14 +11,14 @@ Le site est statique : pas d’installation, pas de compilation. Ouvrez les fich
 | Page | Fichier | Pour qui |
 |---|---|---|
 | Présentation | `index.html` | Le maire et son cabinet : le problème, les trois parcours en démo vivante, les étapes, le budget |
-| Planche des écrans | `ecrans/index.html` | L’équipe : les 16 écrans de l’app, leurs états (vide, chargement, erreur), l’espace agent et le tableau du maire |
+| Planche des écrans | `ecrans/index.html` | L’équipe : les 17 écrans de l’app, leurs états (vide, chargement, erreur), l’espace agent et le tableau du maire |
 | Application de l’habitant | `app/index.html` | Démo cliquable, sur téléphone ou sur ordinateur |
 | Espace agent | `outils/agent.html` | Publier un message sur 4 canaux, traiter les signalements |
 | Tableau du maire | `outils/maire.html` | Ce qui bloque cette semaine, la carte, les rumeurs |
 
 ### Options d’adresse
 
-- `app/index.html#/alerte` ouvre un écran précis. Les noms : `accueil`, `alerte`, `verifier`, `rumeur`, `signaler-1`, `signaler-2`, `signaler-3`, `envoye`, `suivi`, `agenda`, `moi`, `recompenses`, `quartiers`, `parrainer`, `sources`, `integrite`.
+- `app/index.html#/alerte` ouvre un écran précis. Les noms : `accueil`, `alerte`, `verifier`, `rumeur`, `signaler-1`, `signaler-2`, `signaler-3`, `envoye`, `suivi`, `agenda`, `moi`, `recompenses`, `quartiers`, `parrainer`, `sources`, `integrite`, `incidents`.
 - `?etat=vide`, `?etat=chargement` ou `?etat=erreur` montre l’état d’une liste. Avec `?etat=erreur`, l’envoi d’un signalement échoue une fois, puis réussit.
 - `?static=1` fige les animations (pour les captures).
 - `?embed=1` adapte la page à un cadre (utilisé par la présentation et la planche).

@@ -88,10 +88,9 @@
                 <svg aria-hidden="true"><use href="#i-shield"/></svg>
                 <b>Vrai ou dohi ?</b><span>4 réponses</span>
               </button>
-              <!-- TODO: lien réel vers le service en ligne des démarches de la mairie pilote -->
-              <button class="quick-tile" data-toast="Démo : ce bouton ouvrira le site des démarches de la mairie.">
-                <svg aria-hidden="true"><use href="#i-external"/></svg>
-                <b>Démarches</b><span>Site de la mairie</span>
+              <button class="quick-tile" data-go="incidents">
+                <svg aria-hidden="true"><use href="#i-pin"/></svg>
+                <b>Incidents du quartier</b><span>3 à confirmer</span>
               </button>
             </div>
 
@@ -109,6 +108,87 @@
               <li><span class="info-ico info-ico--blue"><svg aria-hidden="true"><use href="#i-drop"/></svg></span><div><b>Coupure d’eau</b><span>Samedi de 9 h à 14 h, secteur 3</span></div></li>
               <li><span class="info-ico"><svg aria-hidden="true"><use href="#i-truck"/></svg></span><div><b>Ramassage des ordures</b><span>Mardi et vendredi, avant 7 h</span></div></li>
             </ul>
+          </div>
+        </section>
+
+        <!-- INCIDENTS (carte participative : les habitants déclarent, les voisins confirment, la mairie vérifie) -->
+        <section class="screen" id="incidents" data-tab="accueil" aria-labelledby="h-incidents">
+          <header class="topbar">
+            <button class="icon-btn" data-back aria-label="Retour"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+            <h2 class="topbar-title screen-h" id="h-incidents" tabindex="-1">Incidents du quartier</h2>
+            <span class="icon-btn" aria-hidden="true"></span>
+          </header>
+          <div class="body">
+            <div class="map map--incidents" role="img" aria-label="Carte : 4 incidents signalés à Cité Lagune, dont 1 vérifié par la mairie, 1 confirmé par les voisins et 2 à confirmer">
+              <svg viewBox="0 0 350 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#map-base"/></svg>
+              <span class="inc-pin inc-pin--ok" style="left:50%;top:44%" aria-hidden="true"><svg><use href="#i-pin-fill"/></svg></span>
+              <span class="inc-pin inc-pin--crowd" style="left:24%;top:30%" aria-hidden="true"><svg><use href="#i-pin-fill"/></svg></span>
+              <span class="inc-pin inc-pin--new" style="left:78%;top:58%" aria-hidden="true"><svg><use href="#i-pin-fill"/></svg></span>
+              <span class="inc-pin inc-pin--new" style="left:36%;top:72%" aria-hidden="true"><svg><use href="#i-pin-fill"/></svg></span>
+            </div>
+            <ul class="inc-legend" aria-hidden="true">
+              <li><i class="inc-dot inc-dot--ok"></i>Vérifié par la mairie</li>
+              <li><i class="inc-dot inc-dot--crowd"></i>Confirmé par les voisins</li>
+              <li><i class="inc-dot inc-dot--new"></i>À confirmer</li>
+            </ul>
+            <button class="btn btn--green btn--block" data-go="signaler-1"><svg aria-hidden="true"><use href="#i-plus"/></svg> Déclarer un incident</button>
+            <div class="chips" role="group" aria-label="Filtrer les incidents" data-filter="incidents">
+              <button class="chip-f" aria-pressed="true" data-f="all">Tout</button>
+              <button class="chip-f" aria-pressed="false" data-f="new">À confirmer</button>
+              <button class="chip-f" aria-pressed="false" data-f="crowd">Confirmés</button>
+              <button class="chip-f" aria-pressed="false" data-f="ok">Vérifiés</button>
+            </div>
+            <ul class="incidents js-data" data-list="incidents">
+              <li data-k="new"><article class="inc" data-inc="2">
+                <div class="report-head"><span class="badge badge--grey"><svg aria-hidden="true"><use href="#i-clock"/></svg>À confirmer</span><span class="small muted">il y a 25 min</span></div>
+                <b>Câble électrique tombé, rue 9</b>
+                <span class="small muted">Près de la boulangerie. Déclaré par un habitant, photo jointe.</span>
+                <div class="inc-trust"><span class="inc-meter" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i></i></span><span data-inc-count>2 voisins confirment</span><span class="small muted">sur 3</span></div>
+                <div class="inc-actions">
+                  <button class="btn btn--ink btn--sm" data-confirm-inc="oui">Je confirme</button>
+                  <button class="btn btn--outline btn--sm" data-confirm-inc="non">Ce n’est plus là</button>
+                </div>
+              </article></li>
+              <li data-k="new"><article class="inc" data-inc="1">
+                <div class="report-head"><span class="badge badge--grey"><svg aria-hidden="true"><use href="#i-clock"/></svg>À confirmer</span><span class="small muted">il y a 1 h</span></div>
+                <b>Nid-de-poule profond, avenue 7</b>
+                <span class="small muted">Devant la pharmacie du Lagon. Dangereux pour les motos.</span>
+                <div class="inc-trust"><span class="inc-meter" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span><span data-inc-count>1 voisin confirme</span><span class="small muted">sur 3</span></div>
+                <div class="inc-actions">
+                  <button class="btn btn--ink btn--sm" data-confirm-inc="oui">Je confirme</button>
+                  <button class="btn btn--outline btn--sm" data-confirm-inc="non">Ce n’est plus là</button>
+                </div>
+              </article></li>
+              <li data-k="crowd"><article class="inc">
+                <div class="report-head"><span class="badge badge--orange"><svg aria-hidden="true"><use href="#i-users"/></svg>Confirmé par 7 voisins</span><span class="small muted">il y a 3 h</span></div>
+                <b>Caniveau bouché, rue du Commerce</b>
+                <span class="small muted">Transmis au service voirie. La mairie vérifie sur place.</span>
+              </article></li>
+              <li data-k="ok"><article class="inc">
+                <div class="report-head"><span class="badge badge--green"><svg aria-hidden="true"><use href="#i-shield"/></svg>Vérifié par la mairie</span><span class="small muted">hier</span></div>
+                <b>Inondation au carrefour du Marché</b>
+                <span class="small muted">Agent passé à 21 h 05. Route fermée, déviation par le boulevard.</span>
+                <button class="link" data-go="alerte">Voir l’alerte</button>
+              </article></li>
+            </ul>
+            <div class="state state--empty" data-empty="incidents">
+              <svg aria-hidden="true"><use href="#i-pin"/></svg>
+              <b>Rien à signaler ici.</b>
+              <p>Vous voyez un problème dans le quartier ? Déclarez-le, vos voisins le confirment et la mairie vérifie.</p>
+              <button class="btn btn--green btn--sm" data-go="signaler-1">Déclarer un incident</button>
+            </div>
+            <div class="state state--loading" role="status">
+              <svg aria-hidden="true"><use href="#i-clock"/></svg>
+              <b>Chargement des incidents…</b>
+              <p>Sur un réseau lent, cela peut prendre quelques secondes.</p>
+            </div>
+            <div class="state state--error" role="alert">
+              <svg aria-hidden="true"><use href="#i-x"/></svg>
+              <b>Les incidents ne se chargent pas.</b>
+              <p>Pas de connexion. Vérifiez le réseau, puis réessayez.</p>
+              <button class="btn btn--ink btn--sm" data-retry>Réessayer</button>
+            </div>
+            <p class="hint"><svg aria-hidden="true"><use href="#i-shield"/></svg> Trois voisins confirment, la mairie envoie un agent vérifier. <b>+5 points</b> par confirmation utile.</p>
           </div>
         </section>
 

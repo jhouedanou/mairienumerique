@@ -1,2 +1,7 @@
 # Registre local de l’installateur de skills (machine), pas du projet
 .skills.json
+
+# Skills d’agents installés localement (npx skills add), pas du projet
+.agents/
+.claude/
+skills-lock.json

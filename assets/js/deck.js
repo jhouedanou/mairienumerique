@@ -122,7 +122,7 @@
 
   // Smooth scroll gives the pinned verdict its weight. Anchor links go through it and still move focus.
   if (window.Lenis) {
-    var lenis = new window.Lenis({ lerp: 0.12 });
+    var lenis = new window.Lenis({ lerp: 0.12, virtualScroll: function (data) { return onWheel(data); } });
     d.classList.add('lenis');
     lenis.on('scroll', ST.update);
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
@@ -141,6 +141,75 @@
         });
         history.pushState(null, '', id);
       });
+    });
+
+    /* Section by section, like a slider that stays vertical: one wheel gesture lands on the top of the next section.
+       A section taller than the screen (or the pinned verdict) is read freely, and stops at its own end before moving on.
+       Phones keep native scroll with a light CSS snap (deck.css). */
+    var locked = false, lastWheel = 0;
+    function offset() { return parseFloat(getComputedStyle(d).scrollPaddingTop) || 0; }
+    function units() {
+      var off = offset(), vh = window.innerHeight, y0 = window.scrollY;
+      var els = $$('main > section, main > .pin-spacer > section').map(function (s) {
+        return s.parentNode.classList.contains('pin-spacer') ? s.parentNode : s;
+      });
+      var foot = $('.footer');
+      if (foot) els.push(foot);
+      return els.map(function (el) {
+        var r = el.getBoundingClientRect(), top = Math.min(lenis.limit, Math.max(0, r.top + y0 - off));
+        return { top: top, end: Math.min(r.bottom + y0 - vh, lenis.limit), tall: r.bottom + y0 - vh > top + 4 };
+      });
+    }
+    // Where one step in a direction goes: 'free' lets Lenis scroll inside a tall section, a number is a snap target.
+    function plan(dir, amount) {
+      var u = units(), y = lenis.targetScroll, i = 0;
+      u.forEach(function (s, k) { if (s.top <= y + 2) i = k; });
+      var c = u[i];
+      if (dir > 0) {
+        if (c.tall && y < c.end - 2) return y + amount >= c.end ? c.end : 'free';
+        return u[i + 1] ? u[i + 1].top : 'free';
+      }
+      if (c.tall && y > c.top + 2) return y - amount <= c.top ? c.top : 'free';
+      if (y > c.top + 2) return c.top;
+      if (!u[i - 1]) return 'free';
+      return u[i - 1].tall ? u[i - 1].end : u[i - 1].top;
+    }
+    function go(target) {
+      locked = true;
+      var done = false;
+      function release() {
+        if (done) return;
+        // Wait for the trackpad's inertia to die down, so one gesture moves one section.
+        if (Date.now() - lastWheel < 180) { setTimeout(release, 60); return; }
+        done = true; locked = false;
+      }
+      lenis.scrollTo(target, { duration: 0.9, easing: function (t) { return 1 - Math.pow(1 - t, 4); }, onComplete: release });
+      setTimeout(function () { if (!done) { lastWheel = 0; release(); } }, 1600);
+    }
+    function onWheel(data) {
+      var e = data.event;
+      if (!e || e.type !== 'wheel' || e.ctrlKey) return true;
+      if (e.target && e.target.closest && e.target.closest('[data-lenis-prevent]')) return true;
+      if (Math.abs(data.deltaY) < Math.abs(data.deltaX)) return true;
+      lastWheel = Date.now();
+      if (locked) { e.preventDefault(); return false; }
+      if (Math.abs(data.deltaY) < 2) return true;
+      var to = plan(data.deltaY > 0 ? 1 : -1, Math.abs(data.deltaY));
+      if (to === 'free') return true;
+      e.preventDefault();
+      go(to);
+      return false;
+    }
+    // Page Down, Page Up and Space follow the same steps.
+    document.addEventListener('keydown', function (e) {
+      var k = e.key, dir = k === 'PageDown' || (k === ' ' && !e.shiftKey) ? 1 : k === 'PageUp' || (k === ' ' && e.shiftKey) ? -1 : 0;
+      if (!dir || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.target.closest('input, textarea, select, button, [contenteditable], iframe')) return;
+      e.preventDefault();
+      if (locked) return;
+      var step = window.innerHeight * 0.8, to = plan(dir, step);
+      if (to === 'free') lenis.scrollTo(Math.max(0, Math.min(lenis.limit, lenis.targetScroll + dir * step)));
+      else go(to);
     });
   }
 

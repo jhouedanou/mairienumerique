@@ -1,0 +1,99 @@
+/* C'est pas dohi: shared tokens for the app, the mairie tools and the presentation.
+   Palette: the Ivorian flag (orange, green) on warm paper and violet-tinted ink. */
+
+@font-face {
+  font-family: "Bricolage";
+  src: url("/fonts/bricolage-grotesque.woff2") format("woff2-variations");
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument";
+  src: url("/fonts/instrument-sans.woff2") format("woff2-variations");
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains";
+  src: url("/fonts/jetbrains-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains";
+  src: url("/fonts/jetbrains-mono-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  /* Ink and paper, tinted toward violet: never pure black or white */
+  --encre: #15112b;
+  --encre-2: #221c40;
+  --encre-3: #3a3360;
+  --texte-2: #3d3756;       /* body copy that steps back, on paper (10:1) */
+  --gris: #6b6584;          /* secondary text on paper (5.3:1) */
+  --gris-clair: #a9a3bd;    /* secondary text on ink (7.4:1) */
+  --sur-encre: #d9d4e8;     /* body copy on ink (13:1) */
+  --papier: #f6f1e6;
+  --papier-2: #ece4d3;
+  --papier-3: #ddd2bc;
+  --blanc: #fffdf8;
+
+  /* Flag colours */
+  --orange: #ff6b1a;        /* alerts: the thing you must see first */
+  --orange-fonce: #a33b00;  /* orange as text, on paper or its pale (5.4:1) */
+  --orange-pale: #ffe3d1;
+  --vert: #00874f;          /* action, verified (4.6:1 on white) */
+  --vert-fonce: #005c36;
+  --vert-vif: #19c27a;      /* green on ink */
+  --vert-pale: #d6efe1;
+
+  /* Red: the DOHI stamp, and what blocks (a closed road, an error) */
+  --rouge: #d92d20;
+  --rouge-fonce: #a8231a;   /* red as text or icon, on paper or its pale (5.8:1) */
+  --rouge-pale: #fde0dc;
+
+  /* Water: maps and the flood category */
+  --lagune: #9fd0dc;
+  --lagune-fonce: #2f6f82;  /* water as text (5.6:1 on its pale) */
+  --lagune-pale: #dcecf1;
+
+  /* Big Five signature: the Big Five logo only, never the interface */
+  --violet: #7c368d;
+  --bleu: #30358b;
+
+  /* Veils and shadows, all from the ink */
+  --voile-8: rgb(21 17 43 / .08);
+  --voile-12: rgb(21 17 43 / .12);
+  --voile-35: rgb(21 17 43 / .35);
+  --voile-50: rgb(21 17 43 / .5);
+  --voile-80: rgb(21 17 43 / .8);
+  --clair-20: rgb(255 253 248 / .2);
+  --clair-35: rgb(255 253 248 / .35);
+  --clair-8: rgb(255 253 248 / .08);
+  --ombre-haute: 0 16px 32px -12px rgb(21 17 43 / .5);
+  --ombre-basse: 0 4px 12px -4px rgb(21 17 43 / .3);
+
+  /* WhatsApp preview bubble in the agent console (the colour people recognise) */
+  --whatsapp: #dcf8c6;
+
+  /* Map categories on the mayor's dashboard. Data colours only, never UI.
+     Checked with the dataviz validator, all pairs, on --blanc: CVD worst 8.3, normal 17.0.
+     Each one also has its own pin shape, so colour is never the only cue. */
+  --c-ordures: #d9560b;
+  --c-pannes: #a8487f;
+  --c-inondation: #1a80b0;
+
+  /* Type */
+  --f-display: "Bricolage", "Arial Narrow", system-ui, sans-serif;
+  --f-texte: "Instrument", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1);
+}

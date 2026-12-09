@@ -14,8 +14,8 @@
 
   var state = { current: null, stack: [], points: 120, photo: false, cat: 'Ordures', lang: 'dioula', rumor: 'marche', sendFails: html.dataset.etat === 'erreur' };
 
-  var ORDER = ['accueil', 'alerte', 'verifier', 'rumeur', 'signaler-1', 'signaler-2', 'signaler-3', 'envoye', 'suivi', 'agenda', 'moi', 'recompenses', 'quartiers', 'parrainer', 'sources', 'integrite'];
-  var LABELS = { accueil: 'Accueil', alerte: 'Alerte inondation', verifier: 'Vrai ou dohi ?', rumeur: 'Réponse de la mairie', 'signaler-1': 'Signaler : la photo', 'signaler-2': 'Signaler : le problème', 'signaler-3': 'Signaler : le lieu', envoye: 'Signalement envoyé', suivi: 'Mes signalements', agenda: 'Agenda', moi: 'Mes points', recompenses: 'Récompenses', quartiers: 'Quartiers du mois', parrainer: 'Parrainer un voisin', sources: 'Mes sources', integrite: 'Intégrité' };
+  var ORDER = ['accueil', 'alerte', 'verifier', 'rumeur', 'signaler-1', 'signaler-2', 'signaler-3', 'envoye', 'suivi', 'agenda', 'moi', 'recompenses', 'quartiers', 'parrainer', 'sources', 'integrite', 'incidents'];
+  var LABELS = { accueil: 'Accueil', alerte: 'Alerte inondation', verifier: 'Vrai ou dohi ?', rumeur: 'Réponse de la mairie', 'signaler-1': 'Signaler : la photo', 'signaler-2': 'Signaler : le problème', 'signaler-3': 'Signaler : le lieu', envoye: 'Signalement envoyé', suivi: 'Mes signalements', agenda: 'Agenda', moi: 'Mes points', recompenses: 'Récompenses', quartiers: 'Quartiers du mois', parrainer: 'Parrainer un voisin', sources: 'Mes sources', integrite: 'Intégrité', incidents: 'Incidents du quartier' };
 
   /* Rumours shown on the detail screen. Demo content. */
   var RUMORS = {
@@ -284,6 +284,25 @@
         refreshRewards(); pendingReward = null;
       }
       closeSheets(); toast('C’est fait. Votre code est dans « Moi ».'); return;
+    }
+    if (t.matches('[data-confirm-inc]')) {
+      var inc = t.closest('.inc'), yes = t.dataset.confirmInc === 'oui';
+      inc.classList.add('is-voted');
+      if (!yes) { toast('Merci. Si d’autres voisins le disent, l’incident sera retiré.'); return; }
+      var n = +inc.dataset.inc + 1;
+      $$('.inc-meter i', inc).forEach(function (i, k) { i.classList.toggle('is-on', k < n); });
+      if (n >= 3) {
+        var badge = $('.badge', inc);
+        badge.className = 'badge badge--orange';
+        badge.innerHTML = '<svg aria-hidden="true"><use href="#i-users"/></svg>Confirmé par ' + n + ' voisins';
+        inc.closest('li').dataset.k = 'crowd';
+        $('[data-inc-count]', inc).textContent = 'Confirmé. La mairie envoie un agent vérifier.';
+      } else {
+        $('[data-inc-count]', inc).textContent = n + ' voisins confirment';
+      }
+      setPoints(state.points + 5, true);
+      toast('Merci, votre confirmation compte. +5 points.');
+      return;
     }
     if (t.matches('[data-ask-send]')) {
       var ta = $('#rumeur-txt'), errEl = $('[data-ask-error]');
