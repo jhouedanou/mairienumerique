@@ -14,9 +14,15 @@
   (function () {
     var q = new URLSearchParams(location.search), h = document.documentElement;
     h.classList.add('js');
+    // A phone is narrow, or short with a touch screen (a phone held in landscape). Recomputed on rotation.
+    window.CPD_MOBILE_MQ = '(max-width: 540px), (pointer: coarse) and (max-height: 540px)';
     if (q.has('embed')) h.classList.add('is-embed');
-    else if (matchMedia('(max-width: 540px)').matches) h.classList.add('is-mobile');
-    else h.classList.add('is-stage');
+    else {
+      var mq = matchMedia(window.CPD_MOBILE_MQ);
+      var setMode = function () { h.classList.toggle('is-mobile', mq.matches); h.classList.toggle('is-stage', !mq.matches); };
+      setMode();
+      if (mq.addEventListener) mq.addEventListener('change', setMode); else mq.addListener(setMode);
+    }
     if (q.has('static')) h.classList.add('is-static');
     var etat = q.get('etat');
     if (etat === 'vide' || etat === 'chargement' || etat === 'erreur') h.dataset.etat = etat;
@@ -223,12 +229,12 @@
                   <b>Écouter l’alerte</b>
                   <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
                 </div>
-                <span class="mono small">0:24</span>
+                <span class="mono small">0:06</span>
               </div>
-              <div class="langs" role="group" aria-label="Langue du message vocal">
-                <button class="lang" aria-pressed="true" data-lang="dioula">Dioula</button>
-                <button class="lang" aria-pressed="false" data-lang="baoulé">Baoulé</button>
-                <button class="lang" aria-pressed="false" data-lang="français">Français</button>
+              <div class="langs" role="radiogroup" aria-label="Langue du message vocal">
+                <button class="lang" role="radio" aria-checked="true" data-lang="dioula">Dioula</button>
+                <button class="lang" role="radio" aria-checked="false" tabindex="-1" data-lang="baoulé">Baoulé</button>
+                <button class="lang" role="radio" aria-checked="false" tabindex="-1" data-lang="français">Français</button>
               </div>
 
               <h3 class="h-sm">Ce qu’il faut faire</h3>
@@ -277,7 +283,7 @@
               </a></li>
               <li data-k="encours"><a class="rumor" href="#/rumeur" data-go="rumeur" data-rumor="boutiques">
                 <span class="stamp stamp--wait stamp--sm"><span class="sr-only">Statut : </span>On vérifie</span>
-                <q>On va casser les boutiques de la rue des Lokomas.</q>
+                <q>On va casser les boutiques du bord de la route.</q>
                 <p>Le service urbanisme vérifie. Réponse promise sous 24 h.</p>
                 <span class="rumor-meta"><svg aria-hidden="true"><use href="#i-clock"/></svg> Reçue il y a 3 h <svg aria-hidden="true"><use href="#i-users"/></svg> 86 demandes</span>
               </a></li>
@@ -334,8 +340,8 @@
             </div>
             <h3 class="h-sm">Les preuves</h3>
             <ul class="proofs" data-r="proofs">
-              <li><button data-toast="Démo : ici s’ouvre l’arrêté municipal en PDF."><span class="proof-ico"><svg aria-hidden="true"><use href="#i-doc"/></svg></span><div><b>Arrêté municipal n° 2026-114</b><span>PDF signé par le maire</span></div><svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></button></li>
-              <li><button data-toast="Démo : ici s’ouvre la photo de l’affiche."><span class="proof-ico"><svg aria-hidden="true"><use href="#i-image"/></svg></span><div><b>Affiche posée au marché</b><span>Photo du 3 déc. à 9 h 05</span></div><svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></button></li>
+              <li><button data-toast="Démo : ici s’ouvre l’arrêté municipal en PDF."><span class="proof-ico"><svg aria-hidden="true"><use href="#i-doc"/></svg></span><span class="proof-main"><b>Arrêté municipal n° 2026-114</b><span>PDF signé par le maire</span></span><svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></button></li>
+              <li><button data-toast="Démo : ici s’ouvre la photo de l’affiche."><span class="proof-ico"><svg aria-hidden="true"><use href="#i-image"/></svg></span><span class="proof-main"><b>Affiche posée au marché</b><span>Photo du 3 déc. à 9 h 05</span></span><svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></button></li>
             </ul>
             <div class="state" data-r="noproof">
               <svg aria-hidden="true"><use href="#i-doc"/></svg>
@@ -353,7 +359,7 @@
         <!-- SIGNALER 1/3 -->
         <section class="screen screen--flow" id="signaler-1" data-flow aria-labelledby="h-sig1">
           <header class="topbar">
-            <button class="icon-btn" data-go="accueil" data-dir="back" aria-label="Annuler le signalement"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+            <button class="icon-btn" data-cancel-report aria-label="Annuler le signalement"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
             <p class="topbar-title">Signaler, étape 1 sur 3</p>
             <span class="steps" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span>
           </header>
@@ -370,7 +376,8 @@
               <button class="shutter" data-shutter aria-label="Prendre la photo"><i></i></button>
               <button class="ghost-round" data-flash aria-pressed="false" aria-label="Flash"><svg aria-hidden="true"><use href="#i-bolt"/></svg></button>
             </div>
-            <button class="btn btn--green btn--block" data-go="signaler-2" data-needs-photo disabled aria-describedby="photo-hint">Continuer <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button class="btn btn--green btn--block" data-go="signaler-2" data-needs-photo aria-describedby="photo-hint photo-err">Continuer <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <p class="field-error" id="photo-err" data-photo-err role="alert"></p>
             <p class="hint" id="photo-hint" data-photo-hint>Prenez la photo pour continuer.</p>
           </div>
         </section>
@@ -384,15 +391,16 @@
           </header>
           <div class="body">
             <h2 class="h-lg screen-h" id="h-sig2" tabindex="-1">C’est quoi, le problème ?</h2>
-            <div class="cats" role="group" aria-label="Type de problème">
-              <button class="cat" aria-pressed="true" data-cat="Ordures"><svg aria-hidden="true"><use href="#i-trash"/></svg><b>Ordures</b><span>Service propreté</span></button>
-              <button class="cat" aria-pressed="false" data-cat="Caniveau bouché"><svg aria-hidden="true"><use href="#i-drain"/></svg><b>Caniveau bouché</b><span>Assainissement</span></button>
-              <button class="cat" aria-pressed="false" data-cat="Lampadaire en panne"><svg aria-hidden="true"><use href="#i-bulb"/></svg><b>Lampadaire</b><span>Éclairage</span></button>
-              <button class="cat" aria-pressed="false" data-cat="Rue inondée"><svg aria-hidden="true"><use href="#i-wave"/></svg><b>Rue inondée</b><span>Voirie</span></button>
-              <button class="cat" aria-pressed="false" data-cat="Route abîmée"><svg aria-hidden="true"><use href="#i-road"/></svg><b>Route abîmée</b><span>Voirie</span></button>
-              <button class="cat" aria-pressed="false" data-cat="Autre"><svg aria-hidden="true"><use href="#i-dots"/></svg><b>Autre</b><span>La mairie trie</span></button>
+            <div class="cats" role="radiogroup" aria-label="Type de problème">
+              <button class="cat" role="radio" aria-checked="false" data-cat="Ordures"><svg aria-hidden="true"><use href="#i-trash"/></svg><b>Ordures</b><span>Service propreté</span></button>
+              <button class="cat" role="radio" aria-checked="false" tabindex="-1" data-cat="Caniveau bouché"><svg aria-hidden="true"><use href="#i-drain"/></svg><b>Caniveau bouché</b><span>Assainissement</span></button>
+              <button class="cat" role="radio" aria-checked="false" tabindex="-1" data-cat="Lampadaire en panne"><svg aria-hidden="true"><use href="#i-bulb"/></svg><b>Lampadaire</b><span>Éclairage</span></button>
+              <button class="cat" role="radio" aria-checked="false" tabindex="-1" data-cat="Rue inondée"><svg aria-hidden="true"><use href="#i-wave"/></svg><b>Rue inondée</b><span>Voirie</span></button>
+              <button class="cat" role="radio" aria-checked="false" tabindex="-1" data-cat="Route abîmée"><svg aria-hidden="true"><use href="#i-road"/></svg><b>Route abîmée</b><span>Voirie</span></button>
+              <button class="cat" role="radio" aria-checked="false" tabindex="-1" data-cat="Autre"><svg aria-hidden="true"><use href="#i-dots"/></svg><b>Autre</b><span>La mairie trie</span></button>
             </div>
-            <button class="btn btn--green btn--block" data-go="signaler-3">Continuer <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button class="btn btn--green btn--block" data-go="signaler-3" data-needs-cat aria-describedby="cat-err">Continuer <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <p class="field-error" id="cat-err" data-cat-err role="alert"></p>
           </div>
         </section>
 
@@ -414,10 +422,11 @@
               <svg aria-hidden="true"><use href="#i-pin"/></svg>
               <div>
                 <label class="field-l" for="lieu">Lieu détecté</label>
-                <input id="lieu" type="text" value="Rue Monseigneur Joseph Akichi, Remblais" readonly data-place>
+                <input id="lieu" type="text" value="Rue Monseigneur Joseph Akichi, Remblais" readonly data-place aria-describedby="lieu-err">
               </div>
               <button class="link" data-edit-place>Modifier</button>
             </div>
+            <p class="field-error" id="lieu-err" data-lieu-err role="alert"></p>
             <div class="field">
               <div>
                 <label class="field-l" for="precision">Précision <em>(facultatif)</em></label>
@@ -446,8 +455,8 @@
             <p class="lead lead--light">La mairie l’a reçu. Vous suivez chaque étape ici.</p>
             <div class="ticket">
               <div class="ticket-head"><span class="mono">N° SIG-2412-0387</span><span class="mono">21 h 32</span></div>
-              <b class="ticket-cat" data-recap-cat>Ordures</b>
-              <span class="ticket-place">Rue Monseigneur Joseph Akichi, Remblais</span>
+              <b class="ticket-cat" data-ticket-cat>Ordures</b>
+              <span class="ticket-place" data-ticket-place>Rue Monseigneur Joseph Akichi, Remblais</span>
               <ol class="track" aria-label="Avancement">
                 <li class="is-done"><i></i>Reçu</li>
                 <li class="is-on" aria-current="step"><i></i>Au service propreté</li>
@@ -568,8 +577,12 @@
             <div class="wallet">
               <div class="wallet-top"><span>Aya K., Remblais</span><svg aria-hidden="true"><use href="#i-coin"/></svg></div>
               <p class="wallet-num"><b data-points data-count>120</b><span>points</span></p>
-              <div class="wallet-goal"><div class="bar bar--light" role="progressbar" aria-label="Vers l’invitation à un événement" aria-valuemin="0" aria-valuemax="150" aria-valuenow="120"><i style="width:80%"></i></div><span>Encore <b>30 points</b> pour l’invitation à un événement</span></div>
+              <div class="wallet-goal" data-goal><div class="bar bar--light" role="progressbar" aria-label="Vers l’invitation à un événement" aria-valuemin="0" aria-valuemax="150" aria-valuenow="120" data-goal-bar><i style="width:80%"></i></div><span data-goal-text>Encore <b>30 points</b> pour l’invitation à un événement</span></div>
               <button class="btn btn--paper btn--block" data-go="recompenses">Échanger mes points</button>
+            </div>
+            <div class="my-codes" data-codes hidden>
+              <div class="section-head"><h3>Mes codes</h3></div>
+              <ul class="codes-list" data-codes-list></ul>
             </div>
             <div class="section-head"><h3>Mes derniers gestes</h3></div>
             <ul class="ledger">
@@ -597,12 +610,12 @@
           <div class="body">
             <p class="lead">Vos gestes utiles valent quelque chose. Choisissez.</p>
             <ul class="rewards">
-              <li class="reward" data-cost="50"><span class="reward-ico"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><div><b>Retrait prioritaire au guichet</b><span>Passez sans faire la queue</span></div><button class="btn btn--green btn--sm" data-redeem>50 pts</button></li>
-              <li class="reward" data-cost="100"><span class="reward-ico reward-ico--blue"><svg aria-hidden="true"><use href="#i-heart"/></svg></span><div><b>Mention sur les réseaux</b><span>La mairie salue votre geste</span></div><button class="btn btn--green btn--sm" data-redeem>100 pts</button></li>
-              <li class="reward" data-cost="150"><span class="reward-ico reward-ico--orange"><svg aria-hidden="true"><use href="#i-gift"/></svg></span><div><b>Invitation à un événement</b><span>Concert, match, fête de la commune</span></div><button class="btn btn--sm btn--locked" data-redeem>150 pts</button></li>
-              <li class="reward" data-cost="200"><span class="reward-ico"><svg aria-hidden="true"><use href="#i-play"/></svg></span><div><b>Votre quartier en vidéo</b><span>Un court film tourné par la mairie</span></div><button class="btn btn--sm btn--locked" data-redeem>200 pts</button></li>
+              <li class="reward" data-cost="50" data-reward="prio" data-code="PRIO-7HK2" data-goal="le retrait prioritaire"><span class="reward-ico"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><div><b>Retrait prioritaire au guichet</b><span>Passez sans faire la queue</span></div><button class="btn btn--green btn--sm" data-redeem>Échanger · 50 pts</button></li>
+              <li class="reward" data-cost="100" data-reward="mention" data-code="MENT-4QX9" data-goal="la mention sur les réseaux"><span class="reward-ico reward-ico--blue"><svg aria-hidden="true"><use href="#i-heart"/></svg></span><div><b>Mention sur les réseaux</b><span>La mairie salue votre geste</span></div><button class="btn btn--green btn--sm" data-redeem>Échanger · 100 pts</button></li>
+              <li class="reward" data-cost="150" data-reward="event" data-code="INVT-3RW5" data-goal="l’invitation à un événement"><span class="reward-ico reward-ico--orange"><svg aria-hidden="true"><use href="#i-gift"/></svg></span><div><b>Invitation à un événement</b><span>Concert, match, fête de la commune</span></div><button class="btn btn--sm btn--locked" data-redeem>Échanger · 150 pts</button></li>
+              <li class="reward" data-cost="200" data-reward="video" data-code="VIDE-8MZ1" data-goal="la vidéo de votre quartier"><span class="reward-ico"><svg aria-hidden="true"><use href="#i-play"/></svg></span><div><b>Votre quartier en vidéo</b><span>Un court film tourné par la mairie</span></div><button class="btn btn--sm btn--locked" data-redeem>Échanger · 200 pts</button></li>
             </ul>
-            <p class="hint">Un cadenas veut dire : pas encore assez de points.</p>
+            <p class="hint" id="reward-lock-hint">Un cadenas veut dire : pas encore assez de points.</p>
           </div>
         </section>
 
@@ -644,8 +657,8 @@
               <b class="mono">Lagune-482</b>
               <span class="code-copy"><svg aria-hidden="true"><use href="#i-copy"/></svg> Copier</span>
             </button>
-            <button class="btn btn--green btn--block" data-toast="WhatsApp s’ouvre avec votre invitation."><svg aria-hidden="true"><use href="#i-chat"/></svg> Partager par WhatsApp</button>
-            <button class="btn btn--outline btn--block" data-toast="Lien d’invitation copié."><svg aria-hidden="true"><use href="#i-copy"/></svg> Copier le lien d’invitation</button>
+            <button class="btn btn--green btn--block" data-toast="Démo : WhatsApp s’ouvre avec votre invitation."><svg aria-hidden="true"><use href="#i-chat"/></svg> Partager par WhatsApp</button>
+            <button class="btn btn--outline btn--block" data-copy-invite="Lagune-482"><svg aria-hidden="true"><use href="#i-copy"/></svg> Copier le lien d’invitation</button>
             <p class="hint"><b>3 voisins</b> ont déjà rejoint grâce à vous.</p>
           </div>
         </section>
@@ -725,9 +738,9 @@
         <div class="sheet-head"><h2 class="h-sm" id="t-share">Prévenir les voisins</h2><button class="icon-btn" data-close aria-label="Fermer"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
         <p class="small muted">Ils reçoivent le message, même sans l’application.</p>
         <div class="share-grid">
-          <button data-toast="Envoyé sur WhatsApp." data-close><span class="sh sh--green"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>WhatsApp</button>
-          <button data-toast="Message vocal envoyé." data-close><span class="sh sh--orange"><svg aria-hidden="true"><use href="#i-speaker"/></svg></span>Vocal</button>
-          <button data-toast="Lien copié." data-close><span class="sh"><svg aria-hidden="true"><use href="#i-copy"/></svg></span>Copier</button>
+          <button data-toast="Démo : envoyé sur WhatsApp." data-close><span class="sh sh--green"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>WhatsApp</button>
+          <button data-toast="Démo : message vocal envoyé." data-close><span class="sh sh--orange"><svg aria-hidden="true"><use href="#i-speaker"/></svg></span>Vocal</button>
+          <button data-copy-page data-close><span class="sh"><svg aria-hidden="true"><use href="#i-copy"/></svg></span>Copier</button>
         </div>
       </div>
       <div class="sheet" id="sheet-rumeur" role="dialog" aria-modal="true" aria-labelledby="t-rumeur" inert>
@@ -742,12 +755,18 @@
       <div class="sheet" id="sheet-redeem" role="dialog" aria-modal="true" aria-labelledby="t-redeem" inert>
         <i class="grab" aria-hidden="true"></i>
         <div class="sheet-head"><h2 class="h-sm" id="t-redeem" data-redeem-title>Retrait prioritaire</h2><button class="icon-btn" data-close aria-label="Fermer"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
-        <p class="small muted">Présentez ce code au guichet. Il est valable 30 jours.</p>
-        <div class="code code--static"><b class="mono">PRIO-7HK2</b></div>
-        <button class="btn btn--green btn--block" data-confirm-redeem>Confirmer l’échange</button>
+        <div data-redeem-ask>
+          <p class="small muted" data-redeem-cost>Cet échange utilise 50 de vos 120 points.</p>
+          <button class="btn btn--green btn--block" data-confirm-redeem>Confirmer l’échange</button>
+        </div>
+        <div data-redeem-done hidden>
+          <p class="small muted">Présentez ce code au guichet. Il est valable 30 jours. Vous le retrouvez dans « Moi », sous « Mes codes ».</p>
+          <div class="code code--static" tabindex="-1" data-redeem-code-box><span class="sr-only">Votre code : </span><b class="mono" data-redeem-code>PRIO-7HK2</b></div>
+          <button class="btn btn--ink btn--block" data-close>Fermer</button>
+        </div>
       </div>
 
-      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="toast" id="toast" role="status" aria-live="polite" title="Toucher pour fermer"></div>
       <div class="audio-bar" id="audio-bar">
         <span class="ab-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="ab-label" aria-live="polite">Lecture</span><button class="ab-x" aria-label="Arrêter la lecture"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
       </div>

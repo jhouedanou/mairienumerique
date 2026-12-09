@@ -1,10 +1,6 @@
-/* Hallmark · genre: utility · theme: custom · deal: manual · posture: committed · surface: ink, with the live screens as the only paper · shape: board of live screens · nav: top bar, back to the presentation and four anchors · footer: Big Five logo and the prototype note · hero: the title and what the board holds · signature: the Dohi and Vrai stamp inside the screens */
-/* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V4 · weakest: E, a board is for checking, so the screens carry the energy and the frame around them stays quiet */
-/* Hallmark · answered F6 · the board shows no figures of its own; the screens inside use tabular figures */
-/* Hallmark · dismissed 58 · the words are one short UX note under each of the sixteen screens and two tools; the note is the reason the board exists, each one a single sentence or two */
-
 /* Every screen of Zéro Dohi on one page, for the client and the team.
-   Dials: ENERGY 1, RHYTHM 2, MOTION 1. Each screen is the real page in an iframe, frozen with ?static=1.
+   Dials: ENERGY 1, RHYTHM 2, MOTION 1. Each screen is the real page in an iframe, frozen with ?static=1,
+   kept out of the Tab order (tabindex="-1"): the "Ouvrir l’écran" link under it opens the page itself.
    Ink around, paper screens: the screens are the only bright thing, so the eye goes from one to the next. */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -14,8 +10,9 @@ body { background: var(--encre); color: var(--papier); font-family: var(--f-text
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 a[href], button:not(:disabled), summary, label[for] { cursor: pointer; }
-:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 8px; }
+:focus-visible { outline: 3px solid var(--focus-sur-encre); outline-offset: 3px; border-radius: 8px; }
 main:focus { outline: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 16px; top: 8px; z-index: 100; padding: 8px 16px; border-radius: 10px; background: var(--orange); color: var(--encre); font-weight: 700; text-decoration: none; transform: translateY(-160%); }
 .skip:focus { transform: none; }
 
@@ -59,7 +56,8 @@ main:focus { outline: none; }
 .shots { --s: .6; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(390px * var(--s)), 1fr)); gap: 40px 24px; }
 .shots--states { margin-top: 40px; }
 .shot { display: flex; flex-direction: column; align-items: flex-start; }
-.ph { width: calc(390px * var(--s)); height: calc(844px * var(--s)); border-radius: 28px; overflow: hidden; background: var(--papier); box-shadow: var(--ombre-haute), 0 0 0 1px var(--clair-20); position: relative; }
+/* The title comes first in the page order, the screen first on screen. */
+.ph { order: -1; width: calc(390px * var(--s)); height: calc(844px * var(--s)); border-radius: 28px; overflow: hidden; background: var(--papier); box-shadow: var(--ombre-haute), 0 0 0 1px var(--clair-20); position: relative; }
 .ph iframe { position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; }
 .shot h4, .shot .h-state { margin-top: 16px; font-family: var(--f-display); font-weight: 700; font-size: 19px; line-height: 1.2; }
 .shot p { margin-top: 4px; font-size: 15px; line-height: 1.45; color: var(--sur-encre); max-width: 34ch; }
@@ -103,6 +101,13 @@ html:not(.js) .tool iframe { width: 100%; height: 100%; transform: none; }
   .back { display: none; }
   .intro { padding-top: 48px; }
   .shots { --s: .78; grid-template-columns: minmax(0, 1fr); }
+}
+/* 390px x .78 = 304px no longer fits a 320px screen minus its margins: shrink the phones to the width left. */
+@media (max-width: 340px) {
+  .shots { --s: .7; }
+}
+@media (max-width: 300px) {
+  .shots { --s: .6; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

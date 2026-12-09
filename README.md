@@ -13,7 +13,7 @@ Le site est statique : pas d’installation, pas de compilation. Ouvrez les fich
 | Présentation | `index.html` | Le maire et son cabinet : le problème, les trois parcours en démo vivante, les étapes, le budget |
 | Planche des écrans | `ecrans/index.html` | L’équipe : les 17 écrans de l’app, leurs états (vide, chargement, erreur), l’espace agent et le tableau du maire |
 | Application de l’habitant | `app/index.html` | Démo cliquable, sur téléphone ou sur ordinateur |
-| Espace agent | `outils/agent.html` | Publier un message sur 4 canaux, traiter les signalements |
+| Espace agent | `outils/agent.html` | Publier un message sur 3 canaux (application, WhatsApp, vocal), traiter les signalements |
 | Tableau du maire | `outils/maire.html` | Ce qui bloque cette semaine, la carte, les rumeurs |
 
 ### Options d’adresse

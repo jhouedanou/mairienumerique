@@ -20,6 +20,7 @@
 <script src="agent.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Aller au contenu</a>
 <div class="app">
   <header class="side">
     <a class="side-logo" href="#publier" aria-label="Zéro Dohi, espace agent : publier un message"><span aria-hidden="true">zéro</span><b aria-hidden="true">dohi</b><em aria-hidden="true">Espace agent</em></a>
@@ -31,7 +32,7 @@
     <div class="side-user"><span class="avatar" aria-hidden="true">SC</span><div><b>Service communication</b><span>Compte de démonstration</span></div></div>
   </header>
 
-  <main class="main" id="main">
+  <main class="main" id="main" tabindex="-1">
     <h1 class="sr-only">Espace agent de la mairie, prototype Zéro Dohi</h1>
     <p class="demo-strip"><b>Démo</b> Données fictives, aucun message n’est vraiment envoyé</p>
 
@@ -52,22 +53,26 @@
             <label><input type="radio" name="type" value="info"><span>Information</span></label>
             <label><input type="radio" name="type" value="rumeur"><span>Réponse à une rumeur</span></label>
           </fieldset>
+          <div class="notice notice--info" id="draft-notice" hidden>
+            <span>Un brouillon est en cours : la rumeur en attente n’a pas été copiée dedans, pour ne pas l’effacer.</span>
+            <button type="button" class="btn btn--ink btn--sm" id="draft-replace">Remplacer le brouillon</button>
+          </div>
           <p class="hint" data-rumor-hint hidden><b>86 habitants attendent cette réponse.</b> Écrivez le verdict en premier, puis la preuve et où la voir.</p>
 
           <div class="f">
-            <label for="t">Titre <span class="count" id="cnt-t">0/60</span></label>
-            <input id="t" name="titre" maxlength="60" value="Inondation au carrefour du Grand Marché" placeholder="Ce qui se passe, en quelques mots" aria-describedby="err-t" autocomplete="off">
+            <div class="f-top"><label for="t">Titre</label><span class="count" id="cnt-t">0/60</span></div>
+            <input id="t" name="titre" maxlength="60" value="Inondation au carrefour du Grand Marché" placeholder="Ce qui se passe, en quelques mots" aria-describedby="cnt-t err-t" autocomplete="off">
             <p class="field-error" id="err-t"></p>
           </div>
           <div class="f">
-            <label for="m">Message <span class="count" id="cnt-m">0/160</span></label>
-            <textarea id="m" name="message" rows="3" maxlength="160" placeholder="Où, jusqu’à quand, et quoi faire" aria-describedby="err-m">Route fermée entre le carrefour et la pharmacie. Passez par le boulevard.</textarea>
+            <div class="f-top"><label for="m">Message</label><span class="count" id="cnt-m">0/160</span></div>
+            <textarea id="m" name="message" rows="3" maxlength="160" placeholder="Où, jusqu’à quand, et quoi faire" aria-describedby="cnt-m err-m">Route fermée entre le carrefour et la pharmacie. Passez par le boulevard.</textarea>
             <p class="field-error" id="err-m"></p>
           </div>
 
-          <fieldset class="f">
+          <fieldset class="f" aria-describedby="err-z">
             <legend>Quartiers concernés</legend>
-            <div class="zones" id="zones" aria-describedby="err-z">
+            <div class="zones" id="zones">
               <button type="button" class="zone" aria-pressed="false" data-all><svg aria-hidden="true"><use href="#i-check"/></svg>Toute la commune</button>
               <button type="button" class="zone" aria-pressed="true"><svg aria-hidden="true"><use href="#i-check"/></svg>Prodomo</button>
               <button type="button" class="zone" aria-pressed="true"><svg aria-hidden="true"><use href="#i-check"/></svg>Remblais</button>
@@ -77,9 +82,9 @@
             <p class="field-error" id="err-z"></p>
           </fieldset>
 
-          <fieldset class="f">
+          <fieldset class="f" aria-describedby="err-c">
             <legend>Canaux</legend>
-            <div class="chans" id="chans" aria-describedby="err-c">
+            <div class="chans" id="chans">
               <button type="button" class="chan" role="switch" aria-checked="true" data-ch="app"><span class="chan-ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><span><b>Application</b><span>Notification et écran d’accueil</span></span><span class="sw" aria-hidden="true"></span></button>
               <button type="button" class="chan" role="switch" aria-checked="true" data-ch="wa"><span class="chan-ico"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><span><b>WhatsApp</b><span>Chaîne officielle de la mairie</span></span><span class="sw" aria-hidden="true"></span></button>
               <button type="button" class="chan" role="switch" aria-checked="true" data-ch="voc"><span class="chan-ico"><svg aria-hidden="true"><use href="#i-speaker"/></svg></span><span><b>Message vocal</b><span>Dioula, baoulé et français</span></span><span class="sw" aria-hidden="true"></span></button>
@@ -89,9 +94,10 @@
 
           <div class="publish">
             <button type="submit" class="btn btn--orange" id="go"><svg aria-hidden="true"><use href="#i-send"/></svg><span data-go-label>Publier l’alerte partout</span></button>
+            <button type="button" class="btn btn--line" id="undo" hidden>Annuler</button>
             <p class="reach" id="reach"><b>2 quartiers, 3 canaux.</b> Chaque habitant inscrit le reçoit sur les canaux qu’il utilise.</p>
           </div>
-          <div class="notice publish-notice" id="pub-error" role="alert" hidden>
+          <div class="notice publish-notice" id="pub-error" hidden>
             <svg aria-hidden="true"><use href="#i-alert"/></svg>
             <span>Le message WhatsApp n’est pas parti : la chaîne de la mairie ne répond pas. Les autres canaux sont publiés.</span>
             <button type="button" class="btn btn--ink btn--sm" id="resend">Renvoyer sur WhatsApp</button>
@@ -103,11 +109,11 @@
           <h3 class="previews-h" id="pv-h">Ce que reçoivent les habitants</h3>
           <article class="pv" data-pv="app" aria-label="Aperçu application">
             <div class="pv-h"><svg aria-hidden="true"><use href="#i-phone"/></svg>Application<span class="pv-st" data-st>Aperçu</span></div>
-            <div class="pv-body"><div class="notif"><span class="notif-ico" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><div><b data-o="t"></b><p data-o="m"></p></div></div></div>
+            <div class="pv-body"><div class="notif"><span class="notif-ico notif-ico--alerte" aria-hidden="true"><svg><use href="#i-alert"/></svg></span><div><b data-o="t"></b><p data-o="m"></p></div></div></div>
           </article>
           <article class="pv" data-pv="wa" aria-label="Aperçu WhatsApp">
             <div class="pv-h"><svg aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp<span class="pv-st" data-st>Aperçu</span></div>
-            <div class="pv-body"><p class="bubble bubble--wa"><b><span data-prefix>Alerte mairie</span> : <span data-o="t"></span></b><span data-o="m"></span><br>Vérifié par la mairie. Zéro Dohi.<small>21:10</small></p></div>
+            <div class="pv-body"><p class="bubble bubble--wa"><b><span data-prefix>Alerte mairie</span> : <span data-o="t"></span></b><span data-o="m"></span><br>Vérifié par la mairie. Zéro Dohi.<small>21 h 10</small></p></div>
           </article>
           <article class="pv" data-pv="voc" aria-label="Aperçu message vocal">
             <div class="pv-h"><svg aria-hidden="true"><use href="#i-speaker"/></svg>Vocal en dioula<span class="pv-st" data-st>Aperçu</span></div>
@@ -127,42 +133,46 @@
       </div>
       <div class="card">
         <div class="js-data">
-          <div class="table-wrap">
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Signalements">
             <table class="queue" id="queue">
               <caption class="sr-only">Signalements à traiter, du plus ancien au plus récent</caption>
-              <thead><tr><th scope="col">Photo</th><th scope="col">Problème</th><th scope="col">Lieu</th><th scope="col">Reçu</th><th scope="col">Statut</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+              <thead><tr><th scope="col">N°</th><th scope="col">Photo</th><th scope="col">Problème</th><th scope="col">Lieu</th><th scope="col">Reçu</th><th scope="col">Statut</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
               <tbody>
-                <tr>
-                  <td><svg class="thumb" viewBox="0 0 350 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo envoyée par l’habitant"><use href="#scene"/></svg></td>
-                  <td><span class="cat-pill"><svg aria-hidden="true"><use href="#i-bulb"/></svg>Lampadaire en panne</span></td>
+                <tr data-step="traiter">
+                  <th scope="row" class="tk" id="tk-1">SIG-2411-0352</th>
+                  <td><svg class="thumb" viewBox="0 0 350 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo du lampadaire en panne, rue des Lokomas"><use href="#scene"/></svg></td>
+                  <td id="sg-1"><span class="cat-pill"><svg aria-hidden="true"><use href="#i-bulb"/></svg>Lampadaire en panne</span></td>
                   <td class="where">Rue des Lokomas<small>Sicogi</small></td>
                   <td><span class="age age--late">il y a 9 jours</span></td>
                   <td><span class="st">En cours</span></td>
-                  <td><div class="actions"><button type="button" class="btn btn--green btn--sm" data-ok="traiter">Marquer traité</button></div></td>
+                  <td><div class="actions"><button type="button" class="btn btn--line btn--sm" data-refuse aria-describedby="tk-1 sg-1">Refuser</button><button type="button" class="btn btn--green btn--sm" data-ok="traiter" aria-describedby="tk-1 sg-1">Marquer traité</button></div></td>
                 </tr>
-                <tr>
-                  <td><svg class="thumb" viewBox="0 0 350 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo envoyée par l’habitant"><use href="#scene"/></svg></td>
-                  <td><span class="cat-pill"><svg aria-hidden="true"><use href="#i-trash"/></svg>Bac plein</span></td>
+                <tr data-step="valider">
+                  <th scope="row" class="tk" id="tk-2">SIG-2412-0371</th>
+                  <td><svg class="thumb" viewBox="0 0 350 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo du bac plein au marché de Soweto"><use href="#scene"/></svg></td>
+                  <td id="sg-2"><span class="cat-pill"><svg aria-hidden="true"><use href="#i-trash"/></svg>Bac plein</span></td>
                   <td class="where">Marché<small>Soweto</small></td>
                   <td><span class="age">il y a 1 jour</span></td>
                   <td><span class="st st--new">Nouveau</span></td>
-                  <td><div class="actions"><button type="button" class="btn btn--green btn--sm" data-ok="valider">Valider, +20 points</button></div></td>
+                  <td><div class="actions"><button type="button" class="btn btn--line btn--sm" data-refuse aria-describedby="tk-2 sg-2">Refuser</button><button type="button" class="btn btn--green btn--sm" data-ok="valider" aria-describedby="tk-2 sg-2">Valider, +20 points</button></div></td>
                 </tr>
-                <tr>
-                  <td><svg class="thumb" viewBox="0 0 350 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo envoyée par l’habitant"><use href="#scene"/></svg></td>
-                  <td><span class="cat-pill"><svg aria-hidden="true"><use href="#i-drain"/></svg>Caniveau bouché</span></td>
+                <tr data-step="traiter">
+                  <th scope="row" class="tk" id="tk-3">SIG-2412-0385</th>
+                  <td><svg class="thumb" viewBox="0 0 350 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo du caniveau bouché, rue des Marais"><use href="#scene"/></svg></td>
+                  <td id="sg-3"><span class="cat-pill"><svg aria-hidden="true"><use href="#i-drain"/></svg>Caniveau bouché</span></td>
                   <td class="where">Rue des Marais<small>Prodomo</small></td>
                   <td><span class="age">il y a 2 h</span></td>
                   <td><span class="st">En cours</span></td>
-                  <td><div class="actions"><button type="button" class="btn btn--green btn--sm" data-ok="traiter">Marquer traité</button></div></td>
+                  <td><div class="actions"><button type="button" class="btn btn--line btn--sm" data-refuse aria-describedby="tk-3 sg-3">Refuser</button><button type="button" class="btn btn--green btn--sm" data-ok="traiter" aria-describedby="tk-3 sg-3">Marquer traité</button></div></td>
                 </tr>
-                <tr>
-                  <td><svg class="thumb" viewBox="0 0 350 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo envoyée par l’habitant"><use href="#scene"/></svg></td>
-                  <td><span class="cat-pill"><svg aria-hidden="true"><use href="#i-trash"/></svg>Dépôt d’ordures</span></td>
+                <tr data-step="valider">
+                  <th scope="row" class="tk" id="tk-4">SIG-2412-0389</th>
+                  <td><svg class="thumb" viewBox="0 0 350 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo du dépôt d’ordures, rue Monseigneur Joseph Akichi"><use href="#scene"/></svg></td>
+                  <td id="sg-4"><span class="cat-pill"><svg aria-hidden="true"><use href="#i-trash"/></svg>Dépôt d’ordures</span></td>
                   <td class="where">Rue Monseigneur Joseph Akichi<small>Remblais</small></td>
                   <td><span class="age">il y a 12 min</span></td>
                   <td><span class="st st--new">Nouveau</span></td>
-                  <td><div class="actions"><button type="button" class="btn btn--green btn--sm" data-ok="valider">Valider, +20 points</button></div></td>
+                  <td><div class="actions"><button type="button" class="btn btn--line btn--sm" data-refuse aria-describedby="tk-4 sg-4">Refuser</button><button type="button" class="btn btn--green btn--sm" data-ok="valider" aria-describedby="tk-4 sg-4">Valider, +20 points</button></div></td>
                 </tr>
               </tbody>
             </table>
@@ -188,16 +198,16 @@
   </main>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"><svg aria-hidden="true"><use href="#i-check"/></svg><span></span></div>
+<div class="toast" id="toast"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="toast-msg" role="status" aria-live="polite"></span><button type="button" class="toast-act" hidden></button></div>
 
 <svg class="sprite" aria-hidden="true"><defs>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></symbol>
   <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.4 3.2 8.1 7.5 9 4.3-.9 7.5-4.6 7.5-9V6z"/><path d="m8.6 12.2 2.4 2.4 4.4-4.8"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
-  <symbol id="i-sms" viewBox="0 0 24 24"><path d="M4.5 4.5h15a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9.5l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.6"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.2 20.2 5.4 16.4A8.2 8.2 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a3.6 3.6 0 0 1-1.8-1.8l.8-1-1-2z"/></symbol>
   <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8h.01"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17h.01"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13"/><path d="M10 11v5.5M14 11v5.5"/></symbol>
