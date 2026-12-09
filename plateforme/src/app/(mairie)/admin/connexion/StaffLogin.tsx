@@ -22,17 +22,23 @@ export default function StaffLogin() {
   }
 
   return (
-    <form className="stack" onSubmit={submit}>
-      <div className="field">
+    <form onSubmit={submit}>
+      <div className="f">
         <label htmlFor="email">Adresse e-mail</label>
-        <input id="email" name="email" type="email" autoComplete="username" required className="input" />
+        <input id="email" name="email" type="email" autoComplete="username" required />
       </div>
-      <div className="field">
+      <div className="f">
         <label htmlFor="password">Mot de passe</label>
-        <input id="password" name="password" type="password" autoComplete="current-password" required className="input" />
+        <input id="password" name="password" type="password" autoComplete="current-password" required />
       </div>
-      {error && <p className="error" role="alert">{error}</p>}
-      <button className="btn btn--block" disabled={busy}>{busy ? "Connexion…" : "Se connecter"}</button>
+      <p className="field-error" role="alert">
+        {error}
+      </p>
+      <div className="row-actions">
+        <button className="btn btn--orange" disabled={busy}>
+          {busy ? "Connexion…" : "Se connecter"}
+        </button>
+      </div>
     </form>
   );
 }

@@ -114,9 +114,37 @@
   // Native scroll: the browser's own wheel, trackpad and keyboard behaviour (client feedback: no scroll-jacking).
   // Anchor links scroll smoothly through CSS (scroll-behavior) and keep the 80px nav offset (scroll-padding-top).
 
-  // Hero: the sentences, then the stamp lands on the rumour.
+  // Manifeste: the opening statement. Plays once on load, never holds the scroll.
+  // "On ne vérifie pas une info / sur Facebook. / Ni sur X." : each network gets struck out and its post stamped Dohi,
+  // then "Allez aux sources." and the official document arrives, stamped Vrai, then the Zéro Dohi logo draws its bar.
+  if (has('.manif')) {
+    var m = gsap.timeline({ defaults: { ease: 'power4.out' }, delay: 0.15 });
+    var xs = $$('.manif [data-x]'), posts = $$('.manif [data-post]');
+    m.from('.manif .m-l > span', { yPercent: 110, duration: 0.9, stagger: 0.16 }, 0)
+      .from(posts, { opacity: 0, y: 60, rotate: function (i) { return i ? 6 : -6; }, duration: 0.8, stagger: 0.2 }, 0.1)
+      ;
+    $$('.manif [data-count]').forEach(function (el) {
+      var o = { n: 0 }, end = Number(el.dataset.count);
+      m.to(o, { n: end, duration: 1.4, ease: 'power2.out', onUpdate: function () { el.textContent = Math.round(o.n).toLocaleString('fr-FR'); } }, 0.3);
+    });
+    xs.forEach(function (x, i) {
+      var at = 1.1 + i * 0.75;
+      m.fromTo(x, { color: '#fffdf8' }, { color: '#9d97b5', duration: 0.4 }, at)
+        .fromTo(x, { '--s': 0 }, { '--s': 1, duration: 0.45, ease: 'power2.inOut' }, at)
+        .fromTo(posts[i].querySelector('.post-stamp'), { scale: 2.6, opacity: 0, rotate: -28 }, { scale: 1, opacity: 1, rotate: -9, duration: 0.4, ease: 'back.out(2)' }, at + 0.2)
+        .fromTo(posts[i].querySelector('p'), { color: '#15112b' }, { color: '#57516e', duration: 0.4 }, at + 0.2)
+        .fromTo(posts[i], { x: 0 }, { x: 5, duration: 0.05, repeat: 3, yoyo: true, ease: 'none' }, at + 0.55);
+    });
+    m.from('.manif [data-source]', { opacity: 0, y: 40, scale: 0.94, duration: 0.8 }, 2.7)
+      .fromTo('.manif [data-source] .post-stamp', { scale: 2.6, opacity: 0, rotate: -28 }, { scale: 1, opacity: 1, rotate: -9, duration: 0.4, ease: 'back.out(2)' }, 3.2)
+      .from('.manif-brand', { opacity: 0, y: 24, duration: 0.7 }, 3.4)
+      .fromTo('.manif .logo-b', { '--s': 0 }, { '--s': 1, duration: 0.5, ease: 'power2.inOut' }, 3.75)
+      .from('.manif-next', { opacity: 0, y: 12, duration: 0.6 }, 4.1);
+  }
+
+  // Hero: the sentences, then the stamp lands on the rumour. Below the manifeste, it plays as it comes into view.
   if (has('.hero-h')) {
-  var intro = gsap.timeline({ defaults: { ease: 'power4.out' } });
+  var intro = gsap.timeline({ defaults: { ease: 'power4.out' }, scrollTrigger: has('.manif') ? { trigger: '.hero', start: 'top 70%', once: true } : undefined });
   intro.from('.hero-h .line > span', { yPercent: 108, duration: 1, stagger: 0.12 })
     .from('.bubble', { opacity: 0, y: 32, rotate: -8, duration: 0.8 }, 0.25)
     .from('.hero .lead, .hero .ctas', { opacity: 0, y: 16, duration: 0.7, stagger: 0.1 }, 0.55)

@@ -5,7 +5,7 @@ import { anonymous } from "better-auth/plugins";
 import { db, schema } from "@/db";
 
 export const auth = betterAuth({
-  appName: "C’est pas dohi",
+  appName: "Zéro Dohi",
   database: drizzleAdapter(db, {
     provider: "pg",
     schema: { user: schema.user, session: schema.session, account: schema.account, verification: schema.verification },
@@ -17,6 +17,7 @@ export const auth = betterAuth({
     additionalFields: {
       role: { type: "string", required: false, defaultValue: "habitant", input: false },
       quartier: { type: "string", required: false, input: true },
+      service: { type: "string", required: false, input: false },
     },
   },
   session: { expiresIn: 60 * 60 * 24 * 60, updateAge: 60 * 60 * 24 },

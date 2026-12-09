@@ -31,7 +31,7 @@ export default async function AlertePage({ params }: Props) {
   const service = a.service && a.service in SERVICES ? SERVICES[a.service as Service].short : null;
   const last = updates[0];
   const isAlert = a.kind === "alerte";
-  const share = `${isAlert ? "Alerte mairie" : "Info mairie"} : ${a.title}. ${a.message} Vérifié par la mairie, c’est pas dohi.`;
+  const share = `${isAlert ? "Alerte mairie" : "Info mairie"} : ${a.title}. ${a.message} Vérifié par la mairie. Zéro Dohi.`;
   const url = `${siteUrl()}/alertes/${a.id}`;
   const stops = a.todo.filter((t) => t.kind === "stop");
   const detours = a.todo.filter((t) => t.kind === "detour");

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 300" width="700" height="600" preserveAspectRatio="xMidYMid slice"><defs></defs>
+      <rect width="350" height="300" fill="#e9c9a0"/>
+      <rect y="0" width="350" height="190" fill="#efe2cc"/>
+      <rect x="0" y="0" width="350" height="34" fill="#d9c6a6"/>
+      <rect x="30" y="56" width="120" height="40" rx="3" fill="#30358b"/>
+      <text x="90" y="82" text-anchor="middle" font-family="Bricolage, sans-serif" font-weight="800" font-size="17" fill="#fffdf8" letter-spacing="1">ÉCOLE</text>
+      <rect x="196" y="48" width="64" height="142" rx="2" fill="#c9b08a"/><rect x="204" y="56" width="48" height="66" fill="#b99c73"/>
+      <path d="M0 190h350v14H0z" fill="#cdb28e"/>
+      <ellipse cx="160" cy="262" rx="150" ry="22" fill="#d7b78c" opacity=".5"/>
+      <rect x="276" y="196" width="46" height="62" rx="5" fill="#00874f"/><rect x="272" y="190" width="54" height="10" rx="3" fill="#005c36"/>
+      <path d="M290 214h18M290 222h18" stroke="#d6efe1" stroke-width="3" stroke-linecap="round"/>
+      <path d="M40 236c10-10 22-10 30 0M60 228c6-10 16-12 22-4" stroke="#00874f" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>

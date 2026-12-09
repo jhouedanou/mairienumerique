@@ -116,3 +116,9 @@ export function trackIndex(status: Status): number {
 }
 /** Report progress bar, in percent. */
 export const PROGRESS: Record<Status, number> = { a_confirmer: 15, confirme: 25, verifie: 35, en_cours: 60, traite: 100, rejete: 100 };
+
+/** The categories a service handles (an agent sees their own service's reports). Null: all. */
+export function categoriesOf(service: string | null | undefined): Category[] | null {
+  if (!service || !(service in SERVICES)) return null;
+  return (Object.keys(CATEGORIES) as Category[]).filter((c) => CATEGORIES[c].service === service);
+}

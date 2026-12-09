@@ -14,7 +14,7 @@ export async function GET(_: Request, ctx: { params: Promise<{ id: string }> }) 
   const body = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//C'est pas dohi//Agenda//FR",
+    "PRODID:-//Zéro Dohi//Agenda//FR",
     "BEGIN:VEVENT",
     `UID:${e.id}@cestpasdohi`,
     `DTSTAMP:${stamp(new Date())}`,

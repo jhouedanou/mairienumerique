@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f1e6">
-<meta name="description" content="Prototype cliquable de C’est pas dohi : alertes de la mairie, rumeurs vérifiées, signalements en trois gestes et points pour les habitants.">
-<title>C’est pas dohi, l’application des habitants (prototype)</title>
+<meta name="description" content="Prototype cliquable de Zéro Dohi : alertes de la mairie, rumeurs vérifiées, signalements en trois gestes et points pour les habitants.">
+<title>Zéro Dohi, l’application des habitants (prototype)</title>
 <link rel="stylesheet" href="../assets/css/tokens.css">
 <link rel="stylesheet" href="app.css">
 <script>
@@ -24,7 +24,7 @@
 </script>
 </head>
 <body>
-<h1 class="sr-only">C’est pas dohi : l’application de la mairie pour les habitants (prototype)</h1>
+<h1 class="sr-only">Zéro Dohi : l’application de la mairie pour les habitants (prototype)</h1>
 
 <div class="stage">
   <aside class="stage-side stage-side--left" aria-label="À propos du prototype">
@@ -45,21 +45,21 @@
         <!-- ACCUEIL -->
         <section class="screen" id="accueil" data-tab="accueil" aria-labelledby="h-accueil">
           <header class="appbar">
-            <a class="logo" href="#/accueil" data-go="accueil" aria-label="C’est pas dohi, accueil">
-              <span class="logo-a" aria-hidden="true">c’est pas</span><span class="logo-b" aria-hidden="true">dohi</span>
+            <a class="logo" href="#/accueil" data-go="accueil" aria-label="Zéro Dohi, accueil">
+              <span class="logo-a" aria-hidden="true">zéro</span><span class="logo-b" aria-hidden="true">dohi</span>
             </a>
             <button class="points-pill" data-go="moi"><span class="sr-only">Mes points :</span><svg aria-hidden="true"><use href="#i-coin"/></svg><b data-points>120</b><span>pts</span></button>
             <button class="icon-btn" data-go="sources" aria-label="Messages de mes sources, 4 nouveaux"><svg aria-hidden="true"><use href="#i-bell"/></svg><i class="badge-dot"></i></button>
           </header>
           <div class="body">
             <div class="hello">
-              <p class="hello-sub"><svg aria-hidden="true"><use href="#i-pin"/></svg> Cité Lagune, jeudi 3 décembre</p>
-              <h2 class="hello-title screen-h" id="h-accueil" tabindex="-1">Bonsoir Awa.</h2>
+              <p class="hello-sub"><svg aria-hidden="true"><use href="#i-pin"/></svg> Remblais, jeudi 3 décembre</p>
+              <h2 class="hello-title screen-h" id="h-accueil" tabindex="-1">Bonsoir Aya.</h2>
             </div>
 
             <article class="alert-card" aria-labelledby="t-alert">
               <p class="alert-by"><span class="live-dot" aria-hidden="true"></span>Alerte de la mairie<time datetime="21:10">21 h 10</time></p>
-              <h3 class="alert-title" id="t-alert"><a class="card-link" href="#/alerte" data-go="alerte">Inondation au carrefour du Marché</a></h3>
+              <h3 class="alert-title" id="t-alert"><a class="card-link" href="#/alerte" data-go="alerte">Inondation au carrefour du Grand Marché</a></h3>
               <p class="alert-text">Route fermée jusqu’à demain. Passez par le boulevard.</p>
               <div class="alert-actions">
                 <button class="btn btn--ink btn--sm" data-audio="alerte"><svg aria-hidden="true"><use href="#i-speaker"/></svg> Écouter en dioula</button>
@@ -97,9 +97,9 @@
             <div class="section-head"><h3>Mes sources</h3><button class="link" data-go="sources">Tout voir</button></div>
             <div class="sources-row">
               <button class="source-chip" data-go="sources"><span class="source-ico"><svg aria-hidden="true"><use href="#i-mairie"/></svg></span>Mairie<i><span class="sr-only">, nouveaux messages : </span>2</i></button>
-              <button class="source-chip" data-go="sources"><span class="source-ico"><svg aria-hidden="true"><use href="#i-school"/></svg></span>École Cité Lagune<i><span class="sr-only">, nouveaux messages : </span>1</i></button>
+              <button class="source-chip" data-go="sources"><span class="source-ico"><svg aria-hidden="true"><use href="#i-school"/></svg></span>Groupe scolaire Mondon<i><span class="sr-only">, nouveaux messages : </span>1</i></button>
               <button class="source-chip" data-go="sources"><span class="source-ico"><svg aria-hidden="true"><use href="#i-cross"/></svg></span>Centre de santé<i><span class="sr-only">, nouveaux messages : </span>1</i></button>
-              <button class="source-chip" data-go="sources"><span class="source-ico"><svg aria-hidden="true"><use href="#i-market"/></svg></span>Grand Marché</button>
+              <button class="source-chip" data-go="sources"><span class="source-ico"><svg aria-hidden="true"><use href="#i-market"/></svg></span>Prodomo de Koumassi</button>
             </div>
 
             <div class="section-head"><h3>Infos utiles</h3></div>
@@ -119,7 +119,7 @@
             <span class="icon-btn" aria-hidden="true"></span>
           </header>
           <div class="body">
-            <div class="map map--incidents" role="img" aria-label="Carte : 4 incidents signalés à Cité Lagune, dont 1 vérifié par la mairie, 1 confirmé par les voisins et 2 à confirmer">
+            <div class="map map--incidents" role="img" aria-label="Carte : 4 incidents signalés à Remblais, dont 1 vérifié par la mairie, 1 confirmé par les voisins et 2 à confirmer">
               <svg viewBox="0 0 350 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#map-base"/></svg>
               <span class="inc-pin inc-pin--ok" style="left:50%;top:44%" aria-hidden="true"><svg><use href="#i-pin-fill"/></svg></span>
               <span class="inc-pin inc-pin--crowd" style="left:24%;top:30%" aria-hidden="true"><svg><use href="#i-pin-fill"/></svg></span>
@@ -151,7 +151,7 @@
               </article></li>
               <li data-k="new"><article class="inc" data-inc="1">
                 <div class="report-head"><span class="badge badge--grey"><svg aria-hidden="true"><use href="#i-clock"/></svg>À confirmer</span><span class="small muted">il y a 1 h</span></div>
-                <b>Nid-de-poule profond, avenue 7</b>
+                <b>Nid-de-poule profond, rue des Marais</b>
                 <span class="small muted">Devant la pharmacie du Lagon. Dangereux pour les motos.</span>
                 <div class="inc-trust"><span class="inc-meter" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span><span data-inc-count>1 voisin confirme</span><span class="small muted">sur 3</span></div>
                 <div class="inc-actions">
@@ -161,12 +161,12 @@
               </article></li>
               <li data-k="crowd"><article class="inc">
                 <div class="report-head"><span class="badge badge--orange"><svg aria-hidden="true"><use href="#i-users"/></svg>Confirmé par 7 voisins</span><span class="small muted">il y a 3 h</span></div>
-                <b>Caniveau bouché, rue du Commerce</b>
+                <b>Caniveau bouché, rue Monseigneur Joseph Akichi</b>
                 <span class="small muted">Transmis au service voirie. La mairie vérifie sur place.</span>
               </article></li>
               <li data-k="ok"><article class="inc">
                 <div class="report-head"><span class="badge badge--green"><svg aria-hidden="true"><use href="#i-shield"/></svg>Vérifié par la mairie</span><span class="small muted">hier</span></div>
-                <b>Inondation au carrefour du Marché</b>
+                <b>Inondation au carrefour du Grand Marché</b>
                 <span class="small muted">Agent passé à 21 h 05. Route fermée, déviation par le boulevard.</span>
                 <button class="link" data-go="alerte">Voir l’alerte</button>
               </article></li>
@@ -201,12 +201,12 @@
           </header>
           <div class="body body--flush">
             <div class="alert-hero">
-              <h2 class="h-xl screen-h" id="h-alerte" tabindex="-1">Inondation au carrefour du Marché</h2>
+              <h2 class="h-xl screen-h" id="h-alerte" tabindex="-1">Inondation au carrefour du Grand Marché</h2>
               <p class="alert-state"><span class="live-dot" aria-hidden="true"></span>En cours depuis <time datetime="21:10">21 h 10</time></p>
               <p class="alert-state">Mise à jour à <time datetime="22:40">22 h 40</time> par le service voirie</p>
             </div>
             <div class="pad">
-              <div class="map map--alert" role="img" aria-label="Carte : zone inondée au carrefour du Marché, déviation par le boulevard">
+              <div class="map map--alert" role="img" aria-label="Carte : zone inondée au carrefour du Grand Marché, déviation par le boulevard">
                 <svg viewBox="0 0 350 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#map-base"/>
                   <circle cx="176" cy="96" r="34" fill="#ff6b1a" opacity=".22"/><circle cx="176" cy="96" r="20" fill="#ff6b1a" opacity=".35" class="pulse-svg"/>
                   <path d="M150 70 L200 122" stroke="#d92d20" stroke-width="7" stroke-dasharray="2 9" stroke-linecap="round"/>
@@ -277,7 +277,7 @@
               </a></li>
               <li data-k="encours"><a class="rumor" href="#/rumeur" data-go="rumeur" data-rumor="boutiques">
                 <span class="stamp stamp--wait stamp--sm"><span class="sr-only">Statut : </span>On vérifie</span>
-                <q>On va casser les boutiques de la rue 12.</q>
+                <q>On va casser les boutiques de la rue des Lokomas.</q>
                 <p>Le service urbanisme vérifie. Réponse promise sous 24 h.</p>
                 <span class="rumor-meta"><svg aria-hidden="true"><use href="#i-clock"/></svg> Reçue il y a 3 h <svg aria-hidden="true"><use href="#i-users"/></svg> 86 demandes</span>
               </a></li>
@@ -405,7 +405,7 @@
           </header>
           <div class="body">
             <h2 class="h-lg screen-h" id="h-sig3" tabindex="-1">C’est où ?</h2>
-            <div class="map map--pick" role="img" aria-label="Position détectée : rue du Commerce">
+            <div class="map map--pick" role="img" aria-label="Position détectée : rue Monseigneur Joseph Akichi">
               <svg viewBox="0 0 350 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#map-base"/></svg>
               <span class="map-pin" aria-hidden="true"><svg><use href="#i-pin-fill"/></svg></span>
               <span class="map-gps" aria-hidden="true"><i></i></span>
@@ -414,7 +414,7 @@
               <svg aria-hidden="true"><use href="#i-pin"/></svg>
               <div>
                 <label class="field-l" for="lieu">Lieu détecté</label>
-                <input id="lieu" type="text" value="Rue du Commerce, Cité Lagune" readonly data-place>
+                <input id="lieu" type="text" value="Rue Monseigneur Joseph Akichi, Remblais" readonly data-place>
               </div>
               <button class="link" data-edit-place>Modifier</button>
             </div>
@@ -427,7 +427,7 @@
             </div>
             <div class="recap">
               <svg class="recap-thumb" viewBox="0 0 350 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene-avant"/></svg>
-              <div><span class="recap-k">Récapitulatif</span><b data-recap-cat>Ordures</b><span data-recap-extra>Rue du Commerce, photo jointe</span></div>
+              <div><span class="recap-k">Récapitulatif</span><b data-recap-cat>Ordures</b><span data-recap-extra>Rue Monseigneur Joseph Akichi, photo jointe</span></div>
             </div>
             <button class="btn btn--green btn--block btn--big" data-send>Envoyer le signalement</button>
             <div class="notice" data-send-error role="alert">
@@ -447,7 +447,7 @@
             <div class="ticket">
               <div class="ticket-head"><span class="mono">N° SIG-2412-0387</span><span class="mono">21 h 32</span></div>
               <b class="ticket-cat" data-recap-cat>Ordures</b>
-              <span class="ticket-place">Rue du Commerce, Cité Lagune</span>
+              <span class="ticket-place">Rue Monseigneur Joseph Akichi, Remblais</span>
               <ol class="track" aria-label="Avancement">
                 <li class="is-done"><i></i>Reçu</li>
                 <li class="is-on" aria-current="step"><i></i>Au service propreté</li>
@@ -472,7 +472,7 @@
             <div class="reports js-data">
               <article class="report">
                 <div class="report-head"><span class="badge badge--orange"><svg aria-hidden="true"><use href="#i-clock"/></svg>En cours</span><span class="mono small">SIG-2412-0387</span></div>
-                <b>Dépôt d’ordures, rue du Commerce</b>
+                <b>Dépôt d’ordures, rue Monseigneur Joseph Akichi</b>
                 <span class="small muted">Service propreté. Camion prévu demain à 7 h.</span>
                 <div class="bar" role="progressbar" aria-label="Avancement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45"><i style="width:45%"></i></div>
               </article>
@@ -491,7 +491,7 @@
               </article>
               <article class="report">
                 <div class="report-head"><span class="badge badge--green"><svg aria-hidden="true"><use href="#i-check"/></svg>Traité</span><span class="mono small">SIG-2411-0244</span></div>
-                <b>Lampadaire en panne, avenue 7</b>
+                <b>Lampadaire en panne, rue des Marais</b>
                 <span class="small muted">Réparé en 4 jours. L’éclairage est rétabli.</span>
                 <span class="earned"><svg aria-hidden="true"><use href="#i-coin"/></svg>+15 points gagnés</span>
               </article>
@@ -534,7 +534,7 @@
             <ul class="events js-data" data-list="events">
               <li class="event" data-k="culture"><div class="date"><b>5</b><span>déc.</span></div><div class="ev-main"><span class="tag tag--culture">Culture</span><b>Marché de Noël</b><span>Place de la mairie, de 9 h à 18 h</span><button class="add" data-add aria-pressed="false">Ajouter à mon calendrier</button></div></li>
               <li class="event" data-k="sante"><div class="date"><b>5</b><span>déc.</span></div><div class="ev-main"><span class="tag tag--green">Santé</span><b>Vaccination gratuite</b><span>Centre de santé, de 8 h à 14 h</span><button class="add" data-add aria-pressed="false">Ajouter à mon calendrier</button></div></li>
-              <li class="event" data-k="mairie"><div class="date"><b>6</b><span>déc.</span></div><div class="ev-main"><span class="tag tag--orange">Mairie</span><b>Quartier propre</b><span>Cité Lagune, départ à 7 h. <b class="t-green">+10 points</b></span><button class="add" data-add aria-pressed="false">Ajouter à mon calendrier</button></div></li>
+              <li class="event" data-k="mairie"><div class="date"><b>6</b><span>déc.</span></div><div class="ev-main"><span class="tag tag--orange">Mairie</span><b>Quartier propre</b><span>Remblais, départ à 7 h. <b class="t-green">+10 points</b></span><button class="add" data-add aria-pressed="false">Ajouter à mon calendrier</button></div></li>
               <li class="event" data-k="mairie"><div class="date"><b>10</b><span>déc.</span></div><div class="ev-main"><span class="tag tag--orange">Mairie</span><b>Conseil municipal</b><span>Salle des mariages, 15 h. Ouvert au public.</span><button class="add" data-add aria-pressed="false">Ajouter à mon calendrier</button></div></li>
             </ul>
             <div class="state state--empty" data-empty="events">
@@ -566,7 +566,7 @@
           </header>
           <div class="body">
             <div class="wallet">
-              <div class="wallet-top"><span>Awa K., Cité Lagune</span><svg aria-hidden="true"><use href="#i-coin"/></svg></div>
+              <div class="wallet-top"><span>Aya K., Remblais</span><svg aria-hidden="true"><use href="#i-coin"/></svg></div>
               <p class="wallet-num"><b data-points data-count>120</b><span>points</span></p>
               <div class="wallet-goal"><div class="bar bar--light" role="progressbar" aria-label="Vers l’invitation à un événement" aria-valuemin="0" aria-valuemax="150" aria-valuenow="120"><i style="width:80%"></i></div><span>Encore <b>30 points</b> pour l’invitation à un événement</span></div>
               <button class="btn btn--paper btn--block" data-go="recompenses">Échanger mes points</button>
@@ -616,14 +616,14 @@
           <div class="body">
             <div class="champion">
               <svg aria-hidden="true"><use href="#i-trophy"/></svg>
-              <h2 class="h-lg screen-h" id="h-quartiers" tabindex="-1">Cité Lagune est premier.</h2>
+              <h2 class="h-lg screen-h" id="h-quartiers" tabindex="-1">Remblais est premier.</h2>
               <p>Classement de novembre 2026. Le maire récompense le quartier le plus actif et le plus propre.</p>
             </div>
             <ol class="board" data-board>
-              <li class="is-me"><span class="rank">1</span><div class="board-main"><b>Cité Lagune</b><em>votre quartier</em><div class="hbar"><i style="--w:100"></i></div></div><span class="mono">1 240</span></li>
-              <li><span class="rank">2</span><div class="board-main"><b>Grand Marché</b><div class="hbar"><i style="--w:79"></i></div></div><span class="mono">980</span></li>
-              <li><span class="rank">3</span><div class="board-main"><b>Centre</b><div class="hbar"><i style="--w:61"></i></div></div><span class="mono">760</span></li>
-              <li><span class="rank">4</span><div class="board-main"><b>Les Rosiers</b><div class="hbar"><i style="--w:33"></i></div></div><span class="mono">410</span></li>
+              <li class="is-me"><span class="rank">1</span><div class="board-main"><b>Remblais</b><em>votre quartier</em><div class="hbar"><i style="--w:100"></i></div></div><span class="mono">1 240</span></li>
+              <li><span class="rank">2</span><div class="board-main"><b>Prodomo</b><div class="hbar"><i style="--w:79"></i></div></div><span class="mono">980</span></li>
+              <li><span class="rank">3</span><div class="board-main"><b>Sicogi</b><div class="hbar"><i style="--w:61"></i></div></div><span class="mono">760</span></li>
+              <li><span class="rank">4</span><div class="board-main"><b>Soweto</b><div class="hbar"><i style="--w:33"></i></div></div><span class="mono">410</span></li>
             </ol>
             <p class="hint">Points de tous les habitants du quartier, ce mois-ci.</p>
           </div>
@@ -662,9 +662,9 @@
               <p class="banner"><b>4 nouveaux messages</b><span>de vos sources</span></p>
               <ul class="menu menu--sources">
                 <li><button data-toast="Mairie : 2 nouveaux messages."><span class="source-ico source-ico--lg"><svg aria-hidden="true"><use href="#i-mairie"/></svg></span><span class="m-main"><b>Mairie</b><span>Alertes et informations</span></span><i class="count"><span class="sr-only">Nouveaux : </span>2</i></button></li>
-                <li><button data-toast="École : 1 nouveau message."><span class="source-ico source-ico--lg"><svg aria-hidden="true"><use href="#i-school"/></svg></span><span class="m-main"><b>École primaire Cité Lagune</b><span>Rentrée, cantine, réunions</span></span><i class="count"><span class="sr-only">Nouveaux : </span>1</i></button></li>
+                <li><button data-toast="École : 1 nouveau message."><span class="source-ico source-ico--lg"><svg aria-hidden="true"><use href="#i-school"/></svg></span><span class="m-main"><b>Groupe scolaire Mondon</b><span>Rentrée, cantine, réunions</span></span><i class="count"><span class="sr-only">Nouveaux : </span>1</i></button></li>
                 <li><button data-toast="Centre de santé : 1 nouveau message."><span class="source-ico source-ico--lg"><svg aria-hidden="true"><use href="#i-cross"/></svg></span><span class="m-main"><b>Centre de santé</b><span>Vaccination, gardes</span></span><i class="count"><span class="sr-only">Nouveaux : </span>1</i></button></li>
-                <li><button data-toast="Grand Marché : pas de nouveau message."><span class="source-ico source-ico--lg"><svg aria-hidden="true"><use href="#i-market"/></svg></span><span class="m-main"><b>Grand Marché</b><span>Horaires, travaux</span></span></button></li>
+                <li><button data-toast="Prodomo de Koumassi : pas de nouveau message."><span class="source-ico source-ico--lg"><svg aria-hidden="true"><use href="#i-market"/></svg></span><span class="m-main"><b>Prodomo de Koumassi</b><span>Horaires, travaux</span></span></button></li>
               </ul>
             </div>
             <div class="state state--empty">

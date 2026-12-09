@@ -13,7 +13,7 @@ export default function Invite({ code, url }: { code: string; url: string }) {
       toast(`Copie impossible. ${t}`);
     }
   };
-  const text = `Je suis sur C’est pas dohi, l’application de la mairie de Koumassi : alertes, vrai ou dohi, signalements. Rejoins-moi : ${url}`;
+  const text = `Je suis sur Zéro Dohi, l’application de la mairie de Koumassi : alertes, vrai ou dohi, signalements. Rejoins-moi : ${url}`;
   return (
     <>
       <button className="code" onClick={() => copy(code, "Code copié.")}>

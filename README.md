@@ -1,8 +1,8 @@
 # mairienumerique
 
-Prototype de **C’est pas dohi**, proposé par Big Five aux mairies de Côte d’Ivoire. La mairie prévient ses habitants, répond aux rumeurs avec des preuves, reçoit les signalements avec photo, et le maire voit chaque lundi ce qui bloque.
+Prototype de **Zéro Dohi**, proposé par Big Five aux mairies de Côte d’Ivoire. La mairie prévient ses habitants, répond aux rumeurs avec des preuves, reçoit les signalements avec photo, et le maire voit chaque lundi ce qui bloque.
 
-Toutes les données sont des données de démonstration. Les lieux sont fictifs. Le logotype C’est pas dohi est provisoire.
+Toutes les données sont des données de démonstration. Les lieux sont fictifs. Le logotype Zéro Dohi est provisoire.
 
 ## Ouvrir
 

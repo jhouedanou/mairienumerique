@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="C’est pas dohi, par Big Five : la mairie prévient ses habitants, répond aux rumeurs avec des preuves, reçoit les signalements avec photo et voit chaque lundi ce qui bloque.">
-<title>Démarrer avec Big Five, C’est pas dohi (Big Five)</title>
+<meta name="description" content="Zéro Dohi, par Big Five. L’info propre, vérifiée, sans embrouille ni manipulation. La mairie prévient ses habitants, répond aux rumeurs avec des preuves, reçoit les signalements avec photo et voit chaque lundi ce qui bloque.">
+<title>Démarrer avec Big Five, Zéro Dohi (Big Five)</title>
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/deck.css">
 <script>document.documentElement.classList.add('js');</script>
@@ -17,8 +17,8 @@
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="index.html" aria-label="C’est pas dohi by Big Five, accueil">
-      <span class="logo" aria-hidden="true"><span class="logo-a">c’est pas</span><span class="logo-b">dohi</span></span>
+    <a class="brand" href="index.html" aria-label="Zéro Dohi by Big Five, accueil">
+      <span class="logo" aria-hidden="true"><span class="logo-a">zéro</span><span class="logo-b">dohi</span></span>
       <span class="by" aria-hidden="true">by <b>Big Five</b></span>
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" id="menu-btn"><svg aria-hidden="true"><use href="#i-menu"/></svg>Menu</button>
@@ -55,7 +55,7 @@
         <li class="step is-base"><span class="step-n">1</span><b>Informer et alerter</b><span class="tag">Offre de départ</span><span class="dur">4 semaines, après l’étape 0</span></li>
         <li class="step"><span class="step-n">2</span><b>Site internet de la mairie</b><span class="tag">Option</span><span class="dur">7 semaines, après l’étape 0</span></li>
         <li class="step"><span class="step-n">3</span><b>Rendez-vous au guichet</b><span class="tag">Option</span><span class="dur">10 semaines, après l’étape 2</span></li>
-        <li class="step is-base"><span class="step-n">4</span><b>Application C’est pas dohi</b><span class="tag">Offre de départ</span><span class="dur">8 semaines, après l’étape 1</span></li>
+        <li class="step is-base"><span class="step-n">4</span><b>Application Zéro Dohi</b><span class="tag">Offre de départ</span><span class="dur">8 semaines, après l’étape 1</span></li>
         <li class="step"><span class="step-n">5</span><b>Suivi pour le maire</b><span class="tag">Option</span><span class="dur">8 semaines, après l’étape 3</span></li>
       </ol>
       <div class="etapes-notes">
@@ -108,27 +108,30 @@
         <p class="todo"><b>Prise de rendez-vous : bientôt disponible.</b>Les coordonnées de Big Five seront ajoutées ici.</p>
         <a class="btn btn--ink" href="habitants.html#habitant">Revoir la démo</a>
       </div>
-      <!-- TODO: remplacer http://localhost:3000 par l’adresse de la plateforme une fois déployée (Vercel). -->
-      <div class="demo-links" aria-labelledby="demo-h">
-        <p class="demo-k" id="demo-h">La plateforme en vrai</p>
-        <a class="btn btn--orange" href="http://localhost:3000/" target="_blank" rel="noopener">L’application des habitants</a>
-        <a class="btn btn--ink" href="http://localhost:3000/admin" target="_blank" rel="noopener">L’espace mairie</a>
-        <p class="demo-note">L’application s’installe sur le téléphone depuis le navigateur. L’espace mairie demande un compte agent.</p>
-      </div>
+      <section class="live" aria-labelledby="demo-h">
+        <div class="live-text">
+          <h3 class="live-k" id="demo-h">La plateforme en vrai</h3>
+          <p>L’application s’installe sur le téléphone depuis le navigateur. L’espace mairie demande un compte agent.</p>
+        </div>
+        <div class="live-acts">
+          <a class="btn btn--orange" href="https://zerodohi.vercel.app/" target="_blank" rel="noopener">L’application des habitants</a>
+          <a class="btn btn--line" href="https://zerodohi.vercel.app/admin" target="_blank" rel="noopener">L’espace mairie</a>
+        </div>
+      </section>
     </div>
   </section>
 </main>
 
 <footer class="footer">
   <div class="wrap foot-grid">
-    <img class="foot-logo" src="assets/img/bigfive-blanc.png" alt="Big Five" width="845" height="531" loading="lazy">
+    <a class="foot-logo-link" href="https://bigfive.solutions" target="_blank" rel="noopener" aria-label="Big Five, bigfive.solutions (nouvel onglet)"><img class="foot-logo" src="assets/img/bigfive-blanc.png" alt="" width="845" height="531" loading="lazy"></a>
     <div class="foot-text">
-      <p>C’est pas dohi est une proposition de Big Five pour les mairies de Côte d’Ivoire.</p>
-      <p>Prototype : les écrans montrent des données de démonstration et des lieux fictifs. Le logotype C’est pas dohi est provisoire. Les chiffres du gbairai et du téléphone viennent des sources citées.</p>
+      <p>Zéro Dohi est une proposition de Big Five pour les mairies de Côte d’Ivoire.</p>
+      <p>Prototype : les écrans montrent des données de démonstration, placées dans les vrais quartiers de Koumassi ; les incidents, les messages et les personnes sont inventés. Le logotype Zéro Dohi est provisoire. Les chiffres du gbairai et du téléphone viennent des sources citées.</p>
     </div>
     <ul class="foot-links">
-      <li><a href="http://localhost:3000/">Application (PWA)</a></li>
-      <li><a href="http://localhost:3000/admin">Espace mairie (admin)</a></li>
+      <li><a href="https://zerodohi.vercel.app/">Application (PWA)</a></li>
+      <li><a href="https://zerodohi.vercel.app/admin">Espace mairie (admin)</a></li>
       <li><a href="ecrans/index.html">Voir tous les écrans</a></li>
       <li><a href="app/index.html">L’application</a></li>
       <li><a href="outils/agent.html">L’espace agent</a></li>

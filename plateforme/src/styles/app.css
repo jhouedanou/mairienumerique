@@ -1,4 +1,4 @@
-/* C’est pas dohi, resident app: the prototype’s stylesheet (app/app.css), ported as is.
+/* Zéro Dohi, resident app: the prototype’s stylesheet (app/app.css), ported as is.
    Only the “shell” block at the end adapts it from a phone mock-up to a real web app. */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -680,7 +680,7 @@ body { background: var(--papier); color: var(--encre); }
 .toast { left: max(16px, calc(50% - 224px)); right: max(16px, calc(50% - 224px)); top: max(16px, env(safe-area-inset-top)); }
 .audio-bar { left: max(16px, calc(50% - 224px)); right: max(16px, calc(50% - 224px)); bottom: calc(96px + env(safe-area-inset-bottom)); }
 .shell.has-sheet .scrim { opacity: 1; pointer-events: auto; }
-.map .leaflet-container, .map.leaflet-container { height: 100%; font: inherit; }
+.map.leaflet-container { font: inherit; }
 .leaflet-container { background: var(--papier-2); }
 .btn { text-decoration: none; }
 a.quick-tile, a.source-chip, a.rumor, a.menu-a { text-decoration: none; color: inherit; }
@@ -742,3 +742,12 @@ a.chip-f { display: inline-flex; align-items: center; text-decoration: none; col
 .ask-quartier select, .reglages select, .reglages input { width: 100%; font-size: 16px; padding: 12px 14px; border-radius: 14px; border: 0; box-shadow: inset 0 0 0 1.5px var(--papier-3); background: var(--blanc); }
 .reglages { display: grid; gap: 14px; }
 .reglages label { font-weight: 600; font-size: 14px; display: grid; gap: 6px; }
+/* Demo notice: one slim ink line above the app, never over the content. */
+.demo-strip { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 28px; padding: 4px 12px; background: var(--encre); color: var(--gris-clair); font-size: 12px; line-height: 1.2; text-align: center; }
+.demo-strip b { font-family: var(--f-mono); font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--encre); background: var(--orange); border-radius: 99px; padding: 2px 8px; }
+a.points-pill, a.icon-btn, a.logo, a.quick-tile, a.verdict-card, a.source-chip, a.rumor, a.btn, .menu a { text-decoration: none; color: inherit; }
+a.btn--green, a.btn--ink { color: var(--blanc); } a.btn--paper { color: var(--encre); }
+.tabbar a, a.link-plain, a.card-link, .proofs a, a.path { text-decoration: none; }
+.map--incidents, .incidents-map { height: 220px; }
+/* The prototype sizes every svg to 1em: Leaflet draws its layers in svg elements sized by attributes. */
+.leaflet-container svg { width: auto; height: auto; max-width: none; }

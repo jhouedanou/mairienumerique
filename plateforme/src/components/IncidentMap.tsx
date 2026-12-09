@@ -18,7 +18,7 @@ export const STATUS_COLOR: Record<string, string> = {
 
 type Props =
   | { mode: "zone"; center: [number, number]; radius: number; label: string }
-  | { mode: "view"; incidents: MapIncident[]; center: [number, number]; hrefBase?: string; small?: boolean; label: string }
+  | { mode: "view"; incidents: MapIncident[]; center: [number, number]; hrefBase?: string; small?: boolean; shapes?: boolean; label: string }
   | {
       mode: "pick";
       center: [number, number];
@@ -56,28 +56,44 @@ export default function IncidentMap(props: Props) {
       m.setView(p.mode === "pick" && p.value ? p.value : p.center, p.mode === "pick" && p.value ? 17 : 15);
       L.tileLayer(TILES, { maxZoom: 19, attribution: "© contributeurs OpenStreetMap" }).addTo(m);
       map.current = m;
-      // The container can change size after mount (fonts, sticky panels): keep the tiles aligned.
-      ro = new ResizeObserver(() => m.invalidateSize());
+      // The container can change size after mount (fonts, styles arriving): keep the tiles aligned,
+      // and redo the initial framing until the resident moves the map.
+      let fit: (() => void) | null = null;
+      let touched = false;
+      m.once("dragstart", () => (touched = true));
+      box.current.addEventListener("pointerdown", () => (touched = true), { once: true });
+      ro = new ResizeObserver(() => {
+        m.invalidateSize();
+        if (fit && !touched) fit();
+      });
       ro.observe(box.current);
 
       if (p.mode === "zone") {
         // An alert's area: the orange zone of the prototype's alert map.
         L.circle(p.center, { radius: p.radius * 1.7, stroke: false, fillColor: "#ff6b1a", fillOpacity: 0.22, interactive: false }).addTo(m);
         const z = L.circle(p.center, { radius: p.radius, color: "#ff6b1a", weight: 2, fillColor: "#ff6b1a", fillOpacity: 0.35, interactive: false, className: "pulse-zone" }).addTo(m);
-        m.fitBounds(z.getBounds(), { padding: [24, 24], maxZoom: 17 });
+        fit = () => m.fitBounds(z.getBounds(), { padding: [24, 24], maxZoom: 17 });
+        fit();
         return;
       }
 
       if (p.mode === "view") {
         const pts: [number, number][] = [];
         for (const i of p.incidents) {
-          const c = L.circleMarker([i.lat, i.lng], {
-            radius: 10,
-            color: "#fffdf8",
-            weight: 3,
-            fillColor: STATUS_COLOR[i.status] ?? "#6b6584",
-            fillOpacity: 1,
-          }).addTo(m);
+          // The mayor's map: one shape per kind (round: rubbish, square: breakdowns, big round: floods).
+          const kind = i.category === "ordures" ? "ord" : i.category === "rue_inondee" ? "ino" : "pan";
+          const c = p.shapes
+            ? L.marker([i.lat, i.lng], {
+                icon: L.divIcon({ className: "pin-wrap", html: `<span class="pin pin--${kind}" style="--x:50;--y:50"></span>`, iconSize: [28, 28] }),
+                title: i.title,
+              }).addTo(m)
+            : L.circleMarker([i.lat, i.lng], {
+                radius: 10,
+                color: "#fffdf8",
+                weight: 3,
+                fillColor: STATUS_COLOR[i.status] ?? "#6b6584",
+                fillOpacity: 1,
+              }).addTo(m);
           const a = document.createElement("a");
           a.href = p.hrefBase ? `${p.hrefBase}/${i.id}` : `#${i.id}`;
           a.textContent = i.title;
@@ -88,8 +104,9 @@ export default function IncidentMap(props: Props) {
           c.bindPopup(wrap);
           pts.push([i.lat, i.lng]);
         }
-        if (pts.length > 1) m.fitBounds(pts, { padding: [32, 32], maxZoom: 16 });
-        else if (pts.length === 1) m.setView(pts[0], 16);
+        if (pts.length > 1) fit = () => m.fitBounds(pts, { padding: [24, 24], maxZoom: 16 });
+        else if (pts.length === 1) fit = () => m.setView(pts[0], 16);
+        fit?.();
         return;
       }
 
@@ -160,7 +177,7 @@ export default function IncidentMap(props: Props) {
   return (
     <div
       ref={box}
-      className={`map${props.mode === "view" && props.small ? " map--small" : ""}${props.mode === "zone" ? " map--alert" : ""}${props.mode === "pick" ? " map--pick" : ""}`}
+      className={`map${props.mode === "view" && props.small ? " map--small" : ""}${props.mode === "zone" ? " map--alert" : ""}${props.mode === "pick" ? " map--pick" : ""}${props.mode === "view" && props.shapes ? " map--big" : ""}`}
       role="region"
       aria-label={props.label}
     />

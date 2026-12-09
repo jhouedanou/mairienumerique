@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Prototype de l’espace agent de C’est pas dohi : écrire un message une fois et le publier sur l’application, WhatsApp et le vocal. Données de démonstration.">
-<title>C’est pas dohi, espace agent de la mairie (prototype)</title>
+<meta name="description" content="Prototype de l’espace agent de Zéro Dohi : écrire un message une fois et le publier sur l’application, WhatsApp et le vocal. Données de démonstration.">
+<title>Zéro Dohi, espace agent de la mairie (prototype)</title>
 <link rel="stylesheet" href="../assets/css/tokens.css">
 <link rel="stylesheet" href="outils.css">
 <script>
@@ -22,7 +22,7 @@
 <body>
 <div class="app">
   <header class="side">
-    <a class="side-logo" href="#publier" aria-label="C’est pas dohi, espace agent : publier un message"><span aria-hidden="true">c’est pas</span><b aria-hidden="true">dohi</b><em aria-hidden="true">Espace agent</em></a>
+    <a class="side-logo" href="#publier" aria-label="Zéro Dohi, espace agent : publier un message"><span aria-hidden="true">zéro</span><b aria-hidden="true">dohi</b><em aria-hidden="true">Espace agent</em></a>
     <nav class="side-nav" aria-label="Espace agent">
       <a class="nav-b" href="#publier" aria-current="page"><svg aria-hidden="true"><use href="#i-send"/></svg>Publier un message</a>
       <a class="nav-b" href="#signalements"><svg aria-hidden="true"><use href="#i-camera"/></svg>Signalements<i><span data-left>4</span><span class="sr-only"> à traiter</span></i></a>
@@ -32,7 +32,7 @@
   </header>
 
   <main class="main" id="main">
-    <h1 class="sr-only">Espace agent de la mairie, prototype C’est pas dohi</h1>
+    <h1 class="sr-only">Espace agent de la mairie, prototype Zéro Dohi</h1>
     <p class="demo-strip"><b>Démo</b> Données fictives, aucun message n’est vraiment envoyé</p>
 
     <!-- ============================================================ PUBLIER -->
@@ -40,7 +40,7 @@
       <div class="head">
         <div>
           <h2 class="title" id="publier-h" tabindex="-1">Écrire une fois. Prévenir tout le monde.</h2>
-          <p class="meta"><time datetime="2026-12-03T21:08">Jeudi 3 décembre, 21 h 08</time>. Un seul texte part sur les quatre canaux.</p>
+          <p class="meta"><time datetime="2026-12-03T21:08">Jeudi 3 décembre, 21 h 08</time>. Un seul texte part sur les trois canaux.</p>
         </div>
       </div>
       <div class="compose">
@@ -56,7 +56,7 @@
 
           <div class="f">
             <label for="t">Titre <span class="count" id="cnt-t">0/60</span></label>
-            <input id="t" name="titre" maxlength="60" value="Inondation au carrefour du Marché" placeholder="Ce qui se passe, en quelques mots" aria-describedby="err-t" autocomplete="off">
+            <input id="t" name="titre" maxlength="60" value="Inondation au carrefour du Grand Marché" placeholder="Ce qui se passe, en quelques mots" aria-describedby="err-t" autocomplete="off">
             <p class="field-error" id="err-t"></p>
           </div>
           <div class="f">
@@ -69,10 +69,10 @@
             <legend>Quartiers concernés</legend>
             <div class="zones" id="zones" aria-describedby="err-z">
               <button type="button" class="zone" aria-pressed="false" data-all><svg aria-hidden="true"><use href="#i-check"/></svg>Toute la commune</button>
-              <button type="button" class="zone" aria-pressed="true"><svg aria-hidden="true"><use href="#i-check"/></svg>Grand Marché</button>
-              <button type="button" class="zone" aria-pressed="true"><svg aria-hidden="true"><use href="#i-check"/></svg>Cité Lagune</button>
-              <button type="button" class="zone" aria-pressed="false" data-zone="centre"><svg aria-hidden="true"><use href="#i-check"/></svg>Centre</button>
-              <button type="button" class="zone" aria-pressed="false"><svg aria-hidden="true"><use href="#i-check"/></svg>Les Rosiers</button>
+              <button type="button" class="zone" aria-pressed="true"><svg aria-hidden="true"><use href="#i-check"/></svg>Prodomo</button>
+              <button type="button" class="zone" aria-pressed="true"><svg aria-hidden="true"><use href="#i-check"/></svg>Remblais</button>
+              <button type="button" class="zone" aria-pressed="false" data-zone="centre"><svg aria-hidden="true"><use href="#i-check"/></svg>Sicogi</button>
+              <button type="button" class="zone" aria-pressed="false"><svg aria-hidden="true"><use href="#i-check"/></svg>Soweto</button>
             </div>
             <p class="field-error" id="err-z"></p>
           </fieldset>
@@ -107,7 +107,7 @@
           </article>
           <article class="pv" data-pv="wa" aria-label="Aperçu WhatsApp">
             <div class="pv-h"><svg aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp<span class="pv-st" data-st>Aperçu</span></div>
-            <div class="pv-body"><p class="bubble bubble--wa"><b><span data-prefix>Alerte mairie</span> : <span data-o="t"></span></b><span data-o="m"></span><br>Vérifié par la mairie, c’est pas dohi.<small>21:10</small></p></div>
+            <div class="pv-body"><p class="bubble bubble--wa"><b><span data-prefix>Alerte mairie</span> : <span data-o="t"></span></b><span data-o="m"></span><br>Vérifié par la mairie. Zéro Dohi.<small>21:10</small></p></div>
           </article>
           <article class="pv" data-pv="voc" aria-label="Aperçu message vocal">
             <div class="pv-h"><svg aria-hidden="true"><use href="#i-speaker"/></svg>Vocal en dioula<span class="pv-st" data-st>Aperçu</span></div>
@@ -135,7 +135,7 @@
                 <tr>
                   <td><svg class="thumb" viewBox="0 0 350 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo envoyée par l’habitant"><use href="#scene"/></svg></td>
                   <td><span class="cat-pill"><svg aria-hidden="true"><use href="#i-bulb"/></svg>Lampadaire en panne</span></td>
-                  <td class="where">Rue 12<small>Centre</small></td>
+                  <td class="where">Rue des Lokomas<small>Sicogi</small></td>
                   <td><span class="age age--late">il y a 9 jours</span></td>
                   <td><span class="st">En cours</span></td>
                   <td><div class="actions"><button type="button" class="btn btn--green btn--sm" data-ok="traiter">Marquer traité</button></div></td>
@@ -143,7 +143,7 @@
                 <tr>
                   <td><svg class="thumb" viewBox="0 0 350 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo envoyée par l’habitant"><use href="#scene"/></svg></td>
                   <td><span class="cat-pill"><svg aria-hidden="true"><use href="#i-trash"/></svg>Bac plein</span></td>
-                  <td class="where">Marché<small>Les Rosiers</small></td>
+                  <td class="where">Marché<small>Soweto</small></td>
                   <td><span class="age">il y a 1 jour</span></td>
                   <td><span class="st st--new">Nouveau</span></td>
                   <td><div class="actions"><button type="button" class="btn btn--green btn--sm" data-ok="valider">Valider, +20 points</button></div></td>
@@ -151,7 +151,7 @@
                 <tr>
                   <td><svg class="thumb" viewBox="0 0 350 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo envoyée par l’habitant"><use href="#scene"/></svg></td>
                   <td><span class="cat-pill"><svg aria-hidden="true"><use href="#i-drain"/></svg>Caniveau bouché</span></td>
-                  <td class="where">Avenue 7<small>Grand Marché</small></td>
+                  <td class="where">Rue des Marais<small>Prodomo</small></td>
                   <td><span class="age">il y a 2 h</span></td>
                   <td><span class="st">En cours</span></td>
                   <td><div class="actions"><button type="button" class="btn btn--green btn--sm" data-ok="traiter">Marquer traité</button></div></td>
@@ -159,7 +159,7 @@
                 <tr>
                   <td><svg class="thumb" viewBox="0 0 350 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo envoyée par l’habitant"><use href="#scene"/></svg></td>
                   <td><span class="cat-pill"><svg aria-hidden="true"><use href="#i-trash"/></svg>Dépôt d’ordures</span></td>
-                  <td class="where">Rue du Commerce<small>Cité Lagune</small></td>
+                  <td class="where">Rue Monseigneur Joseph Akichi<small>Remblais</small></td>
                   <td><span class="age">il y a 12 min</span></td>
                   <td><span class="st st--new">Nouveau</span></td>
                   <td><div class="actions"><button type="button" class="btn btn--green btn--sm" data-ok="valider">Valider, +20 points</button></div></td>

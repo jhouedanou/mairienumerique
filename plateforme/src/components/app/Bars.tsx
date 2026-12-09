@@ -32,8 +32,8 @@ export async function AppBar() {
   const unread = s ? await unreadCount(s.user.id) : 0;
   return (
     <header className="appbar">
-      <Link className="logo" href="/" aria-label="C’est pas dohi, accueil">
-        <span className="logo-a" aria-hidden="true">c’est pas</span>
+      <Link className="logo" href="/" aria-label="Zéro Dohi, accueil">
+        <span className="logo-a" aria-hidden="true">zéro</span>
         <span className="logo-b" aria-hidden="true">dohi</span>
       </Link>
       <PointsPill />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { sendReport } from "@/app/actions/incidents";
 import { useApp } from "@/components/app/AppProvider";
 import IncidentMap from "@/components/MapLoader";
@@ -65,8 +65,8 @@ export default function Report({ center, mediator }: { center: [number, number];
 
   // 3. Place
   const gps = usePosition(true);
-  const [pin, setPin] = useState<[number, number] | null>(null);
-  const manual = useRef(false);
+  const [picked, setPin] = useState<[number, number] | null>(null);
+  const [manual, setManual] = useState(false);
   const [lieu, setLieu] = useState("");
   const [editLieu, setEditLieu] = useState(false);
   const typedLieu = useRef(false);
@@ -83,9 +83,8 @@ export default function Report({ center, mediator }: { center: [number, number];
   const fix = gps.fix;
   const fixInside = fix ? inBounds([fix.lat, fix.lng]) : false;
   // The pin follows the phone until the resident moves it by hand.
-  useEffect(() => {
-    if (fix && fixInside && !manual.current) setPin([fix.lat, fix.lng]);
-  }, [fix, fixInside]);
+  const fLat = fix?.lat, fLng = fix?.lng;
+  const pin = useMemo<[number, number] | null>(() => (fLat != null && fLng != null && fixInside && !manual ? [fLat, fLng] : picked), [fLat, fLng, fixInside, manual, picked]);
 
   // Street name under the pin, unless the resident typed the place.
   useEffect(() => {
@@ -104,7 +103,7 @@ export default function Report({ center, mediator }: { center: [number, number];
   }, [pin]);
 
   function pick(p: [number, number]) {
-    manual.current = true;
+    setManual(true);
     setPin(p);
   }
 
@@ -159,7 +158,7 @@ export default function Report({ center, mediator }: { center: [number, number];
       ? gps.error
       : fix && !fixInside
         ? "Votre position semble hors de la commune. Touchez la carte pour placer le problème."
-        : fix && fix.accuracy > 100 && !manual.current
+        : fix && fix.accuracy > 100 && !manual
           ? `Position approximative (à ${Math.round(fix.accuracy)} m près) : déplacez le repère.`
           : null;
 
@@ -262,7 +261,7 @@ export default function Report({ center, mediator }: { center: [number, number];
                 type="button"
                 className="map-locate"
                 onClick={() => {
-                  manual.current = false;
+                  setManual(false);
                   typedLieu.current = false;
                   gps.locate();
                 }}

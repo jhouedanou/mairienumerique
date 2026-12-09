@@ -3,7 +3,7 @@
 /* Hallmark · answered F6 · every figure, price and duration uses tabular figures so the budget and the steps line up */
 /* Hallmark · dismissed 58 · the hero itself is within the limits; the page total runs past 450 words because it is the full offer read by a mayor before a vote: budget table, guarantees, steps and fears all come from the client deck and each section holds one idea */
 
-/* C'est pas dohi, the presentation for the mairie.
+/* Zéro Dohi, the presentation for the mairie.
    Ink stage, paper documents, one orange moment (the meeting). The stamp is the recurring gesture.
    Dials: ENERGY 3, RHYTHM 3, MOTION 3. Motion has one job per section and always ends on a still frame. */
 
@@ -439,3 +439,59 @@ html:not(.js) .frame-tool iframe { width: 100%; height: 100%; transform: none; }
 
 @media (max-width: 1080px) { .path-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .path-grid { grid-template-columns: 1fr; } .page-head { padding-top: 108px; } }
+.foot-logo-link { display: inline-block; justify-self: start; border-radius: 8px; transition: opacity .2s; }
+.foot-logo-link:hover { opacity: .8; }
+.foot-logo-link:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+
+/* "La plateforme en vrai", on the orange "Commencer" band: an ink panel so the orange button shows */
+.live { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; background: var(--encre); color: var(--papier); border-radius: 20px; padding: 24px 28px; }
+.live-text { flex: 1 1 320px; display: grid; gap: 6px; }
+.live-k { font-family: var(--f-display); font-weight: 800; font-size: 22px; line-height: 1.1; color: var(--orange); }
+.live-text p { font-size: 15px; line-height: 1.5; color: var(--gris-clair); max-width: 52ch; }
+.live-acts { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 560px) { .live { padding: 20px; } .live-acts, .live-acts .btn { width: 100%; } }
+
+/* Brand line above the hero title */
+.hero-k { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 24px; font-size: 15px; font-weight: 600; color: var(--sur-encre); }
+.hero-k b { font-family: var(--f-display); font-weight: 800; text-transform: uppercase; letter-spacing: .02em; color: var(--encre); background: var(--orange); border-radius: 8px; padding: 2px 10px; }
+
+/* ------------------------------------------------------------ Manifeste: the opening statement (motion intro)
+   Final state is the default: without JS, or with reduced motion, everything is shown, strikes drawn, stamps on. */
+.manif { min-height: 100svh; display: grid; align-items: center; padding: 120px 0 72px; position: relative; overflow: hidden; }
+.manif-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.manif-h { font-family: var(--f-display); font-weight: 800; font-stretch: 75%; font-size: clamp(44px, 6.4vw, 104px); line-height: .92; letter-spacing: -.03em; }
+.m-l { display: block; overflow: hidden; padding-bottom: .08em; }
+.m-l > span { display: block; }
+.m-src { color: var(--orange); margin-top: .18em; }
+/* The struck-out network: an orange bar drawn across, the word dims */
+.m-x { position: relative; display: inline-block; color: var(--gris-clair); }
+.m-x::after { content: ""; position: absolute; left: -.06em; right: -.06em; top: 52%; height: .12em; border-radius: .1em; background: var(--orange); transform: rotate(-8deg) scaleX(var(--s, 1)); transform-origin: left center; }
+.manif-brand { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 40px; }
+.logo--xl .logo-a { font-size: 18px; }
+.logo--xl .logo-b { font-size: clamp(48px, 5vw, 72px); }
+.logo--xl .logo-b::after { height: 7px; top: 46%; transform: rotate(-10deg) scaleX(var(--s, 1)); transform-origin: left center; }
+.manif-tag { font-size: clamp(17px, 1.6vw, 21px); line-height: 1.4; max-width: 30ch; color: var(--sur-encre); font-weight: 500; }
+.manif-next { display: inline-flex; align-items: center; gap: 8px; margin-top: 40px; min-height: 44px; font-weight: 600; color: var(--papier); text-decoration: none; border-bottom: 2px solid var(--clair-35); }
+.manif-next:hover { border-color: var(--orange); }
+.manif-next svg { font-size: 18px; }
+
+/* The feed: two viral posts get stamped Dohi, then the source arrives, stamped Vrai */
+.manif-feed { position: relative; display: grid; gap: 16px; }
+.post { position: relative; background: var(--papier); color: var(--encre); border-radius: 18px; padding: 16px 18px 14px; box-shadow: 0 18px 40px rgba(0,0,0,.28); }
+.post p { font-family: var(--f-display); font-weight: 700; font-size: clamp(18px, 1.7vw, 23px); line-height: 1.15; margin-top: 6px; }
+.post small { display: block; margin-top: 8px; font-size: 13px; color: var(--texte-2); }
+.post-net { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--texte-2); background: var(--papier-2); border-radius: 6px; padding: 2px 8px; }
+.post--fb { transform: rotate(-2deg); }
+.post--x { transform: rotate(1.5deg) translateX(24px); }
+.post--fb p, .post--x p { color: var(--texte-2); }
+.post--src { background: var(--blanc, #fff); box-shadow: 0 0 0 3px var(--vert-vif), 0 18px 40px rgba(0,0,0,.28); }
+.post-net--src { background: var(--vert-vif); color: var(--encre); }
+.post-stamp { position: absolute; right: 12px; top: 50%; translate: 0 -50%; font-size: clamp(30px, 3vw, 44px); }
+.post--src .post-stamp { color: #0c8a55; }
+
+@media (max-width: 900px) {
+  .manif { min-height: auto; padding: 112px 0 56px; }
+  .manif-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .post--x { transform: rotate(1.5deg); }
+}
+.manif + .hero { padding-top: 72px; }

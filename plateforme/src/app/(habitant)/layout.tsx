@@ -9,7 +9,7 @@ import { Sprite } from "@/components/Sprite";
 import { getSession } from "@/lib/session";
 
 export const metadata: Metadata = {
-  title: { default: "C’est pas dohi", template: "%s · C’est pas dohi" },
+  title: { default: "Zéro Dohi", template: "%s · Zéro Dohi" },
   description: "La mairie prévient ses habitants, répond aux rumeurs avec des preuves et reçoit les signalements avec photo.",
 };
 
@@ -26,7 +26,8 @@ export default async function HabitantLayout({ children }: { children: React.Rea
         <div className="shell">
           {demo && (
             <p className="demo-strip">
-              <b>Démo</b> Données de démonstration, logotype provisoire
+              <b>Démo</b>
+              <span>Données fictives, logo provisoire</span>
             </p>
           )}
           <AppProvider>

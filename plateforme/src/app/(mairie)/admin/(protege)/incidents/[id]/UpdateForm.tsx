@@ -12,30 +12,30 @@ export default function UpdateForm({ id, service }: { id: string; service: strin
   }, [state]);
 
   return (
-    <form ref={form} className="stack" action={action}>
+    <form ref={form} action={action}>
       <input type="hidden" name="id" value={id} />
-      <div className="field">
+      <div className="f">
         <label htmlFor="status">Nouveau statut</label>
-        <select id="status" name="status" className="select" defaultValue="">
+        <select id="status" name="status" defaultValue="">
           <option value="">Ne pas changer</option>
           {STAFF_STATUSES.map((s) => (
             <option key={s} value={s}>{STATUSES[s].label}</option>
           ))}
         </select>
       </div>
-      <div className="field">
+      <div className="f">
         <label htmlFor="service">Service</label>
-        <input id="service" name="service" className="input" defaultValue={service} />
+        <input id="service" name="service" defaultValue={service} />
       </div>
-      <div className="field">
+      <div className="f">
         <label htmlFor="note">Message</label>
-        <textarea id="note" name="note" className="textarea" placeholder="Visible par l’habitant, sauf si la case ci-dessous est cochée." />
+        <textarea id="note" name="note" placeholder="Visible par l’habitant, sauf si la case ci-dessous est cochée." />
       </div>
-      <label className="row" style={{ justifyContent: "flex-start" }}>
+      <label className="meta" style={{ display: "flex", gap: 8, marginTop: 12 }}>
         <input type="checkbox" name="interne" /> Note interne (invisible pour les habitants)
       </label>
-      <p aria-live="polite" className={state?.error ? "error" : "ok"}>{state?.error ?? state?.ok}</p>
-      <button className="btn btn--green" disabled={pending}>{pending ? "Enregistrement…" : "Enregistrer"}</button>
+      <p aria-live="polite" className={state?.error ? "field-error" : "ok-msg"}>{state?.error ?? state?.ok}</p>
+      <button className="btn btn--ink" disabled={pending}>{pending ? "Enregistrement…" : "Enregistrer"}</button>
     </form>
   );
 }

@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "C’est pas dohi : la mairie qui répond",
-    short_name: "Pas dohi",
-    description: "Déclarez les incidents du quartier, confirmez ceux de vos voisins, suivez la réponse de la mairie.",
+    name: "Zéro Dohi : l’info propre de la mairie",
+    short_name: "Zéro Dohi",
+    description: "L’info propre, vérifiée, sans embrouille ni manipulation. Alertes de la mairie, rumeurs vérifiées, signalements avec photo.",
     lang: "fr",
     start_url: "/",
     scope: "/",

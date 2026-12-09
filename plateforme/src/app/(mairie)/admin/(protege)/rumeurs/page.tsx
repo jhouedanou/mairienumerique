@@ -1,65 +1,72 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { desc, eq } from "drizzle-orm";
+import { asc, desc, eq, ne } from "drizzle-orm";
 import { db, schema } from "@/db";
-import { rumeurRef, VERDICTS, type Verdict } from "@/lib/alertes";
 import { ago } from "@/lib/incidents";
+import { rumeurRef, VERDICTS } from "@/lib/alertes";
+import { requireStaff } from "@/lib/session";
+import ClassButton from "./ClassButton";
 
-export const metadata: Metadata = { title: "Vrai ou dohi · Espace mairie" };
+export const metadata: Metadata = { title: "Répondre à une rumeur" };
 export const dynamic = "force-dynamic";
 
-const TABS: { key: string; label: string; status: Verdict }[] = [
-  { key: "a-verifier", label: "À vérifier", status: "a_verifier" },
-  { key: "dohi", label: "Dohi", status: "dohi" },
-  { key: "vrai", label: "Vrai", status: "vrai" },
-  { key: "classees", label: "Classées", status: "rejete" },
-];
-
-export default async function AdminRumeurs({ searchParams }: { searchParams: Promise<{ onglet?: string }> }) {
-  const { onglet } = await searchParams;
-  const tab = TABS.find((t) => t.key === onglet) ?? TABS[0];
-  const r = schema.rumeur;
-  // Most asked first: that is where the rumour spreads.
-  const rows = await db
-    .select()
-    .from(r)
-    .where(eq(r.status, tab.status))
-    .orderBy(tab.status === "a_verifier" ? desc(r.demandes) : desc(r.answeredAt), desc(r.createdAt))
-    .limit(300);
-
+export default async function Rumeurs() {
+  await requireStaff(["agent", "maire", "admin"]);
+  const { rumeur } = schema;
+  const [waiting, answered] = await Promise.all([
+    db.select().from(rumeur).where(eq(rumeur.status, "a_verifier")).orderBy(desc(rumeur.demandes), asc(rumeur.createdAt)),
+    db.select().from(rumeur).where(ne(rumeur.status, "a_verifier")).orderBy(desc(rumeur.answeredAt)).limit(8),
+  ]);
   return (
-    <div className="stack">
-      <h1 className="h1">Vrai ou dohi</h1>
-      <p className="lead">Les questions des habitants sur les rumeurs. Répondez avec un verdict et une preuve : la réponse est publiée et chacun est prévenu.</p>
-      <nav className="chips" aria-label="Onglets">
-        {TABS.map((t) => (
-          <Link key={t.key} className="chip" href={`/admin/rumeurs?onglet=${t.key}`} aria-current={t.key === tab.key ? "true" : undefined}>
-            {t.label}
-          </Link>
-        ))}
-      </nav>
-      {rows.length === 0 ? (
-        <p className="card">Aucune question dans cet onglet.</p>
-      ) : (
-        <table className="table">
-          <thead>
-            <tr><th>Question</th><th>Demandes</th><th>Statut</th><th>Reçue</th></tr>
-          </thead>
-          <tbody>
-            {rows.map((q) => (
-              <tr key={q.id}>
-                <td>
-                  <Link href={`/admin/rumeurs/${q.id}`}>« {q.question} »</Link>
-                  <div className="small muted mono">{rumeurRef(q.numero)}</div>
-                </td>
-                <td><b>{q.demandes}</b></td>
-                <td><span className={`stamp stamp--sm stamp--${VERDICTS[q.status].stamp}`}>{VERDICTS[q.status].label}</span></td>
-                <td className="small">{ago(q.createdAt)}</td>
-              </tr>
+    <section className="view is-active" aria-labelledby="rumeurs-h">
+      <div className="head">
+        <div>
+          <h1 className="title" id="rumeurs-h" tabIndex={-1}>Répondre à une rumeur</h1>
+          <p className="meta">Les questions des habitants, la plus demandée en premier. La mairie répond sous 24 h.</p>
+        </div>
+      </div>
+      <div className="card">
+        {waiting.length === 0 ? (
+          <div className="state" style={{ display: "block" }}>
+            <b>Aucune rumeur en attente.</b>
+            <p>Quand un habitant demande « C’est vrai ? », sa question arrive ici. Tous ceux qui l’ont aussi entendue sont prévenus de votre réponse.</p>
+          </div>
+        ) : (
+          <ul className="list">
+            {waiting.map((r) => (
+              <li key={r.id}>
+                <span className="vd vd--wait">{r.demandes}</span>
+                <div className="grow">
+                  <b>« {r.question} »</b>
+                  <small>
+                    {r.demandes} demande{r.demandes > 1 ? "s" : ""}
+                    {r.quartier ? `, ${r.quartier}` : ""}, {ago(r.createdAt)}. <span className="mono">{rumeurRef(r.numero)}</span>
+                  </small>
+                </div>
+                <ClassButton id={r.id} />
+                <Link className="btn btn--orange btn--sm" href={`/admin/publier?rumeur=${r.id}`}>Répondre</Link>
+              </li>
             ))}
-          </tbody>
-        </table>
+          </ul>
+        )}
+      </div>
+      {answered.length > 0 && (
+        <div className="card">
+          <h2 className="card-h">Déjà répondu</h2>
+          <ul className="list">
+            {answered.map((r) => (
+              <li key={r.id}>
+                <span className={`vd vd--${r.status === "vrai" ? "vrai" : r.status === "dohi" ? "dohi" : "wait"}`}>{VERDICTS[r.status].label}</span>
+                <div className="grow">
+                  <b>« {r.question} »</b>
+                  <small>{r.vues} vues, {r.demandes} demandes{r.answeredAt ? `, répondu ${ago(r.answeredAt)}` : ""}</small>
+                </div>
+                {r.status !== "rejete" && <Link className="link" href={`/verifier/${r.id}`} target="_blank">Voir</Link>}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
-    </div>
+    </section>
   );
 }

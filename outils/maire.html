@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Prototype du tableau de bord du maire dans C’est pas dohi : ce qui bloque cette semaine, qui relancer, la carte des signalements et les rumeurs. Données de démonstration.">
-<title>C’est pas dohi, le point du lundi du maire (prototype)</title>
+<meta name="description" content="Prototype du tableau de bord du maire dans Zéro Dohi : ce qui bloque cette semaine, qui relancer, la carte des signalements et les rumeurs. Données de démonstration.">
+<title>Zéro Dohi, le point du lundi du maire (prototype)</title>
 <link rel="stylesheet" href="../assets/css/tokens.css">
 <link rel="stylesheet" href="outils.css">
 <script>
@@ -22,7 +22,7 @@
 <body>
 <div class="app">
   <header class="side">
-    <a class="side-logo" href="#priorites" aria-label="C’est pas dohi, cabinet du maire : ce qui bloque cette semaine"><span aria-hidden="true">c’est pas</span><b aria-hidden="true">dohi</b><em aria-hidden="true">Cabinet du maire</em></a>
+    <a class="side-logo" href="#priorites" aria-label="Zéro Dohi, cabinet du maire : ce qui bloque cette semaine"><span aria-hidden="true">zéro</span><b aria-hidden="true">dohi</b><em aria-hidden="true">Cabinet du maire</em></a>
     <nav class="side-nav" aria-label="Tableau de bord du maire">
       <a class="nav-b" href="#priorites" aria-current="true"><svg aria-hidden="true"><use href="#i-list"/></svg>À régler cette semaine</a>
       <a class="nav-b" href="#carte"><svg aria-hidden="true"><use href="#i-pin"/></svg>Carte des signalements</a>
@@ -32,7 +32,7 @@
   </header>
 
   <main class="main" id="main">
-    <h1 class="sr-only">Tableau de bord du maire, prototype C’est pas dohi</h1>
+    <h1 class="sr-only">Tableau de bord du maire, prototype Zéro Dohi</h1>
     <p class="demo-strip"><b>Démo</b> Données fictives, pour montrer le tableau</p>
     <div class="head">
       <div>
@@ -49,22 +49,22 @@
           <ol class="prio">
             <li class="is-hot">
               <span class="ico"><svg aria-hidden="true"><use href="#i-bulb"/></svg></span>
-              <div><b>Éclairage public</b><span class="why">9 pannes ouvertes depuis plus de 7 jours. La plus ancienne, rue 12 : 12 jours.</span></div>
+              <div><b>Éclairage public</b><span class="why">9 pannes ouvertes depuis plus de 7 jours. La plus ancienne, rue des Lokomas : 12 jours.</span></div>
               <div class="prio-act"><span class="late">12 j de retard</span><button type="button" class="btn btn--ink btn--sm" data-relance="service éclairage">Relancer le service</button></div>
             </li>
             <li>
               <span class="ico"><svg aria-hidden="true"><use href="#i-drain"/></svg></span>
-              <div><b>Caniveau de l’avenue 7</b><span class="why">3<sup>e</sup> signalement. Il déborde sur le carrefour du Marché quand il pleut.</span></div>
+              <div><b>Caniveau de la rue des Marais</b><span class="why">3<sup>e</sup> signalement. Il déborde sur le carrefour du Grand Marché quand il pleut.</span></div>
               <div class="prio-act"><span class="late">2 j de retard</span><button type="button" class="btn btn--ink btn--sm" data-relance="service assainissement">Relancer le service</button></div>
             </li>
             <li>
               <span class="ico"><svg aria-hidden="true"><use href="#i-trash"/></svg></span>
-              <div><b>Bac plein, marché des Rosiers</b><span class="why">Signalé 6 fois cette semaine par des habitants différents.</span></div>
+              <div><b>Bac plein, Marché Poulet</b><span class="why">Signalé 6 fois cette semaine par des habitants différents.</span></div>
               <div class="prio-act"><span class="late">1 j de retard</span><button type="button" class="btn btn--ink btn--sm" data-relance="service propreté">Relancer le service</button></div>
             </li>
             <li>
               <span class="ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
-              <div><b>Rumeur sur la rue 12</b><span class="why">« On va casser les boutiques ». 86 habitants attendent la réponse de la mairie.</span></div>
+              <div><b>Rumeur sur la rue des Lokomas</b><span class="why">« On va casser les boutiques ». 86 habitants attendent la réponse de la mairie.</span></div>
               <div class="prio-act"><span class="late">depuis 3 h</span><a class="btn btn--line btn--sm" href="agent.html#rumeurs">Faire répondre</a></div>
             </li>
           </ol>
@@ -81,9 +81,9 @@
           <p class="flood-n">3</p>
           <p class="flood-src">Mis à jour par les photos des habitants, il y a 4 min.</p>
           <ul>
-            <li>Carrefour du Marché <span>depuis 6 h 40</span></li>
-            <li>Rue de la lagune <span>depuis 7 h 15</span></li>
-            <li>Quai <span>depuis 8 h 02</span></li>
+            <li>Carrefour du Grand Marché <span>depuis 6 h 40</span></li>
+            <li>Rue Pode Jean-Pierre <span>depuis 7 h 15</span></li>
+            <li>Ancien Koumassi <span>depuis 8 h 02</span></li>
           </ul>
           <div class="acts">
             <a class="btn btn--orange btn--sm" href="agent.html#publier">Prévenir les quartiers</a>
@@ -114,23 +114,23 @@
         <div class="card-h"><h3 id="carte-h" tabindex="-1">Signalements ouverts sur la carte</h3><p>Un repère par lieu signalé</p></div>
         <div class="js-data">
           <div class="mapbig" id="map">
-            <svg class="base" viewBox="0 0 350 210" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Plan de la commune avec quatre quartiers : Cité Lagune, Grand Marché, Centre et Les Rosiers"><use href="#map-base"/></svg>
-            <button type="button" class="pin pin--ord" style="--x:14;--y:22" aria-label="Ordures : dépôt sauvage, rue du Commerce"></button>
-            <button type="button" class="pin pin--ord" style="--x:20;--y:50" aria-label="Ordures : bac plein, Cité Lagune"></button>
-            <button type="button" class="pin pin--ord" style="--x:34;--y:14" aria-label="Ordures : rue 3"></button>
+            <svg class="base" viewBox="0 0 350 210" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Plan de la commune avec quatre quartiers : Remblais, Prodomo, Sicogi et Soweto"><use href="#map-base"/></svg>
+            <button type="button" class="pin pin--ord" style="--x:14;--y:22" aria-label="Ordures : dépôt sauvage, rue Monseigneur Joseph Akichi"></button>
+            <button type="button" class="pin pin--ord" style="--x:20;--y:50" aria-label="Ordures : bac plein, Remblais"></button>
+            <button type="button" class="pin pin--ord" style="--x:34;--y:14" aria-label="Ordures : rue de l’Ordre"></button>
             <button type="button" class="pin pin--ord" style="--x:60;--y:30" aria-label="Ordures : dépôt sauvage, marché"></button>
-            <button type="button" class="pin pin--ord" style="--x:70;--y:58" aria-label="Ordures : bac plein, Les Rosiers"></button>
-            <button type="button" class="pin pin--ord" style="--x:90;--y:56" aria-label="Ordures : bac plein, marché des Rosiers"></button>
-            <button type="button" class="pin pin--ord" style="--x:44;--y:64" aria-label="Ordures : avenue 7"></button>
+            <button type="button" class="pin pin--ord" style="--x:70;--y:58" aria-label="Ordures : bac plein, Soweto"></button>
+            <button type="button" class="pin pin--ord" style="--x:90;--y:56" aria-label="Ordures : bac plein, Marché Poulet"></button>
+            <button type="button" class="pin pin--ord" style="--x:44;--y:64" aria-label="Ordures : rue des Marais"></button>
             <button type="button" class="pin pin--ord" style="--x:8;--y:68" aria-label="Ordures : dépôt au bord de la lagune"></button>
-            <button type="button" class="pin pin--pan" style="--x:28;--y:32" aria-label="Panne : lampadaire, rue 12, depuis 12 jours"></button>
+            <button type="button" class="pin pin--pan" style="--x:28;--y:32" aria-label="Panne : lampadaire, rue des Lokomas, depuis 12 jours"></button>
             <button type="button" class="pin pin--pan" style="--x:58;--y:46" aria-label="Panne : lampadaire, boulevard, depuis 9 jours"></button>
-            <button type="button" class="pin pin--pan" style="--x:68;--y:16" aria-label="Panne : caniveau, avenue 7"></button>
-            <button type="button" class="pin pin--pan" style="--x:80;--y:40" aria-label="Panne : lampadaire, Les Rosiers"></button>
+            <button type="button" class="pin pin--pan" style="--x:68;--y:16" aria-label="Panne : caniveau, rue des Marais"></button>
+            <button type="button" class="pin pin--pan" style="--x:80;--y:40" aria-label="Panne : lampadaire, Soweto"></button>
             <button type="button" class="pin pin--pan" style="--x:40;--y:38" aria-label="Panne : feu tricolore, carrefour"></button>
-            <button type="button" class="pin pin--pan" style="--x:92;--y:18" aria-label="Panne : lampadaire, Grand Marché"></button>
-            <button type="button" class="pin pin--ino" style="--x:50;--y:50" aria-label="Inondation : carrefour du Marché, depuis 6 h 40"></button>
-            <button type="button" class="pin pin--ino" style="--x:30;--y:76" aria-label="Inondation : rue de la lagune, depuis 7 h 15"></button>
+            <button type="button" class="pin pin--pan" style="--x:92;--y:18" aria-label="Panne : lampadaire, Prodomo"></button>
+            <button type="button" class="pin pin--ino" style="--x:50;--y:50" aria-label="Inondation : carrefour du Grand Marché, depuis 6 h 40"></button>
+            <button type="button" class="pin pin--ino" style="--x:30;--y:76" aria-label="Inondation : rue Pode Jean-Pierre, depuis 7 h 15"></button>
             <button type="button" class="pin pin--ino" style="--x:74;--y:80" aria-label="Inondation : quai, depuis 8 h 02"></button>
             <span class="tip" id="map-tip" aria-hidden="true"></span>
           </div>
@@ -145,10 +145,10 @@
         <div class="card-h"><h3 id="bars-h">Signalements reçus par quartier</h3><p>Semaine 50. Touchez une barre pour le détail.</p></div>
         <div class="js-data">
           <div class="bars" id="bars">
-            <button type="button" class="bar-row" style="--w:91.4" data-t="52 traités, 12 en cours" aria-label="Cité Lagune : 64 signalements, 52 traités, 12 en cours"><b>Cité Lagune</b><span class="bar-track"><span class="bar-fill"></span></span><span class="mono">64</span></button>
-            <button type="button" class="bar-row" style="--w:72.9" data-t="38 traités, 13 en cours" aria-label="Grand Marché : 51 signalements, 38 traités, 13 en cours"><b>Grand Marché</b><span class="bar-track"><span class="bar-fill"></span></span><span class="mono">51</span></button>
-            <button type="button" class="bar-row" style="--w:54.3" data-t="30 traités, 8 en cours" aria-label="Centre : 38 signalements, 30 traités, 8 en cours"><b>Centre</b><span class="bar-track"><span class="bar-fill"></span></span><span class="mono">38</span></button>
-            <button type="button" class="bar-row" style="--w:31.4" data-t="15 traités, 7 en cours" aria-label="Les Rosiers : 22 signalements, 15 traités, 7 en cours"><b>Les Rosiers</b><span class="bar-track"><span class="bar-fill"></span></span><span class="mono">22</span></button>
+            <button type="button" class="bar-row" style="--w:91.4" data-t="52 traités, 12 en cours" aria-label="Remblais : 64 signalements, 52 traités, 12 en cours"><b>Remblais</b><span class="bar-track"><span class="bar-fill"></span></span><span class="mono">64</span></button>
+            <button type="button" class="bar-row" style="--w:72.9" data-t="38 traités, 13 en cours" aria-label="Prodomo : 51 signalements, 38 traités, 13 en cours"><b>Prodomo</b><span class="bar-track"><span class="bar-fill"></span></span><span class="mono">51</span></button>
+            <button type="button" class="bar-row" style="--w:54.3" data-t="30 traités, 8 en cours" aria-label="Sicogi : 38 signalements, 30 traités, 8 en cours"><b>Sicogi</b><span class="bar-track"><span class="bar-fill"></span></span><span class="mono">38</span></button>
+            <button type="button" class="bar-row" style="--w:31.4" data-t="15 traités, 7 en cours" aria-label="Soweto : 22 signalements, 15 traités, 7 en cours"><b>Soweto</b><span class="bar-track"><span class="bar-fill"></span></span><span class="mono">22</span></button>
             <span class="tip" id="bars-tip" aria-hidden="true"></span>
           </div>
           <details class="table-view">
@@ -157,10 +157,10 @@
               <caption class="sr-only">Signalements reçus par quartier, semaine 50</caption>
               <thead><tr><th scope="col">Quartier</th><th scope="col">Reçus</th><th scope="col">Traités</th><th scope="col">En cours</th></tr></thead>
               <tbody>
-                <tr><th scope="row">Cité Lagune</th><td>64</td><td>52</td><td>12</td></tr>
-                <tr><th scope="row">Grand Marché</th><td>51</td><td>38</td><td>13</td></tr>
-                <tr><th scope="row">Centre</th><td>38</td><td>30</td><td>8</td></tr>
-                <tr><th scope="row">Les Rosiers</th><td>22</td><td>15</td><td>7</td></tr>
+                <tr><th scope="row">Remblais</th><td>64</td><td>52</td><td>12</td></tr>
+                <tr><th scope="row">Prodomo</th><td>51</td><td>38</td><td>13</td></tr>
+                <tr><th scope="row">Sicogi</th><td>38</td><td>30</td><td>8</td></tr>
+                <tr><th scope="row">Soweto</th><td>22</td><td>15</td><td>7</td></tr>
               </tbody>
             </table>
           </details>
@@ -175,7 +175,7 @@
       <div class="card-h"><h3 id="rumeurs-h" tabindex="-1">Rumeurs du moment</h3><p>Le verdict publié et combien d’habitants l’ont vu</p></div>
       <div class="js-data">
         <ul class="rum">
-          <li><span class="vd vd--wait">On vérifie</span><q>On va casser les boutiques de la rue 12.</q><span class="count">86 demandes</span><a class="btn btn--line btn--sm" href="agent.html#rumeurs">Faire répondre</a></li>
+          <li><span class="vd vd--wait">On vérifie</span><q>On va casser les boutiques de la rue des Lokomas.</q><span class="count">86 demandes</span><a class="btn btn--line btn--sm" href="agent.html#rumeurs">Faire répondre</a></li>
           <li><span class="vd vd--dohi">Dohi</span><q>Le grand marché ferme demain.</q><span class="count">1 240 vues</span></li>
           <li><span class="vd vd--dohi">Dohi</span><q>Il n’y aura pas d’eau toute la semaine.</q><span class="count">980 vues</span></li>
           <li><span class="vd vd--vrai">Vrai</span><q>Vaccination gratuite samedi au centre de santé.</q><span class="count">2 015 vues</span></li>
@@ -205,7 +205,7 @@
     <g fill="#e2d8c3"><rect x="14" y="8" width="70" height="44" rx="4"/><rect x="100" y="14" width="56" height="40" rx="4"/><rect x="196" y="20" width="62" height="38" rx="4"/><rect x="276" y="12" width="66" height="54" rx="4"/><rect x="18" y="72" width="58" height="44" rx="4"/><rect x="214" y="76" width="50" height="40" rx="4"/><rect x="282" y="84" width="60" height="44" rx="4"/><rect x="120" y="120" width="40" height="26" rx="4"/></g>
     <path d="M0 176c40-14 80 6 128-2s86-24 132-14 64 4 90-4v54H0z" fill="#9fd0dc"/>
     <g fill="none" stroke="#fffdf8" stroke-linecap="round"><path d="M-10 58 360 118" stroke-width="13"/><path d="M92 -4 70 176M186 -4 172 170M268 -4 278 160" stroke-width="8"/><path d="M0 132 360 92M0 18 360 68" stroke-width="4"/></g>
-    <g font-family="Instrument, system-ui, sans-serif" font-size="8" font-weight="600" fill="#3d3756"><text x="16" y="30">Cité Lagune</text><text x="200" y="14">Grand Marché</text><text x="112" y="112">Centre</text><text x="286" y="146">Les Rosiers</text></g>
+    <g font-family="Instrument, system-ui, sans-serif" font-size="8" font-weight="600" fill="#3d3756"><text x="16" y="30">Remblais</text><text x="200" y="14">Prodomo</text><text x="112" y="112">Sicogi</text><text x="286" y="146">Soweto</text></g>
   </symbol>
 </defs></svg>
 </body>

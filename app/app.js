@@ -1,4 +1,4 @@
-/* C'est pas dohi: clickable prototype (vanilla JS, no dependency). */
+/* Zéro Dohi: clickable prototype (vanilla JS, no dependency). */
 (function () {
   'use strict';
 
@@ -20,7 +20,7 @@
   /* Rumours shown on the detail screen. Demo content. */
   var RUMORS = {
     marche: { k: 'dohi', quote: 'Le grand marché ferme demain.', answer: 'Le marché reste ouvert. Seule l’allée C ferme jeudi, de 6 h à 12 h, pour curer les caniveaux avant la pluie.', by: 'Service communication, 3 déc. à 11 h 20', proofs: [['doc', 'Arrêté municipal n° 2026-114', 'PDF signé par le maire'], ['image', 'Affiche posée au marché', 'Photo du 3 déc. à 9 h 05']], views: '<b>1 240 habitants</b> ont vu cette réponse. Le gbairai s’arrête ici.' },
-    boutiques: { k: 'encours', quote: 'On va casser les boutiques de la rue 12.', answer: 'Le service urbanisme vérifie. La mairie publie sa réponse et ses preuves sous 24 h.', by: 'Demande reçue le 3 déc. à 18 h 05', proofs: [], views: '<b>86 habitants</b> attendent cette réponse. Vous serez prévenu.' },
+    boutiques: { k: 'encours', quote: 'On va casser les boutiques de la rue des Lokomas.', answer: 'Le service urbanisme vérifie. La mairie publie sa réponse et ses preuves sous 24 h.', by: 'Demande reçue le 3 déc. à 18 h 05', proofs: [], views: '<b>86 habitants</b> attendent cette réponse. Vous serez prévenu.' },
     vaccin: { k: 'vrai', quote: 'Vaccination gratuite samedi au centre de santé.', answer: 'Oui. Samedi 5 décembre, de 8 h à 14 h, sans rendez-vous. Apportez le carnet de santé.', by: 'Centre de santé, 2 déc. à 16 h', proofs: [['doc', 'Communiqué du centre de santé', 'PDF du 2 déc.']], views: '<b>2 015 habitants</b> ont vu cette réponse.' },
     eau: { k: 'dohi', quote: 'Il n’y aura pas d’eau toute la semaine.', answer: 'Une seule coupure est prévue : samedi de 9 h à 14 h, secteur 3, pour des travaux sur le réseau.', by: 'Service communication, 1er déc. à 10 h', proofs: [['doc', 'Avis de coupure du distributeur d’eau', 'PDF du 30 nov.']], views: '<b>980 habitants</b> ont vu cette réponse.' }
   };
@@ -255,7 +255,7 @@
     if (t.matches('[data-mic]')) {
       var rec = t.getAttribute('aria-pressed') !== 'true'; t.setAttribute('aria-pressed', rec);
       t.setAttribute('aria-label', rec ? 'Arrêter l’enregistrement' : 'Enregistrer un message vocal');
-      if (!rec) { $('[data-recap-extra]').textContent = 'Rue du Commerce, photo et message vocal joints'; toast('Message vocal ajouté (0:06).'); }
+      if (!rec) { $('[data-recap-extra]').textContent = 'Rue Monseigneur Joseph Akichi, photo et message vocal joints'; toast('Message vocal ajouté (0:06).'); }
       else toast('Parlez, la mairie écoute. Appuyez encore pour arrêter.');
       return;
     }

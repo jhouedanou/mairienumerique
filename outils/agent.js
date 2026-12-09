@@ -10,7 +10,7 @@
   var TYPES = {
     alerte: { prefix: 'Alerte mairie', label: 'Publier l’alerte partout', btn: 'btn--orange', ph: 'Où, jusqu’à quand, et quoi faire' },
     info: { prefix: 'Info mairie', label: 'Publier l’information', btn: 'btn--green', ph: 'Ce qui change, pour qui, à partir de quand' },
-    rumeur: { prefix: 'C’est pas dohi', label: 'Publier la réponse', btn: 'btn--green', ph: 'Le verdict, la preuve, et où la voir' }
+    rumeur: { prefix: 'Zéro Dohi', label: 'Publier la réponse', btn: 'btn--green', ph: 'Le verdict, la preuve, et où la voir' }
   };
   var ERR = {
     t: 'Écrivez un titre court : c’est la ligne que les gens lisent en premier.',
@@ -191,7 +191,7 @@
   var ROUTES = { publier: 'publier', signalements: 'signalements', rumeurs: 'publier' };
   function presetRumor() {
     $('input[value="rumeur"]').checked = true;
-    t.value = '« On va casser les boutiques de la rue 12 »';
+    t.value = '« On va casser les boutiques de la rue des Lokomas »';
     m.value = '';
     zones.forEach(function (z) { z.setAttribute('aria-pressed', z.dataset.zone === 'centre' ? 'true' : 'false'); });
     ['t', 'm', 'z', 'c'].forEach(function (k) { setErr(k, false); });

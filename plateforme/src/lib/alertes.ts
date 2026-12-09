@@ -3,7 +3,7 @@
 export const KINDS = {
   alerte: { label: "Alerte", prefix: "Alerte mairie", button: "Publier l’alerte partout", tone: "orange", placeholder: "Où, jusqu’à quand, et quoi faire" },
   info: { label: "Information", prefix: "Info mairie", button: "Publier l’information", tone: "green", placeholder: "Ce qui change, pour qui, à partir de quand" },
-  rumeur: { label: "Réponse à une rumeur", prefix: "C’est pas dohi", button: "Publier la réponse", tone: "green", placeholder: "Le verdict, la preuve, et où la voir" },
+  rumeur: { label: "Réponse à une rumeur", prefix: "Zéro Dohi", button: "Publier la réponse", tone: "green", placeholder: "Le verdict, la preuve, et où la voir" },
 } as const;
 export type Kind = keyof typeof KINDS;
 

@@ -70,16 +70,17 @@ const NewStaff = z.object({
   name: z.string().trim().min(2, { error: "Nom trop court." }).max(80),
   email: z.email({ error: "Adresse e-mail invalide." }).trim().toLowerCase(),
   password: z.string().min(10, { error: "Mot de passe : 10 caractères au moins." }).max(128),
-  role: z.enum(["agent", "maire", "admin"]),
+  role: z.enum(["agent", "maire", "admin", "mediateur"]),
+  service: z.string().trim().max(30).optional(),
 });
 
 /** Only an admin creates staff accounts. */
 export async function addStaff(_: FormState, form: FormData): Promise<FormState> {
   await requireStaff(["admin"]);
-  const p = NewStaff.safeParse(Object.fromEntries(form));
+  const p = NewStaff.safeParse({ ...Object.fromEntries(form), service: form.get("service") || undefined });
   if (!p.success) return { error: p.error.issues[0]?.message ?? "Formulaire invalide." };
   try {
-    await createStaff(p.data);
+    await createStaff({ ...p.data, service: p.data.role === "agent" ? p.data.service : undefined });
   } catch (e) {
     return { error: (e as Error).message };
   }

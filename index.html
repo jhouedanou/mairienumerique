@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="C’est pas dohi, par Big Five : la mairie prévient ses habitants, répond aux rumeurs avec des preuves, reçoit les signalements avec photo et voit chaque lundi ce qui bloque.">
-<title>C’est pas dohi, la mairie qui répond (présentation Big Five)</title>
+<meta name="description" content="Zéro Dohi, par Big Five. L’info propre, vérifiée, sans embrouille ni manipulation. La mairie prévient ses habitants, répond aux rumeurs avec des preuves, reçoit les signalements avec photo et voit chaque lundi ce qui bloque.">
+<title>Zéro Dohi, l’info propre de la mairie (présentation Big Five)</title>
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/deck.css">
 <script>document.documentElement.classList.add('js');</script>
@@ -17,8 +17,8 @@
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="index.html" aria-label="C’est pas dohi by Big Five, accueil">
-      <span class="logo" aria-hidden="true"><span class="logo-a">c’est pas</span><span class="logo-b">dohi</span></span>
+    <a class="brand" href="index.html" aria-label="Zéro Dohi by Big Five, accueil">
+      <span class="logo" aria-hidden="true"><span class="logo-a">zéro</span><span class="logo-b">dohi</span></span>
       <span class="by" aria-hidden="true">by <b>Big Five</b></span>
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" id="menu-btn"><svg aria-hidden="true"><use href="#i-menu"/></svg>Menu</button>
@@ -37,11 +37,51 @@
 
 <main id="contenu">
 
+    <!-- ============================================================ MANIFESTE (intro, motion) -->
+  <section class="manif" id="manifeste" aria-labelledby="manif-h">
+    <div class="wrap manif-grid">
+      <div class="manif-text">
+        <h1 class="manif-h" id="manif-h">
+          <span class="m-l"><span>On ne vérifie pas une info</span></span>
+          <span class="m-l"><span>sur <span class="m-x" data-x>Facebook</span>.</span></span>
+          <span class="m-l"><span>Ni sur <span class="m-x" data-x>X</span>.</span></span>
+          <span class="m-l m-src"><span>Allez aux sources.</span></span>
+        </h1>
+        <p class="manif-brand">
+          <span class="logo logo--xl" aria-hidden="true"><span class="logo-a">zéro</span><span class="logo-b">dohi</span></span>
+          <span class="manif-tag"><b class="sr-only">Zéro Dohi : </b>L’info propre, vérifiée, sans embrouille ni manipulation.</span>
+        </p>
+        <a class="manif-next" href="#haut">Voir comment la mairie répond<svg aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+      </div>
+
+      <div class="manif-feed" aria-hidden="true">
+        <div class="post post--fb" data-post>
+          <span class="post-net">Facebook</span>
+          <p>« Le grand marché ferme demain, c’est sûr. »</p>
+          <small><span data-count="2400">2 400</span> partages</small>
+          <span class="stamp stamp--dohi post-stamp">Dohi</span>
+        </div>
+        <div class="post post--x" data-post>
+          <span class="post-net">X</span>
+          <p>« Pas d’eau toute la semaine à Prodomo ! »</p>
+          <small><span data-count="980">980</span> republications</small>
+          <span class="stamp stamp--dohi post-stamp">Dohi</span>
+        </div>
+        <div class="post post--src" data-source>
+          <span class="post-net post-net--src">La source : mairie de Koumassi</span>
+          <p>Arrêté municipal n° 2026-114</p>
+          <small>PDF signé par le maire. Le marché reste ouvert.</small>
+          <span class="stamp stamp--vrai post-stamp">Vrai</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
     <!-- ============================================================ HERO -->
   <section class="hero" id="haut" aria-labelledby="hero-h">
     <div class="wrap hero-grid">
       <div>
-        <h1 class="hero-h" id="hero-h"><span class="line"><span>Rumeur lancée.</span></span> <span class="line"><span>La mairie répond.</span></span> <span class="line"><span>Preuve jointe.</span></span></h1>
+        <h2 class="hero-h" id="hero-h"><span class="line"><span>Rumeur lancée.</span></span> <span class="line"><span>La mairie répond.</span></span> <span class="line"><span>Preuve jointe.</span></span></h2>
         <p class="lead">Alertes dans l’application, sur WhatsApp et en vocal, réponses aux rumeurs, signalements en photo.</p>
         <div class="ctas">
           <a class="btn btn--orange" href="habitants.html#habitant">Essayer l’application</a>
@@ -78,7 +118,7 @@
         <ol class="faits">
           <li><span class="t">2019 à 2023</span><p>À Koumassi, les rumeurs de déguerpissement reviennent (friperie, Grand Campement). La mairie dément après coup.</p></li>
           <li><time class="t" datetime="2026-06">Juin 2026</time><p>Après les démolitions de Campement, la mairie doit appeler les habitants à «&nbsp;privilégier les sources officielles&nbsp;».</p></li>
-          <li><span class="t">Ce qui change</span><p>Avec C’est pas dohi, la mairie répond pendant que la rumeur circule, pas après.</p></li>
+          <li><span class="t">Ce qui change</span><p>Avec Zéro Dohi, la mairie répond pendant que la rumeur circule, pas après.</p></li>
         </ol>
         <figure class="compare" aria-labelledby="cmp-cap">
           <figcaption id="cmp-cap">Ivoiriens qui ont contacté un élu local</figcaption>
@@ -97,14 +137,14 @@
             <li>On va casser la friperie</li>
             <li>Le marché ferme demain</li>
             <li>Pas d’eau toute la semaine</li>
-            <li>Les boutiques de la rue 12 vont tomber</li>
+            <li>Les boutiques de la rue des Lokomas vont tomber</li>
             <li>La vaccination est payante</li>
           </ul>
           <ul aria-hidden="true">
             <li>On va casser la friperie</li>
             <li>Le marché ferme demain</li>
             <li>Pas d’eau toute la semaine</li>
-            <li>Les boutiques de la rue 12 vont tomber</li>
+            <li>Les boutiques de la rue des Lokomas vont tomber</li>
             <li>La vaccination est payante</li>
           </ul>
         </div>
@@ -128,7 +168,7 @@
         <div class="doc-head">
           <div>
             <p class="doc-q">«&nbsp;On dit que le marché ferme demain. C’est vrai&nbsp;?&nbsp;»</p>
-            <p class="doc-who">Question reçue à 18 h 50, quartier Grand Marché</p>
+            <p class="doc-who">Question reçue à 18 h 50, quartier Remblais</p>
           </div>
           <span class="stamp stamp--dohi" data-verdict-stamp>Dohi</span>
         </div>
@@ -164,14 +204,14 @@
 
 <footer class="footer">
   <div class="wrap foot-grid">
-    <img class="foot-logo" src="assets/img/bigfive-blanc.png" alt="Big Five" width="845" height="531" loading="lazy">
+    <a class="foot-logo-link" href="https://bigfive.solutions" target="_blank" rel="noopener" aria-label="Big Five, bigfive.solutions (nouvel onglet)"><img class="foot-logo" src="assets/img/bigfive-blanc.png" alt="" width="845" height="531" loading="lazy"></a>
     <div class="foot-text">
-      <p>C’est pas dohi est une proposition de Big Five pour les mairies de Côte d’Ivoire.</p>
-      <p>Prototype : les écrans montrent des données de démonstration et des lieux fictifs. Le logotype C’est pas dohi est provisoire. Les chiffres du gbairai et du téléphone viennent des sources citées.</p>
+      <p>Zéro Dohi est une proposition de Big Five pour les mairies de Côte d’Ivoire.</p>
+      <p>Prototype : les écrans montrent des données de démonstration, placées dans les vrais quartiers de Koumassi ; les incidents, les messages et les personnes sont inventés. Le logotype Zéro Dohi est provisoire. Les chiffres du gbairai et du téléphone viennent des sources citées.</p>
     </div>
     <ul class="foot-links">
-      <li><a href="http://localhost:3000/">Application (PWA)</a></li>
-      <li><a href="http://localhost:3000/admin">Espace mairie (admin)</a></li>
+      <li><a href="https://zerodohi.vercel.app/">Application (PWA)</a></li>
+      <li><a href="https://zerodohi.vercel.app/admin">Espace mairie (admin)</a></li>
       <li><a href="ecrans/index.html">Voir tous les écrans</a></li>
       <li><a href="app/index.html">L’application</a></li>
       <li><a href="outils/agent.html">L’espace agent</a></li>
@@ -198,6 +238,7 @@
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13"/><path d="M10 11v5.5M14 11v5.5"/></symbol>
   <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
   <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2.5 15.5c1.6 0 1.6-1.5 3.2-1.5s1.6 1.5 3.2 1.5 1.6-1.5 3.1-1.5 1.6 1.5 3.2 1.5 1.6-1.5 3.2-1.5 1.6 1.5 3.1 1.5"/><path d="M2.5 20c1.6 0 1.6-1.5 3.2-1.5S7.3 20 8.9 20s1.6-1.5 3.1-1.5 1.6 1.5 3.2 1.5 1.6-1.5 3.2-1.5 1.6 1.5 3.1 1.5"/><path d="M12 3v7.5M9 7.5l3 3 3-3"/></symbol>

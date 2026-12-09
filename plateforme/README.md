@@ -1,4 +1,4 @@
-# Plateforme C’est pas dohi
+# Plateforme Zéro Dohi
 
 La vraie application, à côté du prototype statique du dossier parent. Lot 1 : **les incidents du quartier**, déclarés par les habitants, confirmés par leurs voisins, puis vérifiés et traités par la mairie. Lot 2 : **les alertes de la mairie** et **Vrai ou dohi** (les rumeurs vérifiées par la mairie, preuves à l’appui).
 

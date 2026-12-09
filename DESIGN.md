@@ -1,4 +1,4 @@
-# C'EST PAS DOHI · direction de design
+# ZÉRO DOHI · direction de design
 
 Source : le deck « Mairie numérique » (Big Five), la référence babivibes.com (captures envoyées), et les réponses du porteur du projet.
 
@@ -11,7 +11,7 @@ Source : le deck « Mairie numérique » (Big Five), la référence babivibes.co
 ## Identité
 
 - **Motif d'identité : le tampon.** « DOHI » (faux) en rouge, « VRAI » en vert, « on vérifie » en encre. Le nom du produit est un verdict, donc le verdict est le geste visuel. On le trouve dans l'app, sur le tableau du maire et dans la présentation.
-- **Logotype provisoire.** « c'est pas dohi » est composé en Bricolage, avec « dohi » barré. Il n'y a pas de logo final. Chaque page le dit.
+- **Logotype provisoire.** « zéro dohi » est composé en Bricolage, avec « dohi » barré. Il n'y a pas de logo final. Chaque page le dit.
 - **Big Five** apparaît seulement en signature (« by BigFive », logo en pied de page), avec ses couleurs à lui.
 
 ## Couleurs
