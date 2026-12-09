@@ -39,5 +39,5 @@ La vraie application (habitants en PWA et espace mairie) est dans `plateforme/` 
 ## À compléter avant d’envoyer
 
 - **Prise de rendez-vous** : la section « Pour commencer » affiche « bientôt disponible ». Il faut le vrai lien ou le contact de Big Five (repère `TODO` dans `index.html`).
-- **Durée de l’offre de départ** : le deck d’origine annonce 12 semaines, mais ses étapes 0, 1 et 4 font 3 + 4 + 8 = 15 semaines. La présentation reprend les chiffres du deck : à trancher.
+- **Durée de l’offre de départ** : le deck d’origine annonce 12 semaines, mais ses étapes 1, 2 et 5 (numérotées 0, 1 et 4 dans le deck) font 3 + 4 + 8 = 15 semaines. La présentation reprend les chiffres du deck : à trancher.
 - **Logotype** : provisoire, à remplacer par le logo définitif.
