@@ -123,6 +123,7 @@ html { color-scheme: dark; }
 /* The stamp lands on the bubble's top corner: on the rumour, never over its words. */
 .bubble .stamp { position: absolute; right: -96px; top: -12px; font-size: clamp(44px, 5vw, 72px); }
 .scene-note { font-size: 14px; color: var(--gris-clair); }
+.on-paper .scene-note { color: var(--gris); }
 
 .stamp {
   display: inline-block; font-family: var(--f-display); font-weight: 800; font-stretch: 80%;
