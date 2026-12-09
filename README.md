@@ -36,8 +36,10 @@ La vraie application (habitants en PWA et espace mairie) est dans `plateforme/` 
 - `outils/` : l’espace agent et le tableau du maire.
 - `ecrans/` : la planche des écrans.
 
-## À compléter avant d’envoyer
+## Statut
 
-- **Prise de rendez-vous** : la section « Pour commencer » affiche « bientôt disponible ». Il faut le vrai lien ou le contact de Big Five (repère `TODO` dans `index.html`).
-- **Durée de l’offre de départ** : le deck d’origine annonce 12 semaines, mais ses étapes 1, 2 et 5 (numérotées 0, 1 et 4 dans le deck) font 3 + 4 + 8 = 15 semaines. La présentation reprend les chiffres du deck : à trancher.
-- **Logotype** : provisoire, à remplacer par le logo définitif.
+C’est une démo. Les durées affichées sont celles des étapes (premiers messages en 7 semaines : état des lieux 3 semaines, puis 4 semaines) ; la présentation n’annonce pas de durée totale. Le logotype et l’icône (`assets/img/icone.svg`, `icone-180.png`) sont provisoires.
+
+## Mettre en ligne
+
+Le site statique est le projet Vercel `mairienumerique` (racine du dépôt, `vercel.json`). Le dossier `.vercel` local pointe vers `cestpasdohi`, le projet de `plateforme/` : un `vercel deploy` lancé ici déploie la plateforme, pas ce site.
