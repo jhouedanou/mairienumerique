@@ -115,8 +115,8 @@
   // Anchor links scroll smoothly through CSS (scroll-behavior) and keep the 80px nav offset (scroll-padding-top).
 
   // Manifeste: the opening statement. Plays once on load, never holds the scroll.
-  // "On ne vérifie pas une info / sur Facebook. / Ni sur X." : each network gets struck out and its post stamped Dohi,
-  // then "Allez aux sources." and the official document arrives, stamped Vrai, then the Zéro Dohi logo draws its bar.
+  // "Sur Facebook, ça circule. / Sur X/Twitter, ça s’emballe." : each network gets struck out and its post stamped Dohi,
+  // then "Venez aux sources." and the official document arrives, stamped Vrai, then the Zéro Dohi logo draws its bar.
   if (has('.manif')) {
     var m = gsap.timeline({ defaults: { ease: 'power4.out' }, delay: 0.15 });
     var xs = $$('.manif [data-x]'), posts = $$('.manif [data-post]');
@@ -139,7 +139,25 @@
       .fromTo('.manif [data-source] .post-stamp', { scale: 2.6, opacity: 0, rotate: -28 }, { scale: 1, opacity: 1, rotate: -9, duration: 0.4, ease: 'back.out(2)' }, 3.2)
       .from('.manif-brand', { opacity: 0, y: 24, duration: 0.7 }, 3.4)
       .fromTo('.manif .logo-b', { '--s': 0 }, { '--s': 1, duration: 0.5, ease: 'power2.inOut' }, 3.75)
-      .from('.manif-next', { opacity: 0, y: 12, duration: 0.6 }, 4.1);
+      .from('.manif .pillars li', { opacity: 0, x: -16, duration: 0.6, stagger: 0.15 }, 3.9)
+      .from('.manif-for, .manif-next', { opacity: 0, y: 12, duration: 0.6, stagger: 0.15 }, 4.3);
+  }
+
+  // Signaler: the four steps rise, pins pop on the map, three neighbours confirm, the report goes to the service.
+  if (has('.signal')) {
+    var n = $('[data-sig-n]'), st = $('[data-sig-status]'), final = st ? st.textContent : '';
+    var who = $$('.sig-who i'), c = { v: 0 };
+    var sg = gsap.timeline({ defaults: { ease: 'power3.out' }, scrollTrigger: { trigger: '.signal-grid', start: 'top 70%', once: true },
+      onStart: function () { if (n) n.textContent = '0'; if (st) st.textContent = 'Nouveau : en attente des voisins'; } });
+    sg.from('.sig-steps li', { opacity: 0, y: 32, duration: 0.7, stagger: 0.15 }, 0)
+      .from('.sig-pin', { scale: 0, duration: 0.5, ease: 'back.out(3)', stagger: 0.1 }, 0.2)
+      .from('.sig-card', { opacity: 0, y: 30, duration: 0.6 }, 0.7)
+      .from(who, { scale: 0, duration: 0.35, ease: 'back.out(3)', stagger: 0.45 }, 1.3)
+      .to(c, { v: 3, duration: 1.35, ease: 'none', onUpdate: function () { if (n) n.textContent = String(Math.floor(c.v + 0.0001)); } }, 1.3)
+      .fromTo('[data-sig-bar]', { scaleX: 0 }, { scaleX: 1, duration: 1.35, ease: 'none' }, 1.3)
+      .call(function () { if (n) n.textContent = '3'; if (st) st.textContent = 'Confirmé : passe en priorité'; }, null, 2.75)
+      .call(function () { if (st) st.textContent = final; }, null, 3.6)
+      .fromTo('[data-sig-status]', { scale: 0.9 }, { scale: 1, duration: 0.3, ease: 'back.out(3)' }, 3.6);
   }
 
   // Hero: the sentences, then the stamp lands on the rumour. Below the manifeste, it plays as it comes into view.

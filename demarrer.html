@@ -3,7 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Zéro Dohi, par Big Five. L’info propre, vérifiée, sans embrouille ni manipulation. La mairie prévient ses habitants, répond aux rumeurs avec des preuves, reçoit les signalements avec photo et voit chaque lundi ce qui bloque.">
+<meta name="description" content="Six étapes, un arrêt possible après chacune, premiers messages aux habitants en 7 semaines. Les démos et la plateforme en ligne.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zéro Dohi">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Démarrer Zéro Dohi avec Big Five">
+<meta property="og:description" content="Six étapes, un arrêt possible après chacune, premiers messages aux habitants en 7 semaines. Les démos et la plateforme en ligne.">
+<meta property="og:url" content="https://mairienumerique.vercel.app/demarrer.html">
+<meta property="og:image" content="https://mairienumerique.vercel.app/assets/img/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zéro Dohi : Sur Facebook, ça circule. Venez aux sources.">
+<meta name="twitter:card" content="summary_large_image">
 <title>Démarrer avec Big Five, Zéro Dohi (Big Five)</title>
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/deck.css">
@@ -42,7 +53,7 @@
     <div class="wrap">
       <p class="page-crumb"><a href="index.html">Accueil</a> <span aria-hidden="true">/</span> Démarrer</p>
       <h1 class="page-h">Démarrer avec Big Five</h1>
-      <p class="lead">Les étapes, le budget et la prise de rendez-vous.</p>
+      <p class="lead">Les étapes, les démos et la prise de rendez-vous.</p>
     </div>
   </header>
 
@@ -66,29 +77,26 @@
     </div>
   </section>
 
-    <!-- ============================================================ BUDGET -->
-  <section class="budget on-paper" id="budget" aria-labelledby="budget-h">
+    <!-- ============================================================ TOUT VOIR -->
+  <section class="voir on-paper" id="voir" aria-labelledby="voir-h">
     <div class="wrap">
-      <h2 class="h2" id="budget-h">Clé en main. Étape par étape. Un dossier de cofinancement prêt.</h2>
-      <div class="budget-grid">
-        <p class="price">15 M FCFA<small>pour l’offre de départ, hors taxes, livrée en 12 semaines</small></p>
-        <div>
-          <div class="table-wrap">
-            <table class="tbl">
-              <caption>Ce que la mairie achète</caption>
-              <thead><tr><th scope="col">Ligne</th><th scope="col" class="n">Au départ (FCFA HT)</th><th scope="col" class="n">Chaque mois (FCFA HT)</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Offre de départ : état des lieux, signalements (ordures, pannes, inondations), application, outil des agents et suivi essentiel du maire</th><td class="n" data-label="Au départ (FCFA HT)">15 000 000</td><td class="n" data-label="Chaque mois (FCFA HT)">1 700 000</td></tr>
-                <tr><th scope="row">Option : site internet</th><td class="n" data-label="Au départ (FCFA HT)">13 500 000</td><td class="n" data-label="Chaque mois (FCFA HT)">500 000</td></tr>
-                <tr><th scope="row">Option : rendez-vous au guichet</th><td class="n" data-label="Au départ (FCFA HT)">À chiffrer</td><td class="n" data-label="Chaque mois (FCFA HT)">À chiffrer</td></tr>
-                <tr><th scope="row">Option : suivi complet pour le maire</th><td class="n" data-label="Au départ (FCFA HT)">12 000 000</td><td class="n" data-label="Chaque mois (FCFA HT)">600 000</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="budget-notes">
-            <p>Le rendez-vous au guichet sera chiffré après l’état des lieux. Prix des options estimés, à confirmer. Non compris : matériel et TVA. Le montant mensuel paie le fonctionnement de l’outil, ses mises à jour, les statistiques et l’assistance.</p>
-            <p class="cofi"><svg aria-hidden="true"><use href="#i-check"/></svg>Un dossier de cofinancement est prêt : bailleurs, coopération décentralisée, fonds numérique.</p>
-          </div>
+      <h2 class="h2" id="voir-h">Tout voir. La plateforme en ligne, et chaque écran du prototype.</h2>
+      <div class="voir-grid">
+        <div class="voir-col">
+          <h3 class="voir-k">La plateforme en vrai</h3>
+          <ul class="voir-list">
+            <li><a href="https://zerodohi.vercel.app/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-phone"/></svg><b>Application (PWA)</b><span>S’installe sur le téléphone depuis le navigateur.</span></a></li>
+            <li><a href="https://zerodohi.vercel.app/admin" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-lock"/></svg><b>Espace mairie (admin)</b><span>Accès avec un compte agent.</span></a></li>
+          </ul>
+        </div>
+        <div class="voir-col">
+          <h3 class="voir-k">Le prototype</h3>
+          <ul class="voir-list">
+            <li><a href="ecrans/index.html"><svg aria-hidden="true"><use href="#i-doc"/></svg><b>Voir tous les écrans</b><span>Chaque écran, sur une seule planche.</span></a></li>
+            <li><a href="app/index.html"><svg aria-hidden="true"><use href="#i-phone"/></svg><b>L’application</b><span>Le parcours de l’habitant, cliquable.</span></a></li>
+            <li><a href="outils/agent.html"><svg aria-hidden="true"><use href="#i-send"/></svg><b>L’espace agent</b><span>Publier un message, traiter un signalement.</span></a></li>
+            <li><a href="outils/maire.html"><svg aria-hidden="true"><use href="#i-bell"/></svg><b>Le tableau du maire</b><span>Ce qui bloque cette semaine.</span></a></li>
+          </ul>
         </div>
       </div>
     </div>
@@ -104,20 +112,17 @@
         <li>Quatre semaines plus tard, la mairie envoie ses premiers messages aux habitants.</li>
       </ol>
       <div class="contact">
-        <!-- TODO: remplacer par le vrai lien de prise de rendez-vous ou l’adresse de contact de Big Five. -->
-        <p class="todo"><b>Prise de rendez-vous : bientôt disponible.</b>Les coordonnées de Big Five seront ajoutées ici.</p>
-        <a class="btn btn--ink" href="habitants.html#habitant">Revoir la démo</a>
+        <div class="contact-card">
+          <p class="contact-k">Prendre rendez-vous avec Big Five</p>
+          <p class="contact-l"><a href="mailto:contact@bigfive.solutions?subject=Rendez-vous%20Z%C3%A9ro%20Dohi">contact@bigfive.solutions</a></p>
+          <p class="contact-l"><a href="tel:+2252721594228">+225 27 21 59 42 28</a></p>
+          <p class="contact-s">Treichville, Zone 3, Abidjan. Du lundi au vendredi, de 9 h à 18 h.</p>
+        </div>
+        <div class="contact-acts">
+          <a class="btn btn--orange" href="mailto:contact@bigfive.solutions?subject=Rendez-vous%20Z%C3%A9ro%20Dohi">Écrire pour un rendez-vous</a>
+          <a class="btn btn--ink" href="habitants.html#habitant">Revoir la démo</a>
+        </div>
       </div>
-      <section class="live" aria-labelledby="demo-h">
-        <div class="live-text">
-          <h3 class="live-k" id="demo-h">La plateforme en vrai</h3>
-          <p>L’application s’installe sur le téléphone depuis le navigateur. L’espace mairie demande un compte agent.</p>
-        </div>
-        <div class="live-acts">
-          <a class="btn btn--orange" href="https://zerodohi.vercel.app/" target="_blank" rel="noopener">L’application des habitants</a>
-          <a class="btn btn--line" href="https://zerodohi.vercel.app/admin" target="_blank" rel="noopener">L’espace mairie</a>
-        </div>
-      </section>
     </div>
   </section>
 </main>
@@ -131,7 +136,6 @@
     </div>
     <ul class="foot-links">
       <li><a href="https://zerodohi.vercel.app/">Application (PWA)</a></li>
-      <li><a href="https://zerodohi.vercel.app/admin">Espace mairie (admin)</a></li>
       <li><a href="ecrans/index.html">Voir tous les écrans</a></li>
       <li><a href="app/index.html">L’application</a></li>
       <li><a href="outils/agent.html">L’espace agent</a></li>
