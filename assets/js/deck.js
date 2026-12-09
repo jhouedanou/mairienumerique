@@ -7,7 +7,7 @@
    - gbairai: the 2013 and 2021 bars grow, so "three times more" is seen, not read;
    - verdict: the stamp lands as the document enters;
    - canal: the phone figures count up once;
-   - steps: the orange line follows the reading from step 0 to step 5.
+   - steps: the orange line follows the reading from step 1 to step 6.
    Each one ends on a still, readable frame. */
 (function () {
   'use strict';
