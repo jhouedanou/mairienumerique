@@ -34,7 +34,7 @@
   --encre-2: #221c40;
   --encre-3: #3a3360;
   --texte-2: #3d3756;       /* body copy that steps back, on paper (10:1) */
-  --gris: #6b6584;          /* secondary text on paper (5.3:1) */
+  --gris: #6b6584;          /* secondary text on paper (4.9:1), on white (5.4:1); never on --papier-2 (4.35:1) */
   --gris-clair: #a9a3bd;    /* secondary text on ink (7.4:1) */
   --sur-encre: #d9d4e8;     /* body copy on ink (13:1) */
   --papier: #f6f1e6;
@@ -46,7 +46,7 @@
   --orange: #ff6b1a;        /* alerts: the thing you must see first */
   --orange-fonce: #a33b00;  /* orange as text, on paper or its pale (5.4:1) */
   --orange-pale: #ffe3d1;
-  --vert: #00874f;          /* action, verified (4.6:1 on white) */
+  --vert: #00874f;          /* action, verified (4.5:1 on white, no margin: never lower its opacity, use --vert-fonce for small text on paper) */
   --vert-fonce: #005c36;
   --vert-vif: #19c27a;      /* green on ink */
   --vert-pale: #d6efe1;
@@ -65,6 +65,10 @@
   --violet: #7c368d;
   --bleu: #30358b;
 
+  /* Focus ring: ink on paper, white and orange (orange only passes on ink, where surfaces override it) */
+  --focus: var(--encre);
+  --focus-sur-encre: var(--orange);
+
   /* Veils and shadows, all from the ink */
   --voile-8: rgb(21 17 43 / .08);
   --voile-12: rgb(21 17 43 / .12);
@@ -77,7 +81,7 @@
   --ombre-haute: 0 16px 32px -12px rgb(21 17 43 / .5);
   --ombre-basse: 0 4px 12px -4px rgb(21 17 43 / .3);
 
-  /* WhatsApp preview bubble in the agent console (the colour people recognise) */
+  /* WhatsApp bubble: agent console preview and the presentation's opening scene (the colour people recognise) */
   --whatsapp: #dcf8c6;
 
   /* Map categories on the mayor's dashboard. Data colours only, never UI.
