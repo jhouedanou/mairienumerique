@@ -16,6 +16,9 @@
 <meta property="og:image:alt" content="Zéro Dohi : Sur Facebook, ça circule. Venez aux sources.">
 <meta name="twitter:card" content="summary_large_image">
 <title>Zéro Dohi : l’info propre de la mairie, par Big Five</title>
+<meta name="theme-color" content="#15112b">
+<meta name="color-scheme" content="dark">
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/deck.css">
 <script>document.documentElement.classList.add('js');</script>
@@ -69,25 +72,28 @@
         <a class="manif-next" href="#haut">Voir comment la mairie répond<svg aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
       </div>
 
+      <div class="manif-side">
       <div class="manif-feed" aria-hidden="true">
         <div class="post post--fb" data-post>
           <span class="post-net">Facebook</span>
-          <p>« Le grand marché ferme demain, c’est sûr. »</p>
-          <small><span data-count="2400">2 400</span> partages</small>
+          <p>«&nbsp;Le grand marché ferme demain, c’est sûr.&nbsp;»</p>
+          <small><span data-count="2400">2&#8239;400</span> partages</small>
           <span class="stamp stamp--dohi post-stamp">Dohi</span>
         </div>
         <div class="post post--x" data-post>
           <span class="post-net">X/Twitter</span>
-          <p>« Pas d’eau toute la semaine à Prodomo ! »</p>
+          <p>«&nbsp;Pas d’eau toute la semaine à Prodomo&nbsp;!&nbsp;»</p>
           <small><span data-count="980">980</span> republications</small>
           <span class="stamp stamp--dohi post-stamp">Dohi</span>
         </div>
         <div class="post post--src" data-source>
           <span class="post-net post-net--src">La source : mairie de Koumassi</span>
-          <p>Arrêté municipal n° 2026-114</p>
+          <p>Arrêté municipal <span class="nowrap">n°&nbsp;2026-114</span></p>
           <small>PDF signé par le maire. Le marché reste ouvert.</small>
           <span class="stamp stamp--vrai post-stamp">Vrai</span>
         </div>
+      </div>
+      <p class="scene-note">Exemple de démonstration&nbsp;: publications, compteurs et arrêté sont inventés.</p>
       </div>
     </div>
   </section>
@@ -113,15 +119,15 @@
         <div class="answer">
           <p class="answer-h"><svg aria-hidden="true"><use href="#i-shield"/></svg>Réponse de la mairie</p>
           <p>Le marché reste ouvert. Seule l’allée C ferme jeudi, de 6 h à 12 h, pour curer les caniveaux.</p>
-          <span class="proof"><svg aria-hidden="true"><use href="#i-doc"/></svg>Arrêté municipal n° 2026-114</span>
+          <span class="proof"><svg aria-hidden="true"><use href="#i-doc"/></svg><span>Arrêté municipal <span class="nowrap">n°&nbsp;2026-114</span></span></span>
         </div>
         <figcaption class="scene-note" id="scene-cap">Exemple de démonstration : une rumeur, le verdict, la preuve.</figcaption>
       </figure>
     </div>
     <dl class="facts wrap">
-      <div><dt>jusqu’aux premiers messages envoyés aux habitants</dt><dd>7 semaines</dd></div>
-      <div><dt>pour l’habitant, sans inscription ni publicité</dt><dd>0 FCFA</dd></div>
-      <div><dt>de l’outil et des données appartiennent à la mairie</dt><dd>100 %</dd></div>
+      <div><dt>jusqu’aux premiers messages envoyés aux habitants</dt><dd>7&nbsp;semaines</dd></div>
+      <div><dt>pour l’habitant, sans inscription ni publicité</dt><dd>0&nbsp;FCFA</dd></div>
+      <div><dt>de l’outil et des données appartiennent à la mairie</dt><dd>100&nbsp;%</dd></div>
     </dl>
   </section>
 
@@ -137,8 +143,8 @@
         </ol>
         <figure class="compare" aria-labelledby="cmp-cap">
           <figcaption id="cmp-cap">Ivoiriens qui ont contacté un élu local</figcaption>
-          <div class="cmp-row"><span>2013</span><span class="cmp-bar" aria-hidden="true"><i style="--v:9"></i></span><b>9 %</b></div>
-          <div class="cmp-row cmp-row--now"><span>2021</span><span class="cmp-bar" aria-hidden="true"><i style="--v:27"></i></span><b>27 %</b></div>
+          <div class="cmp-row"><span>2013</span><span class="cmp-bar" aria-hidden="true"><i style="--v:9"></i></span><b>9&nbsp;%</b></div>
+          <div class="cmp-row cmp-row--now"><span>2021</span><span class="cmp-bar" aria-hidden="true"><i style="--v:27"></i></span><b>27&nbsp;%</b></div>
           <p>Trois fois plus en huit ans. Les habitants veulent parler à leur mairie.</p>
         </figure>
       </div>
@@ -152,33 +158,34 @@
             <li>On va casser la friperie</li>
             <li>Le marché ferme demain</li>
             <li>Pas d’eau toute la semaine</li>
-            <li>Les boutiques de la rue des Lokomas vont tomber</li>
+            <li>Les boutiques du bord de la route vont tomber</li>
             <li>La vaccination est payante</li>
           </ul>
           <ul aria-hidden="true">
             <li>On va casser la friperie</li>
             <li>Le marché ferme demain</li>
             <li>Pas d’eau toute la semaine</li>
-            <li>Les boutiques de la rue des Lokomas vont tomber</li>
+            <li>Les boutiques du bord de la route vont tomber</li>
             <li>La vaccination est payante</li>
           </ul>
         </div>
       </div>
-      <button class="ticker-pause" type="button" id="ticker-btn"><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg><span>Mettre en pause</span></button>
+      <button class="ticker-pause" type="button" id="ticker-btn" aria-pressed="false"><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg><span>Mettre en pause</span></button>
     </div>
   </section>
 
-    <!-- ============================================================ VERDICT (pinned) -->
+    <!-- ============================================================ VERDICT -->
   <section class="verdict on-paper" id="verdict" aria-labelledby="verdict-h">
     <div class="wrap verdict-grid">
       <div>
         <h2 class="h2" id="verdict-h">Une question. Une vérification. Un verdict.</h2>
         <ol class="beats">
-          <li class="beat is-on" data-beat="1"><div><b>L’habitant demande</b><p>Il colle la rumeur dans l’application, ou l’envoie par WhatsApp.</p></div></li>
-          <li class="beat is-on" data-beat="2"><div><b>La mairie vérifie</b><p>Le service concerné confirme, document signé à l’appui.</p></div></li>
-          <li class="beat is-on" data-beat="3"><div><b>Le verdict part partout</b><p>Application, WhatsApp et vocal. Le gbairai s’arrête là.</p></div></li>
+          <li class="beat" data-beat="1"><div><b>L’habitant demande</b><p>Il colle la rumeur dans l’application, ou l’envoie par WhatsApp.</p></div></li>
+          <li class="beat" data-beat="2"><div><b>La mairie vérifie</b><p>Le service concerné confirme, document signé à l’appui.</p></div></li>
+          <li class="beat" data-beat="3"><div><b>Le verdict part partout</b><p>Application, WhatsApp et vocal. Le gbairai s’arrête là.</p></div></li>
         </ol>
       </div>
+      <div class="verdict-side">
       <article class="doc" aria-label="Exemple de réponse publiée par la mairie">
         <div class="doc-head">
           <div>
@@ -191,13 +198,15 @@
           <h3><svg aria-hidden="true"><use href="#i-shield"/></svg>Réponse de la mairie, 19 h 35</h3>
           <p>Le marché reste ouvert. Seule l’allée C ferme jeudi, de 6 h à 12 h, pour curer les caniveaux avant la pluie.</p>
           <ul class="chips" data-verdict-chips>
-            <li><svg aria-hidden="true"><use href="#i-doc"/></svg>Arrêté n° 2026-114</li>
+            <li><svg aria-hidden="true"><use href="#i-doc"/></svg><span class="nowrap">Arrêté n°&nbsp;2026-114</span></li>
             <li><svg aria-hidden="true"><use href="#i-phone"/></svg>Application</li>
             <li><svg aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</li>
             <li><svg aria-hidden="true"><use href="#i-speaker"/></svg>Vocal en dioula</li>
           </ul>
         </div>
       </article>
+      <p class="scene-note">Exemple de démonstration&nbsp;: la question, la réponse et l’arrêté sont inventés.</p>
+      </div>
     </div>
   </section>
 
@@ -243,19 +252,19 @@
   <section class="vs on-paper" id="pourquoi" aria-labelledby="compare-h">
     <div class="wrap">
       <p class="kicker">La question que pose chaque mairie</p>
-      <h2 class="h2" id="compare-h">« On a déjà une page Facebook et un groupe WhatsApp. »</h2>
-      <p class="vs-lead">Ils restent utiles pour annoncer. Zéro Dohi fait ce qu’ils ne font pas : prouver, suivre, faire agir les services.</p>
+      <h2 class="h2" id="compare-h">«&nbsp;On a déjà une page Facebook et un groupe WhatsApp.&nbsp;»</h2>
+      <p class="vs-lead">Ils restent utiles pour annoncer. Zéro Dohi fait ce qu’ils ne font pas&nbsp;: prouver, suivre, faire agir les services.</p>
       <div class="table-wrap">
         <table class="vs-table">
           <caption class="sr-only">Comparaison entre une page Facebook ou un groupe WhatsApp et Zéro Dohi</caption>
           <thead><tr><th scope="col">Ce dont la mairie a besoin</th><th scope="col">Page Facebook, groupe WhatsApp</th><th scope="col">Zéro Dohi</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Répondre à une rumeur avec une preuve</th><td>Un post, vite noyé dans le fil</td><td><b>Verdict Vrai ou Dohi</b>, document signé joint, réponse retrouvable</td></tr>
-            <tr><th scope="row">Toucher ceux qui ne lisent pas</th><td>Texte seulement</td><td><b>Message vocal</b> en dioula, baoulé et français</td></tr>
-            <tr><th scope="row">Recevoir les problèmes du quartier</th><td>Commentaires en vrac, sans lieu précis</td><td><b>Photo et position</b>, numéro de suivi, confirmé par les voisins</td></tr>
-            <tr><th scope="row">Faire agir le bon service</th><td>Quelqu’un doit transférer à la main</td><td><b>Envoyé directement</b> à la propreté, la voirie, l’éclairage ou l’assainissement</td></tr>
-            <tr><th scope="row">Savoir ce qui bloque</th><td>Aucune vue d’ensemble</td><td><b>Tableau du maire</b> chaque lundi, relance d’un service en un clic</td></tr>
-            <tr><th scope="row">Garder ses données</th><td>Elles restent chez la plateforme</td><td><b>Propriété de la mairie</b>, outil compris</td></tr>
+            <tr><th scope="row">Répondre à une rumeur avec une preuve</th><td data-label="Page Facebook, groupe WhatsApp">Un post, vite noyé dans le fil</td><td data-label="Zéro Dohi"><b>Verdict Vrai ou Dohi</b>, document signé joint, réponse retrouvable</td></tr>
+            <tr><th scope="row">Toucher ceux qui ne lisent pas</th><td data-label="Page Facebook, groupe WhatsApp">Texte seulement</td><td data-label="Zéro Dohi"><b>Message vocal</b> en dioula, baoulé et français</td></tr>
+            <tr><th scope="row">Recevoir les problèmes du quartier</th><td data-label="Page Facebook, groupe WhatsApp">Commentaires en vrac, sans lieu précis</td><td data-label="Zéro Dohi"><b>Photo et position</b>, numéro de suivi, confirmé par les voisins</td></tr>
+            <tr><th scope="row">Faire agir le bon service</th><td data-label="Page Facebook, groupe WhatsApp">Quelqu’un doit transférer à la main</td><td data-label="Zéro Dohi"><b>Envoyé directement</b> à la propreté, la voirie, l’éclairage ou l’assainissement</td></tr>
+            <tr><th scope="row">Savoir ce qui bloque</th><td data-label="Page Facebook, groupe WhatsApp">Aucune vue d’ensemble</td><td data-label="Zéro Dohi"><b>Tableau du maire</b> chaque lundi, relance d’un service en un clic</td></tr>
+            <tr><th scope="row">Garder ses données</th><td data-label="Page Facebook, groupe WhatsApp">Elles restent chez la plateforme</td><td data-label="Zéro Dohi"><b>Propriété de la mairie</b>, outil compris</td></tr>
           </tbody>
         </table>
       </div>
@@ -267,7 +276,7 @@
     <div class="wrap">
       <h2 class="h2" id="qui-h">Qui est derrière Zéro Dohi.</h2>
       <ul class="qui-grid">
-        <li><b>Big Five</b><p>Cabinet de conseil en marketing digital à Abidjan, plus de 15 ans d’expérience terrain. Conçoit l’outil, forme les agents et les médiateurs, puis remet l’outil et ses données à la mairie.</p><a href="https://bigfive.solutions" target="_blank" rel="noopener">bigfive.solutions</a></li>
+        <li><b>Big Five</b><p>Cabinet de conseil en marketing digital à Abidjan, plus de 15 ans d’expérience terrain. Conçoit l’outil, forme les agents et les médiateurs, puis remet l’outil et ses données à la mairie.</p><a href="https://bigfive.solutions" target="_blank" rel="noopener">bigfive.solutions<span class="sr-only"> (nouvel onglet)</span></a></li>
         <li><b>Unie Africa</b><p>Recrute, encadre et suit les jeunes médiateurs du quartier, au guichet et au marché.</p></li>
         <li><b>La mairie</b><p>Publie, répond et répare. Elle reste propriétaire de tout, et peut s’arrêter après chaque étape.</p></li>
       </ul>
@@ -280,10 +289,10 @@
     <div class="wrap">
       <h2 class="h2" id="suite-h">Voir le détail.</h2>
       <ul class="path-grid">
-        <li><a class="path" href="habitants.html"><span class="path-k">01</span><b>Pour les habitants</b><span>L’application, les alertes WhatsApp et vocales, la démo à essayer.</span></a></li>
-        <li><a class="path" href="mairie.html"><span class="path-k">02</span><b>Pour la mairie</b><span>L’espace agent et le tableau du maire, en démo.</span></a></li>
-        <li><a class="path" href="confiance.html"><span class="path-k">03</span><b>Confiance</b><span>Garanties, médiateurs, réponses aux craintes.</span></a></li>
-        <li><a class="path" href="demarrer.html"><span class="path-k">04</span><b>Démarrer</b><span>Les étapes, les démos, le rendez-vous.</span></a></li>
+        <li><a class="path" href="habitants.html"><b>Pour les habitants</b><span>L’application, les alertes WhatsApp et vocales, la démo à essayer.</span></a></li>
+        <li><a class="path" href="mairie.html"><b>Pour la mairie</b><span>L’espace agent et le tableau du maire, en démo.</span></a></li>
+        <li><a class="path" href="confiance.html"><b>Confiance</b><span>Garanties, médiateurs, réponses aux craintes.</span></a></li>
+        <li><a class="path" href="demarrer.html"><b>Démarrer</b><span>Les étapes, les démos, le rendez-vous.</span></a></li>
       </ul>
       <div class="ctas"><a class="btn btn--orange" href="demarrer.html#commencer">Prendre rendez-vous</a><a class="btn btn--line" href="habitants.html#habitant">Essayer l’application</a></div>
     </div>
@@ -299,9 +308,9 @@
       <p>Prototype : les écrans montrent des données de démonstration, placées dans les vrais quartiers de Koumassi ; les incidents, les messages et les personnes sont inventés. Le logotype Zéro Dohi est provisoire. Les chiffres du gbairai et du téléphone viennent des sources citées.</p>
     </div>
     <ul class="foot-links">
-      <li><a href="https://zerodohi.vercel.app/">Application (PWA)</a></li>
+      <li><a href="https://zerodohi.vercel.app/">L’application en ligne</a></li>
       <li><a href="ecrans/index.html">Voir tous les écrans</a></li>
-      <li><a href="app/index.html">L’application</a></li>
+      <li><a href="app/index.html">Le prototype de l’application</a></li>
       <li><a href="outils/agent.html">L’espace agent</a></li>
       <li><a href="outils/maire.html">Le tableau du maire</a></li>
     </ul>

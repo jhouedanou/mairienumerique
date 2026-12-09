@@ -51,12 +51,12 @@ Pas de libellés en capitales espacées. Les libellés utilisent la police de te
 ## Mouvement
 
 - **App** : transitions d'écran courtes (glissement dans un parcours, fondu entre onglets), le coup de tampon sur un verdict, les chiffres qui montent sur « Moi ». Tout s'arrête avec `prefers-reduced-motion`.
-- **Présentation** : défilement doux (Lenis), sections épinglées (GSAP ScrollTrigger) pour le moment du tampon et la démo guidée. Le contenu reste visible sans JavaScript.
+- **Présentation** : défilement natif du navigateur, pas de section épinglée. Une seule animation par section (le tampon, les barres, le compteur, la ligne des étapes) ; les titres et les listes ne bougent pas. L’ouverture dure moins de 2,5 s. Le contenu reste visible sans JavaScript.
 - Aucune boucle sans fin. Les pulsations de la carte s'arrêtent après quelques tours.
 
 ## Données
 
 - Les chiffres de la présentation viennent du deck, et leur source est affichée.
 - Les chiffres de l'app et des outils sont des **données de démonstration**. Chaque écran l'indique (« Démo · données fictives »).
-- Les noms de quartiers et de lieux sont inventés pour la démo (Cité Lagune, Grand Marché).
+- Les quartiers et les rues sont ceux de Koumassi. Ce qui s’y passe est inventé : chaque faux document, compteur ou rumeur porte la mention « Exemple de démonstration », et aucune rumeur alarmante n’est attachée à une vraie rue.
 - Le bouton « Prendre rendez-vous » mène à la section « Pour commencer ». Le contact réel reste à fournir (`TODO` dans le code).

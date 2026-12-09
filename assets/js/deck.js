@@ -1,7 +1,9 @@
 /* The presentation (five short pages): phone menu, reading progress, ticker pause, live demos, then motion.
    Everything works without this file; motion only runs when GSAP loads and the visitor allows motion.
-   Motion jobs, one per section:
-   - hero: the three sentences rise, then the Dohi stamp lands on the rumour (the identity moment);
+   Motion jobs, one per section; headings and lists do not move:
+   - manifeste (home): the networks get struck out and stamped Dohi, the source is stamped Vrai, in under 2.5 s;
+   - hero: the three sentences rise, then the Dohi stamp lands on the rumour;
+   - signaler: pins pop, three neighbours confirm, the report goes to the service;
    - gbairai: the 2013 and 2021 bars grow, so "three times more" is seen, not read;
    - verdict: the stamp lands as the document enters;
    - canal: the phone figures count up once;
@@ -31,13 +33,16 @@
   $$('#nav-links a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
 
   /* ------------------------------------------------------------ reading progress (the current page is marked in the HTML) */
-  var bar = $('.progress');
+  var bar = $('.progress'), max = 0, ticking = false;
+  function measure() { max = d.scrollHeight - window.innerHeight; }
   function progress() {
-    var max = d.scrollHeight - window.innerHeight;
-    bar.style.setProperty('--p', max > 0 ? (window.scrollY / max).toFixed(4) : 0);
+    ticking = false;
+    bar.style.setProperty('--p', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : 0);
   }
-  window.addEventListener('scroll', progress, { passive: true });
-  progress();
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(progress); } }, { passive: true });
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', function () { measure(); progress(); });
+  measure(); progress();
 
   /* ------------------------------------------------------------ ticker: a pause control, and no movement when motion is reduced */
   var ticker = $('#ticker'), tb = $('#ticker-btn');
@@ -45,6 +50,7 @@
   if (tb) tb.addEventListener('click', function () {
     var paused = !ticker.classList.contains('is-paused');
     ticker.classList.toggle('is-paused', paused);
+    tb.setAttribute('aria-pressed', paused ? 'true' : 'false');
     $('span', tb).textContent = paused ? 'Reprendre le défilement' : 'Mettre en pause';
   });
 
@@ -57,24 +63,28 @@
     if (window.innerWidth < 460) s = Math.min(s, (window.innerWidth - 32) / 390);
     frameApp.style.setProperty('--s', s.toFixed(3));
   }
+  // The tools are drawn for 1280px. Below 1000px a scaled copy would shrink 14px text under 11px,
+  // so the frame switches to the tool's own narrow layout instead.
   function fitTool(box) {
     var w = box.clientWidth;
-    if (w < 700) { box.classList.add('is-fluid'); box.style.removeProperty('--s'); }
+    if (w < 1000) { box.classList.add('is-fluid'); box.style.removeProperty('--s'); }
     else { box.classList.remove('is-fluid'); box.style.setProperty('--s', (w / 1280).toFixed(4)); }
   }
   var tools = $$('[data-tool]');
-  function fitAll() { fitApp(); tools.forEach(fitTool); }
-  window.addEventListener('resize', fitAll);
+  window.addEventListener('resize', fitApp);
   if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { tools.forEach(fitTool); }); tools.forEach(function (b) { ro.observe(b); }); }
-  fitAll();
+  else window.addEventListener('resize', function () { tools.forEach(fitTool); });
+  fitApp(); tools.forEach(fitTool);
 
   /* ------------------------------------------------------------ demo controls (postMessage to the real app and tools) */
   var appFrame = $('#app-frame'), agentFrame = $('#agent-frame');
-  function post(frame, msg) { try { frame.contentWindow.postMessage(msg, '*'); } catch (e) { /* frame not ready */ } }
+  // Same-origin pages; opened from a file (origin "null") the target has to be '*'.
+  var target = location.origin && location.origin !== 'null' ? location.origin : '*';
+  function post(frame, msg) { try { frame.contentWindow.postMessage(msg, target); } catch (e) { /* frame not ready */ } }
   var chips = $$('[data-goto]');
   function markScreen(id) {
     var key = /^signaler|^envoye/.test(id) ? 'signaler-1' : (id === 'rumeur' ? 'verifier' : (/^recompenses|^quartiers|^parrainer/.test(id) ? 'moi' : id));
-    chips.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.goto === key ? 'true' : 'false'); });
+    chips.forEach(function (b) { if (b.dataset.goto === key) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
   }
   chips.forEach(function (b) {
     b.addEventListener('click', function () { post(appFrame, { type: 'cpd:goto', screen: b.dataset.goto }); markScreen(b.dataset.goto); });
@@ -83,7 +93,7 @@
   if (appDemo) appDemo.addEventListener('click', function () { post(appFrame, { type: 'cpd:demo', name: 'signaler' }); markScreen('signaler-1'); });
 
   var agentBase = 'outils/agent.html?embed=1';
-  var status = $('#agent-status');
+  var status = $('#agent-status'), waiting = 0;
   $$('[data-agent]').forEach(function (b) {
     b.addEventListener('click', function () {
       if (!agentFrame) return;
@@ -94,6 +104,8 @@
       }
       if (!/#publier$/.test(agentFrame.src) && /#/.test(agentFrame.src)) agentFrame.src = agentBase + '#publier';
       status.textContent = 'Publication dans la démo…';
+      clearTimeout(waiting);
+      waiting = setTimeout(function () { status.textContent = 'La démo n’a pas répondu. Ouvrez l’espace agent en plein écran, ou réessayez.'; }, 5000);
       setTimeout(function () { post(agentFrame, { type: 'cpd:publish' }); }, 250);
     });
   });
@@ -101,6 +113,7 @@
     var m = e.data || {};
     if (appFrame && e.source === appFrame.contentWindow && m.type === 'cpd:screen') markScreen(m.screen);
     if (agentFrame && e.source === agentFrame.contentWindow && m.type === 'cpd:published') {
+      clearTimeout(waiting);
       status.textContent = 'Publié : les trois aperçus sont passés au vert.';
     }
   });
@@ -120,27 +133,25 @@
   if (has('.manif')) {
     var m = gsap.timeline({ defaults: { ease: 'power4.out' }, delay: 0.15 });
     var xs = $$('.manif [data-x]'), posts = $$('.manif [data-post]');
-    m.from('.manif .m-l > span', { yPercent: 110, duration: 0.9, stagger: 0.16 }, 0)
-      .from(posts, { opacity: 0, y: 60, rotate: function (i) { return i ? 6 : -6; }, duration: 0.8, stagger: 0.2 }, 0.1)
-      ;
+    var tok = function (n) { return getComputedStyle(d).getPropertyValue(n).trim(); };
+    // The brand line, the promises and "Pour les mairies…" do not move: they are readable from the first frame.
+    m.from('.manif .m-l > span', { yPercent: 110, duration: 0.8, stagger: 0.12 }, 0)
+      .from(posts, { opacity: 0, y: 60, rotate: function (i) { return i ? 6 : -6; }, duration: 0.6, stagger: 0.15 }, 0.1);
     $$('.manif [data-count]').forEach(function (el) {
       var o = { n: 0 }, end = Number(el.dataset.count);
-      m.to(o, { n: end, duration: 1.4, ease: 'power2.out', onUpdate: function () { el.textContent = Math.round(o.n).toLocaleString('fr-FR'); } }, 0.3);
+      m.to(o, { n: end, duration: 1.2, ease: 'power2.out', onUpdate: function () { el.textContent = Math.round(o.n).toLocaleString('fr-FR'); } }, 0.3);
     });
     xs.forEach(function (x, i) {
-      var at = 1.1 + i * 0.75;
-      m.fromTo(x, { color: '#fffdf8' }, { color: '#9d97b5', duration: 0.4 }, at)
-        .fromTo(x, { '--s': 0 }, { '--s': 1, duration: 0.45, ease: 'power2.inOut' }, at)
-        .fromTo(posts[i].querySelector('.post-stamp'), { scale: 2.6, opacity: 0, rotate: -28 }, { scale: 1, opacity: 1, rotate: -9, duration: 0.4, ease: 'back.out(2)' }, at + 0.2)
-        .fromTo(posts[i].querySelector('p'), { color: '#15112b' }, { color: '#57516e', duration: 0.4 }, at + 0.2)
-        .fromTo(posts[i], { x: 0 }, { x: 5, duration: 0.05, repeat: 3, yoyo: true, ease: 'none' }, at + 0.55);
+      var at = 0.6 + i * 0.45;
+      m.from(x, { color: tok('--blanc'), duration: 0.3 }, at)
+        .fromTo(x, { '--s': 0 }, { '--s': 1, duration: 0.35, ease: 'power2.inOut' }, at)
+        .fromTo(posts[i].querySelector('.post-stamp'), { scale: 2.6, opacity: 0, rotate: -28 }, { scale: 1, opacity: 1, rotate: -9, duration: 0.35, ease: 'back.out(2)' }, at + 0.15)
+        .from(posts[i].querySelector('p'), { color: tok('--encre'), duration: 0.3 }, at + 0.15)
+        .fromTo(posts[i], { x: 0 }, { x: 5, duration: 0.05, repeat: 3, yoyo: true, ease: 'none' }, at + 0.45);
     });
-    m.from('.manif [data-source]', { opacity: 0, y: 40, scale: 0.94, duration: 0.8 }, 2.7)
-      .fromTo('.manif [data-source] .post-stamp', { scale: 2.6, opacity: 0, rotate: -28 }, { scale: 1, opacity: 1, rotate: -9, duration: 0.4, ease: 'back.out(2)' }, 3.2)
-      .from('.manif-brand', { opacity: 0, y: 24, duration: 0.7 }, 3.4)
-      .fromTo('.manif .logo-b', { '--s': 0 }, { '--s': 1, duration: 0.5, ease: 'power2.inOut' }, 3.75)
-      .from('.manif .pillars li', { opacity: 0, x: -16, duration: 0.6, stagger: 0.15 }, 3.9)
-      .from('.manif-for, .manif-next', { opacity: 0, y: 12, duration: 0.6, stagger: 0.15 }, 4.3);
+    m.from('.manif [data-source]', { opacity: 0, y: 40, scale: 0.94, duration: 0.6 }, 1.5)
+      .fromTo('.manif [data-source] .post-stamp', { scale: 2.6, opacity: 0, rotate: -28 }, { scale: 1, opacity: 1, rotate: -9, duration: 0.35, ease: 'back.out(2)' }, 1.9)
+      .fromTo('.manif .logo-b', { '--s': 0 }, { '--s': 1, duration: 0.45, ease: 'power2.inOut' }, 1.0);
   }
 
   // Signaler: the four steps rise, pins pop on the map, three neighbours confirm, the report goes to the service.
@@ -149,8 +160,7 @@
     var who = $$('.sig-who i'), c = { v: 0 };
     var sg = gsap.timeline({ defaults: { ease: 'power3.out' }, scrollTrigger: { trigger: '.signal-grid', start: 'top 70%', once: true },
       onStart: function () { if (n) n.textContent = '0'; if (st) st.textContent = 'Nouveau : en attente des voisins'; } });
-    sg.from('.sig-steps li', { opacity: 0, y: 32, duration: 0.7, stagger: 0.15 }, 0)
-      .from('.sig-pin', { scale: 0, duration: 0.5, ease: 'back.out(3)', stagger: 0.1 }, 0.2)
+    sg.from('.sig-pin', { scale: 0, duration: 0.5, ease: 'back.out(3)', stagger: 0.1 }, 0.2)
       .from('.sig-card', { opacity: 0, y: 30, duration: 0.6 }, 0.7)
       .from(who, { scale: 0, duration: 0.35, ease: 'back.out(3)', stagger: 0.45 }, 1.3)
       .to(c, { v: 3, duration: 1.35, ease: 'none', onUpdate: function () { if (n) n.textContent = String(Math.floor(c.v + 0.0001)); } }, 1.3)
@@ -172,16 +182,10 @@
     .from('.facts > div', { opacity: 0, y: 20, duration: 0.6, stagger: 0.1 }, 1.4);
   }
 
-  // Headings arrive once as they enter.
-  $$('.h2').forEach(function (h) {
-    gsap.from(h, { y: 48, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 86%', once: true } });
-  });
-
   // Gbairai: the two bars.
   if (has('.compare')) gsap.from('.cmp-bar i', { scaleX: 0, duration: 1.3, ease: 'power3.out', stagger: 0.3, scrollTrigger: { trigger: '.compare', start: 'top 75%', once: true } });
 
-  // Verdict: the three steps are all visible; the stamp lands once as the document enters.
-  $$('.beat').forEach(function (b) { b.classList.add('is-on'); });
+  // Verdict: the stamp lands once as the document enters.
   if (has('.doc')) gsap.fromTo('[data-verdict-stamp]', { scale: 2.6, opacity: 0, rotate: -28 }, { scale: 1, opacity: 1, rotate: -9, duration: 0.45, ease: 'back.out(2)', scrollTrigger: { trigger: '.doc', start: 'top 70%', once: true } });
 
   // Canal: the figures count up once.
@@ -194,26 +198,21 @@
       onEnter: function () {
         gsap.to(o, {
           v: to, duration: 1.4, ease: 'power2.out',
-          onUpdate: function () { dd.textContent = o.v.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' ' + unit; },
+          onUpdate: function () { dd.textContent = o.v.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '\u00a0' + unit; },
           onComplete: function () { dd.textContent = final; }
         });
       }
     });
   });
 
-  // Journeys: the big numbers drift a little slower than the page.
-  $$('.num').forEach(function (n) {
-    gsap.to(n, { yPercent: -35, ease: 'none', scrollTrigger: { trigger: n.closest('section'), start: 'top bottom', end: 'bottom top', scrub: true } });
-  });
-
   // Steps: the line follows the reading.
   if (has('#steps')) {
   gsap.fromTo('#steps', { '--k': 0 }, { '--k': 1, ease: 'none', scrollTrigger: { trigger: '#steps', start: 'top 80%', end: 'bottom 55%', scrub: true } });
-  gsap.from('.step', { opacity: 0, y: 24, stagger: 0.08, duration: 0.6, ease: 'power3.out', scrollTrigger: { trigger: '#steps', start: 'top 80%', once: true } });
   }
 
-  // Start: the three moves, in order.
-  if (has('.start-steps')) gsap.from('.start-steps li', { opacity: 0, y: 24, stagger: 0.12, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: '.start-steps', start: 'top 85%', once: true } });
-
   window.addEventListener('load', function () { ST.refresh(); });
+  // Printing or saving as PDF: every animation jumps to its last, readable frame (counters show their final figure).
+  window.addEventListener('beforeprint', function () {
+    gsap.globalTimeline.getChildren(false, true, true).forEach(function (t) { t.progress(1); });
+  });
 })();

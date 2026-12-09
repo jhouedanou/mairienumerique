@@ -2,7 +2,7 @@
 
 Prototype de **Zéro Dohi**, proposé par Big Five aux mairies de Côte d’Ivoire. La mairie prévient ses habitants, répond aux rumeurs avec des preuves, reçoit les signalements avec photo, et le maire voit chaque lundi ce qui bloque.
 
-Toutes les données sont des données de démonstration. Les lieux sont fictifs. Le logotype Zéro Dohi est provisoire.
+Toutes les données sont des données de démonstration. Les quartiers et les rues sont ceux de Koumassi ; les incidents, les messages, les arrêtés et les personnes sont inventés, et chaque faux document porte la mention « Exemple de démonstration ». Le logotype Zéro Dohi est provisoire.
 
 ## Ouvrir
 
@@ -31,7 +31,7 @@ La vraie application (habitants en PWA et espace mairie) est dans `plateforme/` 
 
 - `DESIGN.md` : la direction de design (couleurs, typographie, gestes, raisons de chaque choix).
 - `assets/css/tokens.css` : les couleurs, polices et ombres, partagées par toutes les pages.
-- `assets/css/deck.css`, `assets/js/deck.js` : la présentation. Le mouvement utilise GSAP, ScrollTrigger et Lenis (dans `assets/vendor/`). Sans JavaScript, ou avec « réduire les animations », tout le contenu reste visible.
+- `assets/css/deck.css`, `assets/js/deck.js` : la présentation. Le mouvement utilise GSAP et ScrollTrigger (dans `assets/vendor/`) ; le défilement reste celui du navigateur. Sans JavaScript, ou avec « réduire les animations », tout le contenu reste visible et le menu reste accessible sur téléphone. La page s’imprime en PDF avec tout son contenu.
 - `app/` : l’application de l’habitant.
 - `outils/` : l’espace agent et le tableau du maire.
 - `ecrans/` : la planche des écrans.
